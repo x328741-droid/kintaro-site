@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0D1117">
+  <meta name="description" content="KINTARO — Autonomous Financial Shield &amp; Local Circuit-Breaker for AI Agents. Stop runaway AI agents locally in under one millisecond. Pure Go, zero cloud, offline cryptographic audit.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KINTARO — Autonomous Financial Shield &amp; Local Circuit-Breaker">
+  <meta property="og:description" content="Stop runaway AI agents locally in under one millisecond. A single static binary under 10 MB, no cloud, no telemetry, with offline cryptographic audit.">
+  <meta property="og:image" content="./assets/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KINTARO — Local Circuit-Breaker for AI Agents">
+  <meta name="twitter:description" content="Pure Go. Zero cloud. Local circuit-breaking for AI agents in under one millisecond.">
+  <meta name="twitter:image" content="./assets/og-card.svg">
+  <title>KINTARO v1.1.0 — Autonomous Financial Shield &amp; Local Circuit-Breaker</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <div class="nav-brand-group">
+        <a class="brand" href="#top" aria-label="KINTARO home">
+          <span class="brand-wordmark">KINTARO</span>
+        </a>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="version-badge">v1.1.0</span>
+      </div>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#top" data-i18n="nav_product">Product</a>
+        <a href="#architecture" data-i18n="nav_architecture">Architecture</a>
+        <a href="#commands" data-i18n="nav_commands">Commands</a>
+        <a href="#download" data-i18n="nav_download">Download</a>
+        <a href="#security" data-i18n="nav_security">Security</a>
+        <a href="#license" data-i18n="nav_license">License</a>
+        <a class="nav-github-mobile" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-github" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+
+        <button type="button" class="lang-mobile-btn" id="lang-mobile-btn" aria-label="Switch language">
+          <span id="lang-mobile-label">EN</span>
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="page-main">
+    <!-- 1. HERO SECTION -->
+    <section class="hero wrap" id="top">
+      <div class="hero-header">
+        <h1>KINTARO</h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">Autonomous Financial Shield &amp; Local Circuit-Breaker for AI Agents.</p>
+        <p class="hero-intro" data-i18n="hero_intro">Stop runaway AI agents locally in under one millisecond. A single static binary under 10 MB, no cloud, no telemetry, with offline cryptographic audit.</p>
+      </div>
+
+      <div class="hero-bar">
+        <div class="command-box">
+          <span class="command-prompt" aria-hidden="true">$</span>
+          <code id="install-command">curl -fsSL https://raw.githubusercontent.com/x328741-droid/kintaro/main/install.sh | sh</code>
+          <button type="button" class="copy-btn" data-copy="install-command" aria-label="Copy install command">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="copy-label" data-i18n="copy">Copy</span>
+          </button>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download" data-open-accordion="acc-download">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="btn_download">Download v1.1.0</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span data-i18n="btn_github">View on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KEY FEATURES (4-COLUMN DESKTOP / COLLAPSIBLE ACCORDION MOBILE) -->
+    <section class="features-section wrap mobile-accordion" id="features" data-accordion="acc-features">
+      <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-features">
+        <span class="accordion-title">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span data-i18n="acc_features">Key Features</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <div class="accordion-panel" id="panel-features">
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <div class="feature-body">
+              <h2 data-i18n="feat1_title">Single Static Binary</h2>
+              <p data-i18n="feat1_desc">&lt; 10 MB, Pure Go (CGO_ENABLED=0), zero external dependency, immediate execution.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div class="feature-body">
+              <h2 data-i18n="feat2_title">Zero Cloud / Air-Gap</h2>
+              <p data-i18n="feat2_desc">No telemetry, no outbound network calls. Control plane strictly locked to loopback (127.0.0.1 / ::1).</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+            </div>
+            <div class="feature-body">
+              <h2 data-i18n="feat3_title">Cryptographic Audit</h2>
+              <p data-i18n="feat3_desc">Canonical StateSeal (171B), offline signed audit logs, tamper detection and forensic export (incident-pack).</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            </div>
+            <div class="feature-body">
+              <h2 data-i18n="feat4_title">Multilingual CLI</h2>
+              <p data-i18n="feat4_desc">4 languages built-in: en, fr, ja, zh, with no external download.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VISUAL DEMO ZONE (DISCREET CENTERED DARK TERMINAL FRAME) -->
+    <section class="demo-section wrap" id="demo" aria-label="Visual demo">
+      <div class="demo-frame">
+        <div class="demo-bar">
+          <div class="demo-dots" aria-hidden="true">
+            <span class="dot-red"></span>
+            <span class="dot-amber"></span>
+            <span class="dot-green"></span>
+          </div>
+          <span class="demo-title" data-i18n="demo_bar">kintaro demo — local circuit-breaker session</span>
+          <span class="demo-badge"><i aria-hidden="true"></i> 127.0.0.1</span>
+        </div>
+
+        <div class="demo-stage" id="demo-stage">
+          <video class="demo-video hidden" id="demo-video" autoplay muted loop playsinline preload="auto" poster="./assets/kintaro_demo.gif">
+            <source src="./assets/kintaro_demo.mp4" type="video/mp4">
+            <img class="demo-gif" src="./assets/kintaro_demo.gif" alt="KINTARO local circuit-breaker terminal demonstration">
+          </video>
+          <img class="demo-gif hidden" id="demo-gif-fallback" alt="KINTARO local circuit-breaker terminal demonstration">
+          <div class="demo-terminal-fallback" id="demo-terminal-fallback" role="region" aria-label="Terminal preview">
+            <div class="term-head">
+              <p class="term-line"><span class="term-prompt">$</span> kintaro demo</p>
+              <p class="term-dim">[v1.1.0] loopback 127.0.0.1:7700 · air-gap · zero telemetry</p>
+            </div>
+            <div class="term-metrics">
+              <div><span>BREAKER LATENCY</span><strong class="term-amber">&lt; 1 ms (deterministic)</strong></div>
+              <div><span>STATE SEAL</span><strong>Canonical StateSeal 171B</strong></div>
+              <div><span>EGRESS POLICY</span><strong class="term-green">LOOPBACK ONLY</strong></div>
+              <div><span>AUDIT LOG</span><strong class="term-green">SIGNED &amp; VERIFIED</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MAIN 2-COLUMN SECTION (COMMANDS & CAPABILITIES | DOWNLOAD, SHA-256 & VERIFICATION) -->
+    <section class="main-grid wrap">
+      <!-- LEFT COLUMN: COMMANDS & CAPABILITIES -->
+      <article class="panel-card mobile-accordion" id="commands" data-accordion="acc-commands">
+        <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-commands">
+          <span class="accordion-title">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span data-i18n="acc_commands">Commands</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+
+        <div class="accordion-panel" id="panel-commands">
+          <header class="panel-header">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <h2 data-i18n="commands_heading">Commands &amp; Capabilities</h2>
+          </header>
+
+          <div class="commands-split">
+            <div class="cmd-col">
+              <h3 class="cmd-subhead">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span data-i18n="core_commands">Core Commands</span>
+              </h3>
+              <ul class="cmd-list core-list">
+                <li>
+                  <code class="cmd-badge">demo</code>
+                  <span data-i18n="cmd_demo">Simulate the circuit-breaker</span>
+                </li>
+                <li>
+                  <code class="cmd-badge">serve</code>
+                  <span data-i18n="cmd_serve">Start local daemon (loopback)</span>
+                </li>
+                <li>
+                  <code class="cmd-badge">radar --web</code>
+                  <span data-i18n="cmd_radar">Local supervision dashboard</span>
+                </li>
+                <li>
+                  <code class="cmd-badge">verify</code>
+                  <span data-i18n="cmd_verify">Cryptographic integrity check</span>
+                </li>
+                <li>
+                  <code class="cmd-badge">incident-pack</code>
+                  <span data-i18n="cmd_incident">Export a forensic incident pack</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="cmd-col">
+              <h3 class="cmd-subhead">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span data-i18n="ops_control">Ops &amp; Control</span>
+              </h3>
+              <ul class="cmd-list ops-list">
+                <li>
+                  <code class="cmd-badge">kill</code>
+                  <span data-i18n="cmd_kill">Emergency stop (immediate)</span>
+                </li>
+                <li>
+                  <code class="cmd-badge">resume</code>
+                  <span data-i18n="cmd_resume">Controlled resume</span>
+                </li>
+                <li>
+                  <code class="cmd-badge">doctor</code>
+                  <span data-i18n="cmd_doctor">Local diagnostics</span>
+                </li>
+                <li>
+                  <code class="cmd-badge">status</code>
+                  <span data-i18n="cmd_status">System status</span>
+                </li>
+                <li>
+                  <code class="cmd-badge">bench</code>
+                  <span data-i18n="cmd_bench">Performance benchmark</span>
+                </li>
+                <li>
+                  <code class="cmd-badge">lang</code>
+                  <span data-i18n="cmd_lang">Language management (en/fr/ja/zh)</span>
+                </li>
+                <li>
+                  <code class="cmd-badge">version</code>
+                  <span data-i18n="cmd_version">Version and build</span>
+                </li>
+                <li>
+                  <code class="cmd-badge">help</code>
+                  <span data-i18n="cmd_help">Help and command list</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- RIGHT COLUMN: DOWNLOAD, SHA-256 & VERIFICATION -->
+      <article class="panel-card mobile-accordion" id="download" data-accordion="acc-download">
+        <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-download">
+          <span class="accordion-title">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="acc_download">Downloads &amp; Verification</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+
+        <div class="accordion-panel" id="panel-download">
+          <header class="panel-header panel-header-split">
+            <div class="panel-header-left">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <h2 data-i18n="download_heading">Download, SHA-256 &amp; Verification</h2>
+            </div>
+            <a class="release-link" href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" data-i18n="release_link">Release v1.1.0 ↗</a>
+          </header>
+
+          <div class="table-wrap">
+            <table class="download-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="th_platform">Platform</th>
+                  <th scope="col" data-i18n="th_file">File</th>
+                  <th scope="col" data-i18n="th_size">Exact size</th>
+                  <th scope="col">SHA-256</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-platform">
+                    <span class="os-badge os-linux" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/><path d="m8 9 3 2-3 2"/><line x1="13" y1="13" x2="16" y2="13"/></svg>
+                    </span>
+                    <div>
+                      <strong>Linux</strong>
+                      <span class="arch-label">(amd64)</span>
+                    </div>
+                  </td>
+                  <td>
+                    <a class="file-pill" href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">kintaro</a>
+                  </td>
+                  <td class="cell-size" data-i18n="size_linux">9,412,760 bytes<br>(8.98 MB)</td>
+                  <td class="cell-hash">
+                    <div class="hash-wrap">
+                      <code id="hash-linux">73057f91c2b78f1386f5ce0da2667fc6058f63a9ad308db56611c62f7ad60542</code>
+                      <button type="button" class="icon-copy-btn" data-copy="hash-linux" aria-label="Copy Linux SHA-256" title="Copy SHA-256">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-platform">
+                    <span class="os-badge os-macos" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.16.65-2.86 1.48-.62.72-1.17 1.9-1.02 3.03 1.09.08 2.2-.55 2.87-1.36z"/></svg>
+                    </span>
+                    <div>
+                      <strong>macOS</strong>
+                      <span class="arch-label">(arm64)</span>
+                    </div>
+                  </td>
+                  <td>
+                    <a class="file-pill" href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">kintaro-darwin-arm64</a>
+                  </td>
+                  <td class="cell-size" data-i18n="size_macos">9,276,690 bytes<br>(8.85 MB)</td>
+                  <td class="cell-hash">
+                    <div class="hash-wrap">
+                      <code id="hash-macos">404fcdeee05a64d22f92bf4e80ec4aab171e0e19f7e1299d842a98974afc964c</code>
+                      <button type="button" class="icon-copy-btn" data-copy="hash-macos" aria-label="Copy macOS SHA-256" title="Copy SHA-256">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="verify-grid">
+            <div class="verify-box">
+              <h3 class="box-title">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span data-i18n="verify_heading">Verification commands</span>
+              </h3>
+
+              <div class="verify-item">
+                <div class="verify-code-wrap">
+                  <span class="verify-comment"># Linux</span>
+                  <code id="verify-linux">sha256sum -c SHA256SUMS --ignore-missing</code>
+                </div>
+                <button type="button" class="icon-copy-btn" data-copy="verify-linux" aria-label="Copy Linux verification command" title="Copy">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+
+              <div class="verify-item">
+                <div class="verify-code-wrap">
+                  <span class="verify-comment"># macOS</span>
+                  <code id="verify-macos">shasum -a 256 -c SHA256SUMS --ignore-missing</code>
+                </div>
+                <button type="button" class="icon-copy-btn" data-copy="verify-macos" aria-label="Copy macOS verification command" title="Copy">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="gatekeeper-box">
+              <h3 class="box-title">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.16.65-2.86 1.48-.62.72-1.17 1.9-1.02 3.03 1.09.08 2.2-.55 2.87-1.36z"/></svg>
+                <span data-i18n="gk_title">macOS Gatekeeper Note</span>
+              </h3>
+              <p data-i18n="gk_desc">The macOS v1.1.0 binary is not signed by an Apple Developer. After verifying the SHA-256, run:</p>
+              <div class="gk-cmd">
+                <code id="verify-gatekeeper">xattr -d com.apple.quarantine ./kintaro-darwin-arm64</code>
+                <button type="button" class="icon-copy-btn" data-copy="verify-gatekeeper" aria-label="Copy Gatekeeper command" title="Copy">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. ARCHITECTURE, SECURITY & LICENSE (3-COL DESKTOP / COLLAPSIBLE ACCORDION MOBILE) -->
+    <section class="pillars-section wrap mobile-accordion" id="pillars" data-accordion="acc-security">
+      <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-security">
+        <span class="accordion-title">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span data-i18n="acc_security">Security &amp; License</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <div class="accordion-panel" id="panel-security">
+        <div class="pillars-grid">
+          <article class="pillar-item" id="architecture">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <div>
+              <h2 data-i18n="arch_title">Architecture</h2>
+              <p data-i18n="arch_desc">Local circuit-breaker with deterministic control, offline audit and a minimal, production-ready binary.</p>
+            </div>
+          </article>
+
+          <article class="pillar-item" id="security">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h2 data-i18n="sec_title">Security</h2>
+              <p data-i18n="sec_desc">Signed integrity, tamper detection, forensic export (incident-pack), zero telemetry.</p>
+            </div>
+          </article>
+
+          <article class="pillar-item" id="license">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div>
+              <h2 data-i18n="lic_title">License</h2>
+              <p data-i18n="lic_desc">Binary-only distribution under the proprietary Evaluation &amp; Binary Distribution License.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <a class="brand footer-brand" href="#top" aria-label="KINTARO home">
+          <span class="brand-wordmark">KINTARO</span>
+        </a>
+        <span class="footer-sep" aria-hidden="true"></span>
+        <p class="footer-legal" data-i18n="footer_legal">Binary-only distribution under the proprietary Evaluation &amp; Binary Distribution License.<br>Copyright © 2026 Kintaro ATLAS. All rights reserved.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>LICENSE</span>
+        </a>
+        <a href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>SECURITY.md</span>
+        </a>
+        <a href="https://github.com/x328741-droid/kintaro/discussions" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Discussions</span>
+        </a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
