@@ -309,7 +309,10 @@
     document.body.removeChild(ta);
   };
 
+  const CHECK_ICON = '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
   document.querySelectorAll("[data-copy]").forEach((btn) => {
+    const originalSvg = btn.querySelector("svg")?.outerHTML || "";
     btn.addEventListener("click", async () => {
       const target = document.getElementById(btn.dataset.copy);
       if (!target) return;
@@ -317,10 +320,18 @@
       try {
         await copyText(target.textContent.trim());
         btn.classList.add("copied");
-        if (label) label.textContent = TRANSLATIONS[currentLang].copied;
+        if (label) {
+          label.textContent = TRANSLATIONS[currentLang].copied;
+        } else if (originalSvg) {
+          btn.innerHTML = CHECK_ICON;
+        }
         window.setTimeout(() => {
           btn.classList.remove("copied");
-          if (label) label.textContent = TRANSLATIONS[currentLang].copy;
+          if (label) {
+            label.textContent = TRANSLATIONS[currentLang].copy;
+          } else if (originalSvg) {
+            btn.innerHTML = originalSvg;
+          }
         }, 1800);
       } catch {
         // Clipboard unavailable in restricted context
