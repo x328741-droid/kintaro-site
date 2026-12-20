@@ -59,7 +59,8 @@
       sec_desc: "Signed integrity, tamper detection, forensic export (incident-pack), zero telemetry.",
       lic_title: "License",
       lic_desc: "Binary-only distribution under the proprietary Evaluation & Binary Distribution License.",
-      footer_legal: "Binary-only distribution under the proprietary Evaluation & Binary Distribution License.<br>Copyright © 2026 Kintaro ATLAS. All rights reserved."
+      footer_legal: "Binary-only distribution under the proprietary Evaluation & Binary Distribution License.<br>Copyright © 2026 Kintaro ATLAS. All rights reserved.",
+      footer_issues: "Issues"
     },
     fr: {
       skip: "Aller au contenu",
@@ -120,7 +121,132 @@
       sec_desc: "Intégrité signée, détection d'altération, export forensique (incident-pack), zéro télémétrie.",
       lic_title: "Licence",
       lic_desc: "Distribution binaire uniquement sous la licence propriétaire Evaluation & Binary Distribution License.",
-      footer_legal: "Distribution binaire uniquement sous la licence propriétaire Evaluation & Binary Distribution License.<br>Copyright © 2026 Kintaro ATLAS. Tous droits réservés."
+      footer_legal: "Distribution binaire uniquement sous la licence propriétaire Evaluation & Binary Distribution License.<br>Copyright © 2026 Kintaro ATLAS. Tous droits réservés.",
+      footer_issues: "Issues"
+    },
+    ja: {
+      skip: "コンテンツへ移動",
+      nav_product: "製品",
+      nav_architecture: "アーキテクチャ",
+      nav_commands: "コマンド",
+      nav_download: "ダウンロード",
+      nav_security: "セキュリティ",
+      nav_license: "ライセンス",
+      hero_subtitle: "AIエージェント向け自律型ファイナンシャル・シールド＆ローカル・サーキットブレーカー。",
+      hero_intro: "暴走するAIエージェントをローカル環境で1ミリ秒未満に遮断。10 MB未満の単一静的バイナリ、クラウド不要、テレメトリ無し、オフライン暗号監査を搭載。",
+      copy: "コピー",
+      copied: "コピー完了",
+      btn_download: "v1.1.0 をダウンロード",
+      btn_github: "GitHub で見る",
+      acc_features: "主な特徴",
+      acc_commands: "コマンド",
+      acc_download: "ダウンロードと検証",
+      acc_security: "セキュリティとライセンス",
+      feat1_title: "単一静的バイナリ",
+      feat1_desc: "10 MB未満、Pure Go（CGO_ENABLED=0）、外部依存ゼロで即座に実行可能。",
+      feat2_title: "ゼロクラウド / エアギャップ",
+      feat2_desc: "テレメトリ無し、外部通信ゼロ。制御プレーンはループバック（127.0.0.1 / ::1）に厳格固定。",
+      feat3_title: "暗号監査ログ",
+      feat3_desc: "正規化 StateSeal（171B）、オフライン署名ログ、改ざん検知、フォレンジック出力（incident-pack）。",
+      feat4_title: "多言語 CLI",
+      feat4_desc: "en・fr・ja・zh の4言語を内蔵。追加ダウンロード不要。",
+      demo_bar: "kintaro demo — ローカル・サーキットブレーカー実行例",
+      commands_heading: "コマンドと機能",
+      core_commands: "コアコマンド",
+      ops_control: "運用・制御",
+      cmd_demo: "サーキットブレーカーの動作をシミュレーション",
+      cmd_serve: "ローカルデーモンを起動（ループバック）",
+      cmd_radar: "ローカル監視ダッシュボードを表示",
+      cmd_verify: "暗号整合性をオフライン検証",
+      cmd_incident: "フォレンジック用インシデントパックを出力",
+      cmd_kill: "緊急停止（即時遮断）",
+      cmd_resume: "制御付きで再開",
+      cmd_doctor: "ローカル環境診断を実行",
+      cmd_status: "システム状態を表示",
+      cmd_bench: "性能ベンチマークを実行",
+      cmd_lang: "表示言語の切替（en/fr/ja/zh）",
+      cmd_version: "バージョンとビルド情報を表示",
+      cmd_help: "ヘルプとコマンド一覧を表示",
+      download_heading: "ダウンロード・SHA-256・検証",
+      release_link: "リリース v1.1.0 ↗",
+      th_platform: "プラットフォーム",
+      th_file: "ファイル",
+      th_size: "正確なサイズ",
+      size_linux: "9,412,760 バイト<br>(8.98 MB)",
+      size_macos: "9,276,690 バイト<br>(8.85 MB)",
+      verify_heading: "検証コマンド",
+      gk_title: "macOS Gatekeeper に関する注意",
+      gk_desc: "macOS向け v1.1.0 バイナリは Apple Developer 署名されていません。SHA-256 検証後、次を実行してください：",
+      arch_title: "アーキテクチャ",
+      arch_desc: "決定論的制御、オフライン監査、本番運用に対応した最小構成のローカル・サーキットブレーカー。",
+      sec_title: "セキュリティ",
+      sec_desc: "署名付き整合性保証、改ざん検知、フォレンジック出力（incident-pack）、テレメトリ完全排除。",
+      lic_title: "ライセンス",
+      lic_desc: "独自の Evaluation & Binary Distribution License に基づくバイナリ専用配布。",
+      footer_legal: "独自の Evaluation & Binary Distribution License に基づくバイナリ専用配布。<br>Copyright © 2026 Kintaro ATLAS. All rights reserved.",
+      footer_issues: "Issues"
+    },
+    zh: {
+      skip: "跳至正文",
+      nav_product: "产品",
+      nav_architecture: "架构",
+      nav_commands: "命令",
+      nav_download: "下载",
+      nav_security: "安全",
+      nav_license: "许可",
+      hero_subtitle: "面向 AI 智能体的自主财务护盾与本地熔断器。",
+      hero_intro: "在本地于 1 毫秒内阻断失控的 AI 智能体。小于 10 MB 的单一静态二进制文件，无云端依赖、无遥测，支持离线加密审计。",
+      copy: "复制",
+      copied: "已复制",
+      btn_download: "下载 v1.1.0",
+      btn_github: "在 GitHub 查看",
+      acc_features: "核心特性",
+      acc_commands: "命令列表",
+      acc_download: "下载与校验",
+      acc_security: "安全与许可",
+      feat1_title: "单一静态二进制",
+      feat1_desc: "体积 < 10 MB，纯 Go 构建（CGO_ENABLED=0），零外部依赖，开箱即用。",
+      feat2_title: "零云端 / 气隙隔离",
+      feat2_desc: "无遥测、无外发网络请求。控制平面严格锁定在本地回环地址（127.0.0.1 / ::1）。",
+      feat3_title: "加密审计",
+      feat3_desc: "规范化 StateSeal（171B）、离线签名审计日志、篡改检测与取证导出（incident-pack）。",
+      feat4_title: "多语言 CLI",
+      feat4_desc: "内置 en、fr、ja、zh 四种语言，无需额外下载语言包。",
+      demo_bar: "kintaro demo — 本地熔断器实时演示",
+      commands_heading: "命令与能力",
+      core_commands: "核心命令",
+      ops_control: "运维与控制",
+      cmd_demo: "模拟熔断器触发流程",
+      cmd_serve: "启动本地守护进程（回环地址）",
+      cmd_radar: "打开本地监控面板",
+      cmd_verify: "离线校验加密完整性",
+      cmd_incident: "导出取证事件包",
+      cmd_kill: "紧急停止（立即阻断）",
+      cmd_resume: "受控恢复运行",
+      cmd_doctor: "运行本地诊断",
+      cmd_status: "查看系统状态",
+      cmd_bench: "运行性能基准测试",
+      cmd_lang: "语言切换管理（en/fr/ja/zh）",
+      cmd_version: "查看版本与构建信息",
+      cmd_help: "查看帮助与命令列表",
+      download_heading: "下载、SHA-256 与校验",
+      release_link: "发布页 v1.1.0 ↗",
+      th_platform: "平台",
+      th_file: "文件",
+      th_size: "精确大小",
+      size_linux: "9,412,760 字节<br>(8.98 MB)",
+      size_macos: "9,276,690 字节<br>(8.85 MB)",
+      verify_heading: "校验命令",
+      gk_title: "macOS Gatekeeper 说明",
+      gk_desc: "macOS 版 v1.1.0 二进制未经过 Apple Developer 签名。完成 SHA-256 校验后，请运行：",
+      arch_title: "架构",
+      arch_desc: "具备确定性控制、离线审计与极简生产级二进制形态的本地熔断器。",
+      sec_title: "安全",
+      sec_desc: "签名完整性保护、篡改检测、取证导出（incident-pack）与零遥测设计。",
+      lic_title: "许可",
+      lic_desc: "仅以二进制形式依据专有《Evaluation & Binary Distribution License》分发。",
+      footer_legal: "仅以二进制形式依据专有《Evaluation & Binary Distribution License》分发。<br>Copyright © 2026 Kintaro ATLAS. 保留所有权利。",
+      footer_issues: "Issues"
     }
   };
 
@@ -147,19 +273,11 @@
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
-
-    const mobileLabel = document.getElementById("lang-mobile-label");
-    if (mobileLabel) mobileLabel.textContent = lang.toUpperCase();
   };
 
-  // Language switchers (desktop segmented + mobile button)
+  // 4-language switcher (EN | FR | JA | ZH) — in-memory only, zero cookies/storage
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-  });
-
-  const mobileLangBtn = document.getElementById("lang-mobile-btn");
-  mobileLangBtn?.addEventListener("click", () => {
-    applyLanguage(currentLang === "en" ? "fr" : "en");
   });
 
   // Copy-to-clipboard buttons (install command, SHA-256 hashes, verification & Gatekeeper commands)

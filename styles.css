@@ -209,13 +209,18 @@ code {
 
 .lang-btn {
   border: 0;
+  border-right: 1px solid #334155;
   background: transparent;
   color: #E2E8F0;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  padding: 0 11px;
+  padding: 0 9px;
   letter-spacing: 0.03em;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:last-child {
+  border-right: 0;
 }
 
 .lang-btn:hover {
@@ -225,10 +230,6 @@ code {
 .lang-btn.active {
   background: var(--amber);
   color: var(--ink);
-}
-
-.lang-mobile-btn {
-  display: none;
 }
 
 .menu-toggle {
@@ -1145,11 +1146,15 @@ code {
 
   .nav {
     height: 56px;
-    gap: 10px;
+    gap: 8px;
+  }
+
+  .nav-brand-group {
+    gap: 6px;
   }
 
   .brand-wordmark {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .brand-sep {
@@ -1157,27 +1162,28 @@ code {
   }
 
   .version-badge {
-    font-size: 10.5px;
-    padding: 2px 6px;
+    font-size: 10px;
+    padding: 1px 5px;
   }
 
-  .nav-github,
-  .lang-switch {
+  .nav-github {
     display: none;
   }
 
-  .lang-mobile-btn {
+  .nav-right {
+    gap: 6px;
+  }
+
+  .lang-switch {
     display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    height: 32px;
-    padding: 0 10px;
-    background: var(--amber);
-    color: var(--ink);
-    border: 0;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 800;
+    height: 30px;
+    border-color: #334155;
+  }
+
+  .lang-btn {
+    padding: 0 6.5px;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
   }
 
   .menu-toggle {
@@ -1185,9 +1191,9 @@ code {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4.5px;
-    width: 36px;
-    height: 34px;
+    gap: 4px;
+    width: 32px;
+    height: 30px;
     padding: 0;
     background: transparent;
     border: 1px solid #334155;
