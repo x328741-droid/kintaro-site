@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0D1117">
+  <meta name="description" content="KINTARO v1.1.0 Engineering Documentation — Quickstart 60s, exhaustive kintaro serve flags, 4-port matrix, HTTP 409/503, Kill-Switch L0–L2, StateSeal 171B, and all 13 CLI commands.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://x328741-droid.github.io/kintaro-site/docs.html">
+  <meta property="og:title" content="KINTARO v1.1.0 — Engineering Documentation">
+  <meta property="og:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
+  <title>Engineering Documentation — KINTARO v1.1.0</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./i18n/en.js" defer></script>
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Primary navigation">
+      <a class="brand" href="./index.html" aria-label="KINTARO home">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="#0b0f14"/>
+          <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
+          <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
+        </svg>
+        <span class="brand-wordmark">KINTARO</span>
+        <span class="version-pill">v1.1.0</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="./index.html" data-i18n="nav_product">Product</a>
+        <a href="./index.html#architecture" data-i18n="nav_arch">Architecture</a>
+        <a href="./index.html#serve-studio" data-i18n="nav_serve">kintaro serve</a>
+        <a href="./index.html#video-proofs" data-i18n="nav_videos">Video Proofs</a>
+        <a href="./index.html#compliance" data-i18n="nav_compliance">Compliance &amp; GDPR</a>
+        <a href="./system-card.html" data-i18n="nav_syscard">System Card</a>
+        <a href="./verify.html" data-i18n="nav_verify">Offline Verifier</a>
+        <a href="./docs.html" aria-current="page" data-i18n="nav_docs">Docs</a>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-gh" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Language · <strong id="lang-active-code">EN</strong> ▾</span>
+          </button>
+          <div class="lang-menu hidden" id="lang-menu" role="menu" aria-label="Select website language">
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="true" data-lang="en"><span>English</span><span class="lang-item-code">EN</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="fr"><span>Français</span><span class="lang-item-code">FR</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="es"><span>Español</span><span class="lang-item-code">ES</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="de"><span>Deutsch</span><span class="lang-item-code">DE</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="pt"><span>Português</span><span class="lang-item-code">PT</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="it"><span>Italiano</span><span class="lang-item-code">IT</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ja"><span>日本語</span><span class="lang-item-code">JA</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="zh"><span>简体中文</span><span class="lang-item-code">ZH</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ko"><span>한국어</span><span class="lang-item-code">KO</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="hi"><span>हिन्दी</span><span class="lang-item-code">HI</span></button>
+          </div>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="band-dark sec-compact">
+      <div class="wrap">
+        <span class="kicker">ENGINEERING PORTAL · KINTARO v1.1.0-PURE-GO</span>
+        <h1 class="hero-h1" data-i18n="docs_h1">Technical Reference &amp; <span class="accent">Operator Docs</span></h1>
+        <p class="hero-sub" data-i18n="docs_sub">Complete CLI reference extracted directly from <code>kintaro v1.1.0-pure-go</code>. Website supports 10 languages; the compiled binary embeds 4 native CLI locales (<code>en</code>, <code>fr</code>, <code>ja</code>, <code>zh</code>).</p>
+      </div>
+    </section>
+
+    <section class="band-light sec">
+      <div class="wrap docs-layout">
+        <aside class="docs-toc" aria-label="Documentation table of contents">
+          <h2>Contents</h2>
+          <ul>
+            <li><a href="#quickstart">1. Quickstart (60s)</a></li>
+            <li><a href="#serve-flags">2. kintaro serve Flags</a></li>
+            <li><a href="#ports-codes">3. Ports &amp; HTTP/CI Codes</a></li>
+            <li><a href="#radar-kill">4. Radar, Kill &amp; Resume</a></li>
+            <li><a href="#stateseal">5. StateSeal 171 B &amp; Merkle</a></li>
+            <li><a href="#cli-13">6. All 13 CLI Commands</a></li>
+            <li><a href="#hardening">7. OS Hardening &amp; Compliance</a></li>
+          </ul>
+        </aside>
+
+        <div class="docs-content">
+          <section id="quickstart">
+            <h2 data-i18n="doc_s1">1. Quickstart in 60 Seconds</h2>
+            <p>Inspect the installer, install v1.1.0 with automatic SHA-256 check, run the offline simulation, and benchmark your disk:</p>
+            <div class="code-copy-box">
+              <code id="doc-qs">curl -fsSL https://raw.githubusercontent.com/x328741-droid/kintaro/main/install.sh -o install.sh &amp;&amp; less install.sh &amp;&amp; sh install.sh &amp;&amp; kintaro demo -plain -out-ledger ledger.jsonl &amp;&amp; kintaro verify -mode full-audit ledger.jsonl</code>
+              <button type="button" class="copy-mini" data-copy="doc-qs" data-i18n="copy">Copy</button>
+            </div>
+          </section>
+
+          <section id="serve-flags">
+            <h2 data-i18n="doc_s2">2. Exhaustive <code>kintaro serve</code> Flag Reference (v1.1.0)</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Flag</th><th>Type</th><th>Default</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>-budget-minor</code></td><td>int</td><td><code>100000</code></td><td>Per-agent budget ceiling in minor units (centimes, <code>0 float64</code>)</td></tr>
+                  <tr><td><code>-mode</code></td><td>string</td><td><code>ENFORCE</code></td><td>Execution mode: <code>ENFORCE</code> | <code>SHADOW_AUDIT</code></td></tr>
+                  <tr><td><code>-transport</code></td><td>string</td><td><code>http</code></td><td>MCP transport: <code>http</code> | <code>stdio</code></td></tr>
+                  <tr><td><code>-mcp-addr</code></td><td>string</td><td><code>127.0.0.1:8080</code></td><td>HTTP listen address for <code>POST /mcp</code> (http transport)</td></tr>
+                  <tr><td><code>-webhook-addr</code></td><td>string</td><td><code>127.0.0.1:8081</code></td><td>HTTP listen address for <code>POST /api/v1/webhooks/stripe</code></td></tr>
+                  <tr><td><code>-telemetry-addr</code></td><td>string</td><td><code>127.0.0.1:9090</code></td><td>HTTP listen address for <code>GET /api/v1/telemetry</code></td></tr>
+                  <tr><td><code>-telemetry-token-file</code></td><td>string</td><td><em>optional</em></td><td>0600 file containing telemetry Bearer token (&gt;=16 chars)</td></tr>
+                  <tr><td><code>-stripe-base-url</code></td><td>string</td><td><code>https://api.stripe.com</code></td><td>Stripe API HTTPS base URL (explicit user-configured egress)</td></tr>
+                  <tr><td><code>-stripe-key-file</code></td><td>string</td><td><em>optional</em></td><td>Path to <code>0600</code> file containing Stripe API key</td></tr>
+                  <tr><td><code>-stripe-webhook-file</code></td><td>string</td><td><em>optional</em></td><td>Path to <code>0600</code> file containing Stripe webhook secret</td></tr>
+                  <tr><td><code>-data-dir</code></td><td>string</td><td><code>./kintaro_data</code></td><td>Directory for append-only ledger files</td></tr>
+                  <tr><td><code>-ledger</code></td><td>string</td><td><em>optional</em></td><td>Explicit path for audit ledger JSONL</td></tr>
+                  <tr><td><code>-master-seed-file</code></td><td>string</td><td><em>optional</em></td><td>0600 file containing 32-byte / 64-hex master seed</td></tr>
+                  <tr><td><code>-skip-dumpable</code></td><td>bool</td><td><code>false</code></td><td>Skip Linux <code>PR_SET_DUMPABLE=0</code> hardening (debug only)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="ports-codes">
+            <h2 data-i18n="doc_s3">3. 4-Port Loopback Matrix &amp; Deterministic Codes</h2>
+            <ul>
+              <li><code>127.0.0.1:8080</code> — <code>POST /mcp</code> (MCP HTTP ingress) or local <code>-transport stdio</code>.</li>
+              <li><code>127.0.0.1:8081</code> — <code>POST /api/v1/webhooks/stripe</code> (Stripe webhook verification).</li>
+              <li><code>127.0.0.1:9090</code> — <code>GET /api/v1/telemetry</code> (read-only metrics, optional Bearer token &gt;=16 chars).</li>
+              <li><code>127.0.0.1:9091</code> — <code>radar --web</code>, <code>status</code>, <code>kill</code> (L2), <code>resume</code> (L0) (strict loopback; non-loopback rejected with exit code <code>2</code>).</li>
+            </ul>
+            <h3>HTTP, Kill-Switch &amp; CI Exit Codes</h3>
+            <ul>
+              <li><strong>HTTP <code>409</code></strong> — Duplicate idempotency / replay storm blocked locally.</li>
+              <li><strong>HTTP <code>503</code></strong> — Budget ceiling, <code>TX-CAP</code>, or Kill-Switch cutoff (<code>L0</code> armed → <code>L1</code> agent-isolated → <code>L2</code> operator emergency stop).</li>
+              <li><strong>CI Exit Codes</strong> — <code>0</code> intact chain &amp; proofs · <code>1</code> tamper / invalid signature detected · <code>2</code> non-loopback bind, missing pubkey, CLI or I/O error.</li>
+            </ul>
+          </section>
+
+          <section id="radar-kill">
+            <h2 data-i18n="doc_s4">4. Radar Cockpit, Kill-Switch &amp; Resume</h2>
+            <div class="code-copy-box">
+              <code id="doc-rk">kintaro radar --web --web-addr 127.0.0.1:9091 &amp;&amp; KINTARO_ADMIN_TOKEN="&lt;16+chars&gt;" kintaro kill -reason "budget-anomaly" &amp;&amp; KINTARO_ADMIN_TOKEN="&lt;16+chars&gt;" kintaro resume</code>
+              <button type="button" class="copy-mini" data-copy="doc-rk" data-i18n="copy">Copy</button>
+            </div>
+          </section>
+
+          <section id="stateseal">
+            <h2 data-i18n="doc_s5">5. StateSeal 171 B, Ed25519 Proofs &amp; Forensic BlackBox</h2>
+            <p>Each committed record seals a deterministic 171-byte canonical payload (<code>GV1=c7580341c9899531</code>), appends <code>X-Kintaro-Proof</code> (Ed25519) into a <code>0600</code> JSONL ledger, and supports Merkle inclusion proofs via <code>-target-seq</code>.</p>
+            <div class="code-copy-box">
+              <code id="doc-ip">kintaro incident-pack -incident-id INC-001 -rule "TX_CAP_EXCEEDED" -target-seq 18 -out-html report.html -out-json report.json ledger.jsonl</code>
+              <button type="button" class="copy-mini" data-copy="doc-ip" data-i18n="copy">Copy</button>
+            </div>
+          </section>
+
+          <section id="cli-13">
+            <h2 data-i18n="doc_s6">6. All 13 CLI Commands (4 Embedded Locales: en, fr, ja, zh)</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Command</th><th>Category</th><th>Exact Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td><code>kintaro demo</code></td><td>Core</td><td>Autonomous shield simulation, replay/tamper self-checks, optional <code>-out-ledger</code></td></tr>
+                  <tr><td><code>kintaro serve</code></td><td>Core</td><td>Start local MCP proxy (<code>http</code>/<code>stdio</code>), Stripe webhooks &amp; telemetry</td></tr>
+                  <tr><td><code>kintaro radar [--web]</code></td><td>Core</td><td>ANSI terminal cockpit or embedded loopback web UI (<code>127.0.0.1:9091</code>)</td></tr>
+                  <tr><td><code>kintaro verify &lt;file&gt;</code></td><td>Core</td><td>Offline ledger audit (<code>fail-fast</code> | <code>full-audit</code>, <code>-require-ed25519</code>, exit <code>0/1/2</code>)</td></tr>
+                  <tr><td><code>kintaro incident-pack &lt;file&gt;</code></td><td>Core</td><td>Build standalone HTML &amp; JSON BlackBox with Merkle proof (<code>-target-seq</code>)</td></tr>
+                  <tr><td><code>kintaro doctor</code></td><td>Ops</td><td>Check StateSeal parity, <code>0600</code> ledger permissions, and local ports <code>9090/9091</code></td></tr>
+                  <tr><td><code>kintaro status</code></td><td>Ops</td><td>Query loopback runtime state (<code>-json</code> supported)</td></tr>
+                  <tr><td><code>kintaro bench</code></td><td>Ops</td><td>Measure local RAM cut, <code>fsync</code>+Ed25519, and offline verify throughput</td></tr>
+                  <tr><td><code>kintaro kill</code></td><td>Ops</td><td>Trigger local Kill-Switch L2 (Bearer token via <code>KINTARO_ADMIN_TOKEN</code>)</td></tr>
+                  <tr><td><code>kintaro resume</code></td><td>Ops</td><td>Re-arm Kill-Switch back to L0</td></tr>
+                  <tr><td><code>kintaro lang [en|fr|ja|zh]</code></td><td>Ops</td><td>Switch between the 4 embedded binary CLI locales</td></tr>
+                  <tr><td><code>kintaro help [cmd|-i]</code></td><td>Ops</td><td>Display command help or interactive language selector</td></tr>
+                  <tr><td><code>kintaro version</code></td><td>Ops</td><td>Print Go build info, <code>0 float64</code> status, and StateSeal 171 B parity</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="hardening">
+            <h2 data-i18n="doc_s7">7. OS Hardening, Sandbox Audit &amp; macOS Gatekeeper</h2>
+            <ul>
+              <li><strong>Linux hardening:</strong> Keep <code>PR_SET_DUMPABLE=0</code> active (do not pass <code>-skip-dumpable</code> in production) and enforce <code>chmod 0600</code> on Stripe keys, webhook secrets, telemetry tokens, and <code>ledger.jsonl</code>.</li>
+              <li><strong>PCI DSS v4.0.1 / DORA / GDPR retention:</strong> Ship signed <code>ledger.jsonl</code> and <code>incident-pack</code> bundles to immutable WORM storage for 12-month retention.</li>
+              <li><strong>Hermetic zero-egress verification:</strong> Run inside <code>docker run --network=none</code> or under <code>strace -f -e trace=network kintaro demo -plain</code>.</li>
+              <li><strong>macOS arm64 Gatekeeper:</strong> After <code>shasum -a 256 -c SHA256SUMS --ignore-missing</code>, run <code>xattr -d com.apple.quarantine ./kintaro-darwin-arm64</code>.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-meta">
+          <a class="brand" href="./index.html" aria-label="KINTARO home">
+            <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="12" fill="#0b0f14"/>
+              <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
+              <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
+            </svg>
+            <span class="brand-wordmark">KINTARO</span>
+            <span class="version-pill">v1.1.0</span>
+          </a>
+          <p>Pure Go (CGO_ENABLED=0) · 0 float64 · 13 CLI Commands · 4 Embedded CLI Locales (en, fr, ja, zh).</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer links">
+          <a href="./index.html">Product</a>
+          <a href="./system-card.html">System Card</a>
+          <a href="./verify.html">Offline Verifier</a>
+          <a href="./llms.txt">llms.txt</a>
+          <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
+        <span>kintaro.atlas@proton.me</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

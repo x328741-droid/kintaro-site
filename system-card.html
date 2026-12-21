@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0D1117">
+  <meta name="description" content="KINTARO v1.1.0 System Card — Empirical latency physics, IEEE 754 float64 proof, adversarial evaluations, HashiCorp-style threat model, 11-standard compliance matrix &amp; GDPR notice.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://x328741-droid.github.io/kintaro-site/system-card.html">
+  <meta property="og:title" content="KINTARO v1.1.0 — System Card, Threat Model &amp; 11-Standard Matrix">
+  <meta property="og:description" content="Honest latency physics (~250 µs RAM vs ~11 ms fsync), 0 float64 proof, Threat Model, and 11 global compliance standards.">
+  <meta property="og:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KINTARO v1.1.0 — System Card &amp; Compliance Matrix">
+  <meta name="twitter:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
+  <title>System Card &amp; 11-Standard Compliance Matrix — KINTARO v1.1.0</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./i18n/en.js" defer></script>
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Primary navigation">
+      <a class="brand" href="./index.html" aria-label="KINTARO home">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="#0b0f14"/>
+          <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
+          <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
+        </svg>
+        <span class="brand-wordmark">KINTARO</span>
+        <span class="version-pill">v1.1.0</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="./index.html" data-i18n="nav_product">Product</a>
+        <a href="./index.html#architecture" data-i18n="nav_arch">Architecture</a>
+        <a href="./index.html#serve-studio" data-i18n="nav_serve">kintaro serve</a>
+        <a href="./index.html#video-proofs" data-i18n="nav_videos">Video Proofs</a>
+        <a href="./index.html#compliance" data-i18n="nav_compliance">Compliance &amp; GDPR</a>
+        <a href="./system-card.html" aria-current="page" data-i18n="nav_syscard">System Card</a>
+        <a href="./verify.html" data-i18n="nav_verify">Offline Verifier</a>
+        <a href="./docs.html" data-i18n="nav_docs">Docs</a>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-gh" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Language · <strong id="lang-active-code">EN</strong> ▾</span>
+          </button>
+          <div class="lang-menu hidden" id="lang-menu" role="menu" aria-label="Select website language">
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="true" data-lang="en"><span>English</span><span class="lang-item-code">EN</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="fr"><span>Français</span><span class="lang-item-code">FR</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="es"><span>Español</span><span class="lang-item-code">ES</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="de"><span>Deutsch</span><span class="lang-item-code">DE</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="pt"><span>Português</span><span class="lang-item-code">PT</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="it"><span>Italiano</span><span class="lang-item-code">IT</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ja"><span>日本語</span><span class="lang-item-code">JA</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="zh"><span>简体中文</span><span class="lang-item-code">ZH</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ko"><span>한국어</span><span class="lang-item-code">KO</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="hi"><span>हिन्दी</span><span class="lang-item-code">HI</span></button>
+          </div>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 1. METHODOLOGY & TRANSPARENCY -->
+    <section class="hero-band band-grid">
+      <div class="wrap">
+        <span class="kicker" data-i18n="sc_kicker">SYSTEM CARD · KINTARO AI EDITION v1.1.0-PURE-GO</span>
+        <h1 class="hero-h1" data-i18n="sc_h1">Empirical Physics, Threat Model &amp; <span class="accent">11-Standard Matrix</span></h1>
+        <p class="hero-sub" data-i18n="sc_sub">Every latency number on this card comes from local executions of <code>kintaro demo -plain</code> and <code>kintaro bench -plain</code> on <code>go1.22.2 linux/amd64</code>. Transparency notice: <strong>no independent third-party benchmark has been published to date</strong>; every test is reproducible offline in under 60 seconds on your own hardware.</p>
+      </div>
+    </section>
+
+    <!-- 2. HONEST LATENCY PHYSICS + SVG CHART #3 -->
+    <section class="band-light sec" id="latency-physics">
+      <div class="wrap">
+        <span class="kicker">01 / HONEST LATENCY PHYSICS</span>
+        <h2 class="sec-title" data-i18n="sc_lat_title">~250 µs RAM Cut vs ~10–11.4 ms Durable fsync (97% SSD Physics)</h2>
+        <p class="sec-lead" data-i18n="sc_lat_lead">KINTARO separates fast RAM rejections from durable disk-committed authorizations. On consumer SSDs without Power-Loss Protection (PLP), <code>fsync()</code> accounts for ~97% of allowed-tx latency; on enterprise NVMe with PLP, <code>fsync()</code> drops below <code>0.15 ms</code>. Even on consumer SSD, ~10 ms represents only ~5% of a typical ~200 ms Stripe HTTPS round-trip.</p>
+
+        <div class="chart-box">
+          <h3 data-i18n="chart3_title">Chart 3 — Measured Latency Breakdown: RAM Cut vs Durable fsync+Ed25519 vs Stripe RTT (200 ms)</h3>
+          <svg class="chart-svg" viewBox="0 0 960 245" role="img" aria-label="Latency breakdown comparing 250 microsecond RAM cut, 11.4 millisecond durable fsync with 97 percent disk physics, and 200 millisecond Stripe RTT">
+            <rect x="0" y="0" width="960" height="245" fill="#F6F8FA" rx="8"/>
+            <text x="24" y="38" fill="#0D1117" font-size="12" font-weight="800">RAM Breaker Cut (P50 / P95)</text>
+            <rect x="260" y="23" width="12" height="22" fill="#10B981" rx="3"/>
+            <text x="282" y="39" fill="#047857" font-size="12" font-weight="800">117 µs P50 · 226–306 µs P95 (Pure int64 RAM · 7,327 ops/s)</text>
+
+            <text x="24" y="88" fill="#0D1117" font-size="12" font-weight="800">Durable Commit (NVMe PLP)</text>
+            <rect x="260" y="73" width="24" height="22" fill="#3B82F6" rx="3"/>
+            <text x="294" y="89" fill="#1D4ED8" font-size="12" font-weight="800">&lt; 0.45 ms (NVMe PLP fsync &lt; 0.15 ms + Go + Ed25519)</text>
+
+            <text x="24" y="138" fill="#0D1117" font-size="12" font-weight="800">Durable Commit (Consumer SSD)</text>
+            <rect x="260" y="123" width="150" height="22" fill="#F59E0B" rx="3"/>
+            <rect x="410" y="123" width="5" height="22" fill="#3B82F6"/>
+            <rect x="415" y="123" width="3" height="22" fill="#10B981"/>
+            <text x="428" y="139" fill="#0D1117" font-size="12" font-weight="800">10.1–11.4 ms P50 (97% SSD fsync · 2.5% Go · 0.5% Ed25519+SHA-256)</text>
+
+            <text x="24" y="192" fill="#0D1117" font-size="12" font-weight="800">Typical Stripe HTTPS RTT</text>
+            <rect x="260" y="177" width="640" height="22" fill="#CBD5E1" rx="3"/>
+            <text x="274" y="192" fill="#0D1117" font-size="12" font-weight="800">~200 ms upstream payment network RTT (KINTARO durable audit ≈ 5% overhead)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE 0 FLOAT64 (IEEE 754 PROOF) -->
+    <section class="band-dark sec" id="zero-float">
+      <div class="wrap">
+        <span class="kicker">02 / DETERMINISTIC INTEGER ENGINE (0 FLOAT64)</span>
+        <h2 class="sec-title" data-i18n="sc_ieee_title">Why KINTARO Bans IEEE 754 <code>float64</code> Completely</h2>
+        <p class="sec-lead" data-i18n="sc_ieee_lead">Floating-point drift breaks both accounting caps and cross-language SHA-256/Ed25519 canonical signatures. Run real IEEE 754 binary64 math live below vs KINTARO's strict <code>int64</code> centime engine:</p>
+
+        <div class="sim-controls">
+          <button type="button" class="btn btn-amber" id="ieee-run-btn" data-i18n="sc_ieee_btn">⚡ Compute Live IEEE 754 Drift vs int64</button>
+        </div>
+
+        <div class="ieee-grid" id="ieee-grid" aria-live="polite">
+          <div class="ieee-card">
+            <strong>33.80 × 100 (EUR → centimes)</strong>
+            <div>IEEE 754 float64: <span class="val-red" id="ieee-1">3379.999999999999545</span></div>
+            <div>KINTARO int64: <span class="val-green">3380</span></div>
+          </div>
+          <div class="ieee-card">
+            <strong>19.99 × 100 (USD → cents)</strong>
+            <div>IEEE 754 float64: <span class="val-red" id="ieee-2">1998.9999999999998</span></div>
+            <div>KINTARO int64: <span class="val-green">1999</span></div>
+          </div>
+          <div class="ieee-card">
+            <strong>1000 × $0.03 Cumulative Sum</strong>
+            <div>IEEE 754 float64: <span class="val-red" id="ieee-3">29.970000000000379</span></div>
+            <div>KINTARO int64: <span class="val-green">3000 ($30.00 exact)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 4 REPRODUCIBLE ADVERSARIAL EVALUATIONS -->
+    <section class="band-paper sec" id="adversarial">
+      <div class="wrap">
+        <span class="kicker">03 / ADVERSARIAL SELF-CHECKS (REPRODUCIBLE OFFLINE)</span>
+        <h2 class="sec-title" data-i18n="sc_adv_title">4 Built-In Adversarial Evaluations in v1.1.0</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Evaluation</th>
+                <th scope="col">Attack Pattern</th>
+                <th scope="col">Observed Result (v1.1.0-pure-go)</th>
+                <th scope="col">Proof</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Surgical Budget &amp; TX-CAP Isolation</strong></td>
+                <td>4 rogue agents hit budget / single-tx cap alongside 3 active agents</td>
+                <td><code>4 BLOCKED (221–297 µs)</code> · <code>3 [ACTIVE]</code> · <code>kill_503=18</code></td>
+                <td><a href="./index.html#video-proofs">Video #1 &amp; #2 →</a></td>
+              </tr>
+              <tr>
+                <td><strong>2. 30s Replay Storm Stress Test</strong></td>
+                <td>Duplicate idempotency burst (<code>-burst 32</code>)</td>
+                <td><code>PASS (allow=16, replay_409=34, kill_503=29, wai=true)</code></td>
+                <td><a href="./index.html#video-proofs">Video #1 →</a></td>
+              </tr>
+              <tr>
+                <td><strong>3. 1-Byte Ledger Tamper Detection</strong></td>
+                <td>Mutate 1 byte in <code>ledger.jsonl</code> (<code>1500 → 1501</code>)</td>
+                <td><code>FAILED (KTR_04_TAMPER_DETECTED) · EXIT=1</code></td>
+                <td><a href="./index.html#video-proofs">Video #3 →</a></td>
+              </tr>
+              <tr>
+                <td><strong>4. Zero Hidden Egress Audit</strong></td>
+                <td><code>strace -f -e trace=network kintaro demo -plain</code></td>
+                <td>100% sockets bound/connected to <code>127.0.0.1</code> only</td>
+                <td><a href="./index.html#video-proofs">Video #4 →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HASHICORP-STYLE LUCID THREAT MODEL -->
+    <section class="band-light sec" id="threat-model">
+      <div class="wrap">
+        <span class="kicker">04 / THREAT MODEL (HASHICORP VAULT STYLE)</span>
+        <h2 class="sec-title" data-i18n="sc_tm_title">What KINTARO Neutralizes vs Explicitly Out of Scope</h2>
+        <div class="threat-two">
+          <article class="threat-box in-scope">
+            <h3>Neutralized / Detected / Mitigated</h3>
+            <ul>
+              <li><strong>Agentic spend loops &amp; smurfing:</strong> Synchronous pre-execution <code>int64</code> budget ceiling (<code>-budget-minor</code>) &amp; <code>TX-CAP</code> → <code>HTTP 503</code>.</li>
+              <li><strong>Replay attacks:</strong> Idempotency replay storm rejection → <code>HTTP 409</code>.</li>
+              <li><strong>Lateral blast radius:</strong> Per-<code>AGENT ID</code> freeze isolates rogue workloads without stopping healthy agents.</li>
+              <li><strong>Post-incident audit alteration:</strong> Append-only <code>0600</code> JSONL, canonical 171 B <code>StateSeal</code>, Ed25519 <code>X-Kintaro-Proof</code>, Merkle proofs (<code>-target-seq</code>), CI <code>verify</code> exit <code>0/1/2</code>.</li>
+              <li><strong>Accidental control-plane exposure:</strong> Non-loopback binds rejected with exit code <code>2</code>; <code>kill</code>/<code>resume</code> enforce Bearer tokens (&gt;=16 chars); Linux <code>PR_SET_DUMPABLE=0</code> active by default.</li>
+            </ul>
+          </article>
+          <article class="threat-box out-scope">
+            <h3>Explicitly Out of Scope (Assumed Host Boundaries)</h3>
+            <ul>
+              <li><strong>Compromised host root / kernel:</strong> A privileged attacker with root access on the host can bypass userland controls or modify binaries before execution.</li>
+              <li><strong>Direct Stripe bypass:</strong> If an agent holds a raw Stripe key directly and bypasses <code>kintaro serve</code>, KINTARO cannot intercept its traffic.</li>
+              <li><strong>Upstream Stripe API outage or key compromise outside KINTARO:</strong> KINTARO forwards allowed calls to <code>-stripe-base-url</code>; protect key files at <code>0600</code> and rotate via Stripe.</li>
+              <li><strong>Proprietary binary verification responsibility:</strong> Source code is closed; operators must verify <code>SHA256SUMS</code> and inspect <code>install.sh</code> before deployment.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REGULATORY TIMELINE (SVG CHART #4) & 11-STANDARD MATRIX -->
+    <section class="band-paper sec" id="compliance-matrix">
+      <div class="wrap">
+        <span class="kicker">05 / GLOBAL COMPLIANCE &amp; REGULATORY TIMELINE (2025–2028)</span>
+        <h2 class="sec-title" data-i18n="sc_comp_title">11-Standard Compliance Matrix &amp; Enforcement Roadmap</h2>
+        <p class="legal-disclaimer" data-i18n="legal_rigor"><strong>Legal &amp; Compliance Precision:</strong> KINTARO v1.1.0 provides deterministic technical controls and offline cryptographic evidence <em>in support of</em> organizational compliance programs. No software binary constitutes organizational certification or legal compliance on its own.</p>
+
+        <!-- SVG CHART #4: 2025–2028 Regulatory Timeline -->
+        <div class="chart-box">
+          <h3 data-i18n="chart4_title">Chart 4 — 2025–2028 Autonomous Payment &amp; AI Regulatory Timeline</h3>
+          <svg class="chart-svg" viewBox="0 0 960 190" role="img" aria-label="2025 to 2028 regulatory enforcement timeline from DORA and PCI DSS 4.0.1 through Stripe January 2027 to EU AI Act December 2027 and August 2028">
+            <rect x="0" y="0" width="960" height="190" fill="#F6F8FA" rx="8"/>
+            <line x1="60" y1="95" x2="900" y2="95" stroke="#0D1117" stroke-width="3"/>
+            <circle cx="90" cy="95" r="8" fill="#10B981"/><text x="90" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#0D1117">Jan 2025</text><text x="90" y="128" text-anchor="middle" font-size="11" fill="#334155">DORA Active</text>
+            <circle cx="250" cy="95" r="8" fill="#10B981"/><text x="250" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#0D1117">Mar 2025</text><text x="250" y="128" text-anchor="middle" font-size="11" fill="#334155">PCI DSS v4.0.1</text>
+            <circle cx="430" cy="95" r="9" fill="#EF4444"/><text x="430" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">Jan 6, 2027</text><text x="430" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">Stripe UETA + 48h</text>
+            <circle cx="585" cy="95" r="9" fill="#F59E0B"/><text x="585" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">Jan 11, 2027</text><text x="585" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">mcp.stripe.com Keys</text>
+            <circle cx="745" cy="95" r="8" fill="#3B82F6"/><text x="745" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">Dec 2, 2027</text><text x="745" y="128" text-anchor="middle" font-size="11" fill="#334155">EU AI Act (2026/1744)</text>
+            <circle cx="885" cy="95" r="8" fill="#3B82F6"/><text x="885" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">Aug 2, 2028</text><text x="885" y="128" text-anchor="middle" font-size="11" fill="#334155">High-Risk Full Scope</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Standard / Framework</th>
+                <th scope="col">Key Articles / Controls</th>
+                <th scope="col">Supporting KINTARO v1.1.0 Technical Controls</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>GDPR / RGPD</strong></td><td>Art. 5(1)(f), 25, 32, 33, Ch. V</td><td>Zero KINTARO cloud/telemetry (no Ch. V transfer), <code>0600</code> signed logs, 72h <code>incident-pack</code> forensics.</td></tr>
+              <tr><td>2</td><td><strong>EU AI Act</strong></td><td>Reg. 2024/1689 &amp; Digital Omnibus 2026/1744 (Dec 2, 2027 / Aug 2, 2028)</td><td>Deterministic logging, human override (<code>kill</code> L2 / <code>resume</code> L0), dry-run <code>SHADOW_AUDIT</code>.</td></tr>
+              <tr><td>3</td><td><strong>DORA</strong></td><td>EU 2022/2554 (ICT Risk &amp; Incident Reporting)</td><td>Sub-millisecond RAM containment, loopback isolation, offline verifiable HTML/JSON incident bundles.</td></tr>
+              <tr><td>4</td><td><strong>PCI DSS v4.0.1</strong></td><td>Req. 10.3–10.5 (Audit Integrity &amp; 12-Month WORM)</td><td>Append-only <code>0600</code> JSONL + Ed25519 + Merkle proofs ready for 12-month WORM archiving.</td></tr>
+              <tr><td>5</td><td><strong>SOC 2 Type II</strong></td><td>Trust Services Criteria CC6, CC7, CC8</td><td>Bearer-authenticated control plane (&gt;=16 chars), deterministic CI <code>verify</code> exit <code>0/1/2</code>.</td></tr>
+              <tr><td>6</td><td><strong>ISO/IEC 42001:2023</strong></td><td>AI Management System (AIMS) Controls</td><td>Quantifiable per-agent spend limits (<code>-budget-minor</code>) &amp; auditable control evidence.</td></tr>
+              <tr><td>7</td><td><strong>ISO/IEC 27001:2022</strong></td><td>Annex A.8.15 (Logging) &amp; A.8.24 (Cryptography)</td><td><code>StateSeal</code> 171 B canonical sealing, Ed25519 signatures, <code>PR_SET_DUMPABLE=0</code>.</td></tr>
+              <tr><td>8</td><td><strong>NIST AI RMF 1.0 &amp; CSF 2.0</strong></td><td>GOVERN / MAP / MEASURE / PROTECT / RESPOND</td><td>Measurable <code>kintaro bench</code> baselines, <code>SHADOW_AUDIT</code> testing, instant Kill-Switch containment.</td></tr>
+              <tr><td>9</td><td><strong>OWASP LLM 2025 &amp; Agentic 2026</strong></td><td>LLM06 Excessive Agency · LLM10 Unbounded Consumption · ASI01–ASI10</td><td>Hard integer spend caps, <code>TX-CAP</code>, replay storm rejection (<code>HTTP 409</code>), surgical agent freeze.</td></tr>
+              <tr><td>10</td><td><strong>NSA MCP Security Advisory</strong></td><td>May 2026 Guidance</td><td>Loopback-only control plane, local <code>stdio</code> transport, non-loopback rejection (exit <code>2</code>).</td></tr>
+              <tr><td>11</td><td><strong>Stripe UETA (Jan 6 &amp; 11, 2027) · CCPA/CPRA · Cyber Insurance 2026</strong></td><td>48h notification, restricted MCP keys, zero data sale, blast-radius cap</td><td>Pre-execution spend guard, zero third-party telemetry, 48h cryptographic BlackBox evidence.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRIVACY & GDPR NOTICE -->
+    <section class="band-light sec" id="privacy-rgpd">
+      <div class="wrap">
+        <span class="kicker">06 / WEBSITE PRIVACY &amp; GDPR NOTICE</span>
+        <h2 class="sec-title" data-i18n="sc_priv_title">Privacy-by-Design Guarantee (Zero Cookies, Zero Transfers)</h2>
+        <div class="gdpr-spotlight">
+          <h3>Zero Personal Data Collected on This Site (Art. 25 GDPR / ePrivacy)</h3>
+          <p>This static website hosted on GitHub Pages sets <strong>0 cookies</strong>, uses <strong>0 browser web storage</strong>, embeds <strong>0 analytics or third-party scripts</strong>, loads <strong>0 external fonts or CDNs</strong>, and enforces a strict browser Content-Security-Policy with <code>connect-src 'none'</code> and <code>referrer="no-referrer"</code>. Language selection propagates strictly in memory and via the optional URL query parameter <code>?lang=xx</code>. The <a href="./verify.html"><code>/verify.html</code></a> forensic tool executes 100% locally in your browser via the native Web Crypto API without uploading any file.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. INTERACTIVE INCIDENT-PACK BLACKBOX VIEWER -->
+    <section class="band-dark sec" id="blackbox-viewer">
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <span class="kicker">07 / FORENSIC INCIDENT-PACK VIEWER</span>
+            <h2 class="sec-title" data-i18n="sc_bb_title">Inspect a Real <code>kintaro.incident-pack.v1</code> JSON Bundle</h2>
+            <p class="sec-lead" data-i18n="sc_bb_lead">Captured verbatim from <code>kintaro incident-pack -incident-id INC-001 -rule TX_CAP_EXCEEDED -out-json report.json ledger.jsonl</code>.</p>
+          </div>
+          <button type="button" class="btn btn-amber" id="bb-toggle-btn" aria-expanded="true">Toggle Raw JSON / Summary</button>
+        </div>
+
+        <pre class="studio-pre" id="bb-json">{
+  "schema_version": "kintaro.incident-pack.v1",
+  "incident_id": "INC-001",
+  "ledger_verified": true,
+  "total_ledger_entries": 18,
+  "range_from_seq": 1,
+  "range_to_seq": 18,
+  "head_hash_hex": "a9d0602571b941540f091a1f07b59a7b51cccc70cbc94a49cd6355d817b8cfda",
+  "merkle_root_hex": "a46a19da22e242b81e7465cf1c87315b4f3a155e7e26b449af97a41917bd733b",
+  "rule_violated": "TX_CAP_EXCEEDED",
+  "transaction_summary": "Seq #18 [PAYMENT_COMMITTED] | id=demo-post-3 | agent=agent-treasury-03 | amount=1500 eur | status=COMMITTED",
+  "merkle_proof": {
+    "leaf_hash_hex": "a9d0602571b941540f091a1f07b59a7b51cccc70cbc94a49cd6355d817b8cfda",
+    "expected_root_hex": "a46a19da22e242b81e7465cf1c87315b4f3a155e7e26b449af97a41917bd733b",
+    "depth": 2,
+    "verified": true
+  }
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-meta">
+          <a class="brand" href="./index.html" aria-label="KINTARO home">
+            <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="12" fill="#0b0f14"/>
+              <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
+              <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
+            </svg>
+            <span class="brand-wordmark">KINTARO</span>
+            <span class="version-pill">v1.1.0</span>
+          </a>
+          <p data-i18n="foot_lic">Compiled v1.1.0 binaries distributed under the proprietary Evaluation &amp; Binary Distribution License (evaluation, internal testing &amp; non-commercial demos; commercial licensing &amp; private security reports: <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>).</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer links">
+          <a href="./index.html">Product</a>
+          <a href="./verify.html">Offline Verifier</a>
+          <a href="./docs.html">Docs</a>
+          <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
+          <a href="./llms.txt">llms.txt</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
+        <span>100% GDPR · 0 Cookies · CSP Strict · WCAG 2.2 AA</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

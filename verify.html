@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0D1117">
+  <meta name="description" content="KINTARO v1.1.0 Offline Forensic Verifier — 100% client-side SHA-256 chain verification via Web Crypto API with zero uploads and CSP connect-src none.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://x328741-droid.github.io/kintaro-site/verify.html">
+  <meta property="og:title" content="KINTARO v1.1.0 — Offline Ledger Verifier (Zero-Upload)">
+  <meta property="og:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
+  <title>Offline Forensic Verifier (Zero-Upload) — KINTARO v1.1.0</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./i18n/en.js" defer></script>
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/main.js" defer></script>
+  <script src="./js/verifier.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Primary navigation">
+      <a class="brand" href="./index.html" aria-label="KINTARO home">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="#0b0f14"/>
+          <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
+          <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
+        </svg>
+        <span class="brand-wordmark">KINTARO</span>
+        <span class="version-pill">v1.1.0</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="./index.html" data-i18n="nav_product">Product</a>
+        <a href="./index.html#architecture" data-i18n="nav_arch">Architecture</a>
+        <a href="./index.html#serve-studio" data-i18n="nav_serve">kintaro serve</a>
+        <a href="./index.html#video-proofs" data-i18n="nav_videos">Video Proofs</a>
+        <a href="./index.html#compliance" data-i18n="nav_compliance">Compliance &amp; GDPR</a>
+        <a href="./system-card.html" data-i18n="nav_syscard">System Card</a>
+        <a href="./verify.html" aria-current="page" data-i18n="nav_verify">Offline Verifier</a>
+        <a href="./docs.html" data-i18n="nav_docs">Docs</a>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-gh" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Language · <strong id="lang-active-code">EN</strong> ▾</span>
+          </button>
+          <div class="lang-menu hidden" id="lang-menu" role="menu" aria-label="Select website language">
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="true" data-lang="en"><span>English</span><span class="lang-item-code">EN</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="fr"><span>Français</span><span class="lang-item-code">FR</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="es"><span>Español</span><span class="lang-item-code">ES</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="de"><span>Deutsch</span><span class="lang-item-code">DE</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="pt"><span>Português</span><span class="lang-item-code">PT</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="it"><span>Italiano</span><span class="lang-item-code">IT</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ja"><span>日本語</span><span class="lang-item-code">JA</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="zh"><span>简体中文</span><span class="lang-item-code">ZH</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ko"><span>한국어</span><span class="lang-item-code">KO</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="hi"><span>हिन्दी</span><span class="lang-item-code">HI</span></button>
+          </div>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="deadline-banner">
+    <div class="wrap deadline-inner">
+      <div class="deadline-item">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <strong data-i18n="ver_banner">100% Client-Side Execution · Zero Uploads · Zero Network Requests (CSP connect-src 'none') · Native Web Crypto API</strong>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="band-dark sec">
+      <div class="wrap">
+        <span class="kicker">OFFLINE CRYPTOGRAPHIC AUDIT TOOL</span>
+        <h1 class="hero-h1" data-i18n="ver_h1">Zero-Upload <span class="accent">ledger.jsonl</span> Forensic Verifier</h1>
+        <p class="hero-sub" data-i18n="ver_sub">Drop any KINTARO <code>ledger.jsonl</code> file or load a real v1.1.0 sample below. Verification computes native <code>crypto.subtle.digest('SHA-256')</code> chain linkage, sequence monotonicity, and payload integrity locally in your browser.</p>
+
+        <div class="sim-controls">
+          <button type="button" class="btn btn-emerald" id="ver-load-valid" data-i18n="ver_b1">Load Valid Demo Ledger → EXIT 0</button>
+          <button type="button" class="btn btn-crimson" id="ver-load-tampered" data-i18n="ver_b2">Load Tampered Ledger (1 Byte Altered) → EXIT 1</button>
+          <button type="button" class="btn btn-amber" id="ver-mutate-live" data-i18n="ver_b3">⚡ Modify 1 Byte Live &amp; Re-Verify</button>
+          <button type="button" class="btn btn-dark-ghost" id="ver-run-btn" data-i18n="ver_b4">Run SHA-256 Audit</button>
+        </div>
+
+        <div class="dropzone" id="ver-dropzone">
+          <p data-i18n="ver_drop">Drag &amp; drop a <code>ledger.jsonl</code> file here, or choose a file locally (never uploaded):</p>
+          <input type="file" id="ver-file-input" accept=".jsonl,.json,.txt" aria-label="Choose local ledger.jsonl file">
+        </div>
+
+        <label class="sr-only" for="ver-textarea">Ledger JSONL content</label>
+        <textarea class="verify-textarea" id="ver-textarea" spellcheck="false" placeholder="Paste ledger.jsonl lines here or click 'Load Valid Demo Ledger'..."></textarea>
+
+        <div class="tamper-banner is-ok" id="ver-result" aria-live="polite">
+          <span id="ver-result-title">READY · Load a ledger to run offline SHA-256 verification.</span>
+          <span class="tabular" id="ver-result-meta">EXIT —</span>
+        </div>
+
+        <pre class="studio-pre" id="ver-report">Waiting for ledger input...</pre>
+
+        <div class="challenge-box">
+          <h3 data-i18n="ver_ci_title">Production CI Verification (Binary CLI — Full Ed25519 + StateSeal 171 B)</h3>
+          <p data-i18n="ver_ci_desc">For strict cryptographic signature enforcement in CI pipelines, run the compiled binary directly (returns exit <code>0</code> valid, <code>1</code> tamper, <code>2</code> config/I/O error):</p>
+          <div class="code-copy-box">
+            <code id="ver-ci-cmd">kintaro verify -mode full-audit -require-ed25519 -pubkey-hex &lt;64-char-ed25519-pubkey&gt; ledger.jsonl</code>
+            <button type="button" class="copy-mini" data-copy="ver-ci-cmd" data-i18n="copy">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-meta">
+          <a class="brand" href="./index.html" aria-label="KINTARO home">
+            <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="12" fill="#0b0f14"/>
+              <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
+              <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
+            </svg>
+            <span class="brand-wordmark">KINTARO</span>
+            <span class="version-pill">v1.1.0</span>
+          </a>
+          <p>100% Client-Side Verification · CSP <code>connect-src 'none'</code> · Zero Data Leaves Your Machine.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer links">
+          <a href="./index.html">Product</a>
+          <a href="./system-card.html">System Card</a>
+          <a href="./docs.html">Docs</a>
+          <a href="./system-card.html#privacy-rgpd">Privacy &amp; GDPR</a>
+          <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
+        <span>kintaro.atlas@proton.me</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

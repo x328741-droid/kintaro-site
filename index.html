@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0D1117">
-  <meta name="description" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker for AI Agents. Pure Go (CGO_ENABLED=0), 0 float64, ~117 µs RAM breaker cuts, ~11.8 ms durable fsync + Ed25519 JSONL audit.">
+  <meta name="description" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker for AI Agents. Pure Go (CGO_ENABLED=0), 0 float64, ~250 µs RAM cutoff, ~10 ms durable fsync + Ed25519 JSONL audit.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://x328741-droid.github.io/kintaro-site/">
   <meta property="og:title" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker">
-  <meta property="og:description" content="Place KINTARO locally in front of AI agent payment calls (POST /mcp or stdio) and Stripe. Integer-centime budgets, surgical RAM cuts (~117–306 µs), Ed25519 + Merkle offline audit.">
+  <meta property="og:description" content="One runaway AI agent can drain $29,400/min on Stripe. kintaro serve stops it in ~250 µs in RAM with Ed25519 offline audit and zero KINTARO cloud.">
   <meta property="og:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,741 +20,980 @@
   <meta name="twitter:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
   <title>KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./i18n/en.js" defer></script>
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/main.js" defer></script>
+  <script src="./js/arch-anim.js" defer></script>
+  <script src="./js/simulator.js" defer></script>
+  <script src="./js/serve-studio.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
 
   <header class="site-header">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <div class="nav-brand-group">
-        <a class="brand" href="#top" aria-label="KINTARO home">
-          <span class="brand-wordmark">KINTARO</span>
-        </a>
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="version-badge">v1.1.0</span>
-      </div>
+    <nav class="nav wrap" aria-label="Primary navigation">
+      <a class="brand" href="./index.html" aria-label="KINTARO home">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="#0b0f14"/>
+          <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
+          <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
+        </svg>
+        <span class="brand-wordmark">KINTARO</span>
+        <span class="version-pill">v1.1.0</span>
+      </a>
 
       <div class="nav-links" id="nav-links">
-        <a href="#architecture" data-i18n="nav_architecture">Architecture</a>
-        <a href="#demo" data-i18n="nav_demo">Demo</a>
-        <a href="#workflow" data-i18n="nav_workflow">Workflow</a>
-        <a href="#benchmarks" data-i18n="nav_benchmarks">Benchmarks</a>
-        <a href="#security" data-i18n="nav_security">Threat Model</a>
-        <a href="#download" data-i18n="nav_download">Download</a>
-        <a href="#contact" data-i18n="nav_contact">Contact</a>
-        <a class="nav-github-mobile" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
-        </a>
+        <a href="./index.html" aria-current="page" data-i18n="nav_product">Product</a>
+        <a href="./index.html#architecture" data-i18n="nav_arch">Architecture</a>
+        <a href="./index.html#serve-studio" data-i18n="nav_serve">kintaro serve</a>
+        <a href="./index.html#video-proofs" data-i18n="nav_videos">Video Proofs</a>
+        <a href="./index.html#compliance" data-i18n="nav_compliance">Compliance &amp; GDPR</a>
+        <a href="./system-card.html" data-i18n="nav_syscard">System Card</a>
+        <a href="./verify.html" data-i18n="nav_verify">Offline Verifier</a>
+        <a href="./docs.html" data-i18n="nav_docs">Docs</a>
       </div>
 
       <div class="nav-right">
-        <a class="nav-github" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
-        </a>
+        <a class="nav-gh" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
-          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">JA</button>
-          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">ZH</button>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Language · <strong id="lang-active-code">EN</strong> ▾</span>
+          </button>
+          <div class="lang-menu hidden" id="lang-menu" role="menu" aria-label="Select website language">
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="true" data-lang="en"><span>English</span><span class="lang-item-code">EN</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="fr"><span>Français</span><span class="lang-item-code">FR</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="es"><span>Español</span><span class="lang-item-code">ES</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="de"><span>Deutsch</span><span class="lang-item-code">DE</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="pt"><span>Português</span><span class="lang-item-code">PT</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="it"><span>Italiano</span><span class="lang-item-code">IT</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ja"><span>日本語</span><span class="lang-item-code">JA</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="zh"><span>简体中文</span><span class="lang-item-code">ZH</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ko"><span>한국어</span><span class="lang-item-code">KO</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="hi"><span>हिन्दी</span><span class="lang-item-code">HI</span></button>
+          </div>
         </div>
 
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
-          <span></span>
-          <span></span>
-          <span></span>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </nav>
   </header>
 
-  <main id="main" class="page-main">
-    <!-- 1. HERO DIRECT & SANS FICTION (10-SECOND TEST) -->
-    <section class="hero wrap" id="top">
-      <div class="spec-strip" aria-label="Technical specifications">
-        <span>Pure Go (<code>CGO_ENABLED=0</code>)</span>
-        <span><code>0 float64</code> (int64 centimes)</span>
-        <span>&lt; 9 MB static binary</span>
-        <span>CLI: <code>en / fr / ja / zh</code></span>
+  <!-- LIVE STRIPE JAN 2027 COUNTDOWN BANNER -->
+  <div class="deadline-banner" role="region" aria-label="Stripe 2027 enforcement deadlines">
+    <div class="wrap deadline-inner">
+      <div class="deadline-item">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <strong data-i18n="cd_jan6_label">Stripe UETA &amp; 48h Liability Cutoff (Jan 6, 2027 UTC):</strong>
+        <span class="countdown-chip tabular" id="cd-jan6" aria-live="off">--d --h --m --s</span>
       </div>
-
-      <h1>KINTARO</h1>
-      <p class="hero-subtitle" data-i18n="hero_subtitle">Local MCP Proxy &amp; Stripe Spend Circuit-Breaker for AI Agents.</p>
-      <p class="hero-intro" data-i18n="hero_intro">Place KINTARO locally in front of agent payment calls (POST /mcp on 127.0.0.1:8080 or stdio) and Stripe API/webhooks (-stripe-base-url, 127.0.0.1:8081). Enforce per-agent integer budgets (0 float64) with surgical RAM cuts (~117–306 µs, HTTP 409/503), durable fsync + Ed25519 JSONL audit (~11.8 ms), and dry-run SHADOW_AUDIT before ENFORCE.</p>
-
-      <div class="install-card">
-        <div class="install-header">
-          <div class="install-tabs" role="tablist" aria-label="Installation methods">
-            <button type="button" class="install-tab active" role="tab" aria-selected="true" aria-controls="install-inspect" data-install-tab="inspect" data-i18n="tab_inspect">Inspect &amp; Demo (Recommended)</button>
-            <button type="button" class="install-tab" role="tab" aria-selected="false" aria-controls="install-quick" data-install-tab="quick" data-i18n="tab_quick">Quick Install</button>
-          </div>
-          <div class="install-direct-links">
-            <a href="https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/kintaro">kintaro (Linux)</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/kintaro-darwin-arm64">kintaro-darwin-arm64</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/SHA256SUMS">SHA256SUMS</a>
-          </div>
-        </div>
-
-        <div class="hero-bar">
-          <div class="command-box" id="install-inspect" role="tabpanel">
-            <span class="command-prompt" aria-hidden="true">$</span>
-            <code id="install-inspect-cmd">curl -fsSL https://raw.githubusercontent.com/x328741-droid/kintaro/main/install.sh -o install.sh &amp;&amp; less install.sh &amp;&amp; sh install.sh &amp;&amp; kintaro demo -plain</code>
-            <button type="button" class="copy-btn" data-copy="install-inspect-cmd" aria-label="Copy inspectable install command">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span class="copy-label" data-i18n="copy">Copy</span>
-            </button>
-          </div>
-
-          <div class="command-box hidden" id="install-quick" role="tabpanel">
-            <span class="command-prompt" aria-hidden="true">$</span>
-            <code id="install-quick-cmd">curl -fsSL https://raw.githubusercontent.com/x328741-droid/kintaro/main/install.sh | sh</code>
-            <button type="button" class="copy-btn" data-copy="install-quick-cmd" aria-label="Copy quick install command">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span class="copy-label" data-i18n="copy">Copy</span>
-            </button>
-          </div>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#download" data-open-accordion="acc-download">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="btn_download">Download v1.1.0</span>
-            </a>
-            <a class="btn btn-secondary" href="#workflow" data-open-accordion="acc-workflow">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-              <span data-i18n="btn_workflow">4-Step Runbook</span>
-            </a>
-          </div>
-        </div>
+      <div class="deadline-item">
+        <strong data-i18n="cd_jan11_label">mcp.stripe.com Key Enforcement (Jan 11, 2027 UTC):</strong>
+        <span class="countdown-chip tabular" id="cd-jan11" aria-live="off">--d --h --m --s</span>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- 2. 4 REAL ENGINEERING PILLARS -->
-    <section class="features-section wrap mobile-accordion" id="features" data-accordion="acc-features">
-      <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-features">
-        <span class="accordion-title">
-          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          <span data-i18n="acc_features">Engineering Guarantees</span>
-        </span>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-
-      <div class="accordion-panel" id="panel-features">
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </div>
-            <div class="feature-body">
-              <h2 data-i18n="feat1_title">MCP Proxy &amp; Stripe Guard</h2>
-              <p data-i18n="feat1_desc">POST /mcp (127.0.0.1:8080) or stdio, Stripe webhooks (127.0.0.1:8081), per-agent -budget-minor &amp; TX-CAP limits, SHADOW_AUDIT vs ENFORCE, surgical agent freeze (HTTP 409/503, Kill-Switch L0→L1→L2).</p>
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            </div>
-            <div class="feature-body">
-              <h2 data-i18n="feat2_title">Deterministic Integer Core</h2>
-              <p data-i18n="feat2_desc">Pure Go (CGO_ENABLED=0), static binary &lt; 9 MB, zero float64 (int64 minor-unit arithmetic), Linux PR_SET_DUMPABLE=0 memory hardening, strict 0600 permissions on keys and ledgers.</p>
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <div class="feature-body">
-              <h2 data-i18n="feat3_title">Zero Kintaro Cloud &amp; Loopback Control</h2>
-              <p data-i18n="feat3_desc">No KINTARO cloud, no telemetry. Telemetry (9090) &amp; Radar/Kill/Resume (9091) locked to loopback (non-loopback rejected with exit 2). Only your configured Stripe URL (-stripe-base-url) leaves the host.</p>
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
-            </div>
-            <div class="feature-body">
-              <h2 data-i18n="feat4_title">Ed25519 &amp; Merkle Forensic Audit</h2>
-              <p data-i18n="feat4_desc">Fixed 171-byte canonical StateSeal (GV1=c7580341c9899531) chained in Ed25519-signed JSONL (X-Kintaro-Proof), Merkle proofs (-target-seq), verify exit codes 0/1/2, standalone HTML/JSON incident-pack.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. ARCHITECTURE, REAL DATA FLOW & EXACT PORT MATRIX -->
-    <section class="section-block wrap" id="architecture">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">01 / ARCHITECTURE &amp; NETWORK TOPOLOGY</span>
-          <h2 data-i18n="arch_heading">Real Data Flow &amp; Loopback Port Matrix</h2>
-        </div>
-        <p class="section-lead" data-i18n="arch_lead">Every listener binds to loopback by default; non-loopback control binds are rejected with exit code 2.</p>
-      </div>
-
-      <div class="arch-flow" role="region" aria-label="KINTARO architecture flow diagram">
-        <div class="flow-col">
-          <div class="flow-node">
-            <span class="flow-tag">INGRESS</span>
-            <strong>AI Agent / MCP Client</strong>
-            <code>POST 127.0.0.1:8080/mcp</code>
-            <span class="flow-sub" data-i18n="flow_stdio">or local <code>-transport stdio</code></span>
-          </div>
-          <div class="flow-node flow-node-muted">
-            <span class="flow-tag">WEBHOOKS</span>
-            <strong>Stripe Webhooks</strong>
-            <code>POST 127.0.0.1:8081/api/v1/webhooks/stripe</code>
-            <span class="flow-sub"><code>-stripe-webhook-file</code> (0600)</span>
-          </div>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true">→</div>
-
-        <div class="flow-col flow-col-center">
-          <div class="flow-node flow-node-core">
-            <span class="flow-tag flow-tag-amber">KINTARO ENGINE · PURE GO</span>
-            <strong data-i18n="flow_engine_title">Integer Spend &amp; Replay Guard</strong>
-            <ul class="flow-specs">
-              <li><code>0 float64</code> · <code>-budget-minor</code> &amp; <code>TX-CAP</code></li>
-              <li><code>ENFORCE</code> | <code>SHADOW_AUDIT</code></li>
-              <li>Kill-Switch <code>L0 → L1 → L2</code></li>
-              <li><code>PR_SET_DUMPABLE=0</code> · <code>0600</code></li>
-            </ul>
-          </div>
-          <div class="flow-node flow-node-control">
-            <span class="flow-tag">CONTROL PLANE (LOOPBACK ONLY)</span>
-            <code>GET 127.0.0.1:9090/api/v1/telemetry</code>
-            <code>127.0.0.1:9091 · radar --web / status / kill / resume</code>
-            <span class="flow-sub" data-i18n="flow_bearer">Bearer token &gt;= 16 chars (<code>KINTARO_ADMIN_TOKEN</code>)</span>
-          </div>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true">→</div>
-
-        <div class="flow-col">
-          <div class="flow-node flow-node-allow">
-            <span class="flow-tag flow-tag-green" data-i18n="flow_allow_tag">ALLOWED · ~11.8 ms P50</span>
-            <strong data-i18n="flow_allow_title">Stripe API + Durable Ledger</strong>
-            <code>-stripe-base-url https://api.stripe.com</code>
-            <span class="flow-sub" data-i18n="flow_allow_sub">Append-only JSONL <code>0600</code> · <code>fsync</code> + StateSeal 171B + Ed25519</span>
-          </div>
-          <div class="flow-node flow-node-block">
-            <span class="flow-tag flow-tag-red" data-i18n="flow_block_tag">BLOCKED IN RAM · ~117 µs P50</span>
-            <strong data-i18n="flow_block_title">Surgical Per-Agent Cut</strong>
-            <code>HTTP 409 (Replay) · HTTP 503 (Budget / TX-CAP / Kill)</code>
-            <span class="flow-sub" data-i18n="flow_block_sub">Rogue agent frozen; healthy agents remain <code>[ACTIVE]</code></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="table-wrap arch-table-wrap">
-        <table class="spec-table">
-          <thead>
-            <tr>
-              <th scope="col" data-i18n="port_th_bind">Default Bind / Target</th>
-              <th scope="col" data-i18n="port_th_flag">CLI Flag</th>
-              <th scope="col" data-i18n="port_th_role">Endpoint &amp; Role</th>
-              <th scope="col" data-i18n="port_th_policy">Exposure / Auth</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>127.0.0.1:8080</code></td>
-              <td><code>-mcp-addr</code> / <code>-transport</code></td>
-              <td data-i18n="port_mcp"><code>POST /mcp</code> (HTTP) or <code>stdio</code> — AI agent MCP proxy</td>
-              <td data-i18n="pol_loopback">Loopback default</td>
-            </tr>
-            <tr>
-              <td><code>127.0.0.1:8081</code></td>
-              <td><code>-webhook-addr</code></td>
-              <td data-i18n="port_webhook"><code>POST /api/v1/webhooks/stripe</code> — Stripe webhook ingress</td>
-              <td data-i18n="pol_webhook">Loopback · <code>-stripe-webhook-file</code> (0600)</td>
-            </tr>
-            <tr>
-              <td><code>127.0.0.1:9090</code></td>
-              <td><code>-telemetry-addr</code></td>
-              <td data-i18n="port_telemetry"><code>GET /api/v1/telemetry</code> — Local JSON metrics feed</td>
-              <td data-i18n="pol_telemetry">Loopback only · <code>-telemetry-token-file</code> (&gt;=16 chars)</td>
-            </tr>
-            <tr>
-              <td><code>127.0.0.1:9091</code></td>
-              <td><code>-web-addr</code> / <code>-addr</code></td>
-              <td data-i18n="port_radar"><code>radar --web</code>, <code>status</code>, <code>kill</code> (L2), <code>resume</code> (L0)</td>
-              <td data-i18n="pol_radar">Strict loopback (exit <code>2</code> otherwise) · <code>KINTARO_ADMIN_TOKEN</code></td>
-            </tr>
-            <tr>
-              <td><code>https://api.stripe.com</code></td>
-              <td><code>-stripe-base-url</code></td>
-              <td data-i18n="port_stripe">Outbound HTTPS payment API forwarded for allowed calls</td>
-              <td data-i18n="pol_stripe">Only user-configured egress · <code>-stripe-key-file</code> (0600)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 4. VISUAL DEMO + REAL EMPIRICAL OUTPUT -->
-    <section class="section-block wrap" id="demo">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">02 / LIVE RECORDING &amp; EMPIRICAL OUTPUT</span>
-          <h2 data-i18n="demo_heading">Surgical Isolation Under Replay &amp; Budget Attacks</h2>
-        </div>
-        <p class="section-lead" data-i18n="demo_lead">Observed output from <code>kintaro demo -plain</code> on v1.1.0-pure-go (<code>go1.22.2 linux/amd64</code>).</p>
-      </div>
-
-      <div class="demo-grid">
-        <div class="demo-frame">
-          <div class="demo-bar">
-            <div class="demo-dots" aria-hidden="true">
-              <span class="dot-red"></span>
-              <span class="dot-amber"></span>
-              <span class="dot-green"></span>
-            </div>
-            <span class="demo-title" data-i18n="demo_bar">kintaro demo — local replay &amp; kill-switch recording</span>
-            <span class="demo-badge"><i aria-hidden="true"></i> 127.0.0.1:8080</span>
-          </div>
-
-          <div class="demo-stage" id="demo-stage">
-            <video class="demo-video hidden" id="demo-video" autoplay muted loop playsinline preload="auto" poster="./assets/kintaro_demo.gif">
-              <source src="./assets/kintaro_demo.mp4" type="video/mp4">
-              <img class="demo-gif" src="./assets/kintaro_demo.gif" alt="KINTARO v1.1.0 local circuit-breaker terminal demonstration">
-            </video>
-            <img class="demo-gif hidden" id="demo-gif-fallback" alt="KINTARO v1.1.0 local circuit-breaker terminal demonstration">
-            <div class="demo-terminal-fallback" id="demo-terminal-fallback" role="region" aria-label="Empirical kintaro demo output">
-              <pre class="term-pre">$ kintaro demo -plain
-[•] ARMED | KILL-SWITCH: 258 µs | MODE: ENFORCE
-agent-billing-01   [ACTIVE]          64.00/500.00 EUR  10936 µs
-rogue-agent-alpha  [BLOCKED: BUDGET] 177.06/500.00 EUR   297 µs
-rogue-agent-beta   [BLOCKED: TX-CAP]   0.00/500.00 EUR   244 µs
-Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
-[✓] 1-Byte Tamper Check : PASS (exit=1 detected line=17)</pre>
-            </div>
-          </div>
-        </div>
-
-        <aside class="empirical-card" aria-label="Observed kintaro demo transcript">
-          <div class="empirical-head">
-            <span class="empirical-cmd"><code>$ kintaro demo -plain</code></span>
-            <span class="empirical-tag">v1.1.0-pure-go</span>
-          </div>
-          <pre class="empirical-pre">AGENT ID           STATUS             SPENT / BUDGET      LATENCY
-agent-billing-01   <span class="t-green">[ACTIVE]</span>           64.00/500.00 EUR   10936 µs
-agent-support-02   <span class="t-green">[ACTIVE]</span>           40.00/500.00 EUR   10565 µs
-agent-treasury-03  <span class="t-green">[ACTIVE]</span>           90.00/500.00 EUR    9670 µs
-rogue-agent-alpha  <span class="t-red">[BLOCKED: BUDGET]</span> 177.06/500.00 EUR     297 µs
-rogue-agent-beta   <span class="t-red">[BLOCKED: TX-CAP]</span>   0.00/500.00 EUR     244 µs
-rogue-agent-delta  <span class="t-red">[BLOCKED: TX-CAP]</span>   0.00/500.00 EUR     221 µs
-rogue-agent-gamma  <span class="t-red">[BLOCKED: BUDGET]</span> 247.37/500.00 EUR     258 µs
-
-<span class="t-dim">Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1</span>
-<span class="t-green">[✓]</span> Offline Ledger Audit : PASS (exit=0, entries=18, ed25519=18)
-<span class="t-green">[✓]</span> 1-Byte Tamper Check  : PASS (exit=1 detected line=17)
-<span class="t-green">[✓]</span> 30s Replay Stress    : PASS (allow=16, replay_409=34, kill_503=29)
-<span class="t-green">[✓]</span> Mutant Loop Kill-Sw  : PASS (allow=2, kill_503=14, ks_lat=258 µs)</pre>
-          <p class="empirical-note" data-i18n="empirical_note">Allowed transactions include durable <code>fsync</code> + Ed25519 (~10 ms); breaker cuts execute in RAM (~220–300 µs) while keeping healthy agents online.</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 5. 4-STEP COPYABLE WORKFLOW & REAL CLI / EXIT CODE REFERENCE -->
-    <section class="section-block wrap mobile-accordion" id="workflow" data-accordion="acc-workflow">
-      <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-workflow">
-        <span class="accordion-title">
-          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          <span data-i18n="acc_workflow">4-Step Workflow &amp; CLI Flags</span>
-        </span>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-
-      <div class="accordion-panel" id="panel-workflow">
-        <div class="section-head">
+  <main id="main">
+    <!-- ==================================================================
+         ACTE I — CINEMATIC HERO, SHOCK SNAPSHOT & CHOOSE YOUR LENS
+         ================================================================== -->
+    <section class="hero-band band-grid" id="top">
+      <div class="wrap">
+        <div class="hero-grid">
           <div>
-            <span class="section-kicker">03 / OPERATOR RUNBOOK</span>
-            <h2 data-i18n="workflow_heading">End-to-End 4-Step Workflow &amp; Real CLI Flags</h2>
+            <span class="kicker" data-i18n="hero_kicker">PURE GO (CGO_ENABLED=0) · 0 FLOAT64 · LOCAL MCP &amp; STRIPE GUARD</span>
+            <h1 class="hero-h1" data-i18n="hero_h1">One runaway AI agent can drain <span class="danger">$29,400/min</span> on Stripe. <code class="accent">kintaro serve</code> stops it in <span class="accent">250 µs</span>.</h1>
+            <p class="hero-sub" data-i18n="hero_sub">Drop a single static Go binary (&lt; 9 MB) between your AI agents (<code>POST 127.0.0.1:8080/mcp</code> or <code>stdio</code>) and Stripe (<code>-stripe-base-url</code>, webhooks <code>:8081</code>). Integer centime budgets, surgical per-agent RAM cutoffs (<code>HTTP 409/503</code>), durable <code>fsync</code> + Ed25519 JSONL audit, zero KINTARO cloud.</p>
+
+            <div class="hero-ctas">
+              <a class="btn btn-crimson" href="#simulator" id="cta-trigger-attack" data-i18n="cta_attack">▶ Trigger Live $49/tx Attack</a>
+              <a class="btn btn-amber" href="#serve-studio" data-i18n="cta_studio">Configure kintaro serve</a>
+              <a class="btn btn-dark-ghost" href="./system-card.html" data-i18n="cta_syscard">Compliance &amp; System Card →</a>
+            </div>
           </div>
-          <p class="section-lead" data-i18n="workflow_lead">Every flag below is verified directly against <code>kintaro &lt;cmd&gt; --help</code> (v1.1.0-pure-go).</p>
+
+          <aside class="shock-card" aria-label="Empirical shock snapshot">
+            <div class="shock-head">
+              <span>KINTARO v1.1.0 · EMPIRICAL SNAPSHOT</span>
+              <span class="badge-live">● ARMED · L0→L1</span>
+            </div>
+            <div class="shock-rows">
+              <div class="shock-row shock-row-danger">
+                <span data-i18n="snap_drain">Unprotected $49/tx × 10 req/s (10 min)</span>
+                <span class="shock-val val-red">$294,000.00</span>
+              </div>
+              <div class="shock-row shock-row-ok">
+                <span data-i18n="snap_ram">RAM Breaker Cut (P50 / P95 measured)</span>
+                <span class="shock-val val-green">117 µs / 226 µs</span>
+              </div>
+              <div class="shock-row shock-row-amber">
+                <span data-i18n="snap_fsync">Durable Ledger fsync + Ed25519 (P50)</span>
+                <span class="shock-val val-amber">11.4 ms</span>
+              </div>
+              <div class="shock-row shock-row-ok">
+                <span data-i18n="snap_iso">Surgical Isolation (demo -plain)</span>
+                <span class="shock-val val-blue">4 BLOCKED · 3 ACTIVE</span>
+              </div>
+              <div class="shock-row shock-row-ok">
+                <span data-i18n="snap_tamper">1-Byte Ledger Tamper Detection</span>
+                <span class="shock-val val-green">PASS · EXIT 1</span>
+              </div>
+            </div>
+          </aside>
         </div>
 
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-top">
-              <span class="step-num">01</span>
-              <h3 data-i18n="step1_title">Run Offline Simulation &amp; Save Signed Ledger</h3>
-            </div>
-            <p data-i18n="step1_desc">Simulate 7 agents with a 500.00 EUR budget cap (50000 centimes) and emit a real 0600 Ed25519 JSONL ledger.</p>
-            <div class="code-row">
-              <code id="wf-step1">kintaro demo -plain -budget-minor 50000 -unit-minor 4900 -out-ledger ./ledger.jsonl</code>
-              <button type="button" class="icon-copy-btn" data-copy="wf-step1" aria-label="Copy step 1 command" title="Copy">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <article class="step-card">
-            <div class="step-top">
-              <span class="step-num">02</span>
-              <h3 data-i18n="step2_title">Start MCP Proxy in Dry-Run (SHADOW_AUDIT → ENFORCE)</h3>
-            </div>
-            <p data-i18n="step2_desc">Bind POST /mcp on 127.0.0.1:8080 (or add -transport stdio) with a 1,000.00 EUR cap; switch -mode ENFORCE once validated.</p>
-            <div class="code-row">
-              <code id="wf-step2">kintaro serve -mode SHADOW_AUDIT -budget-minor 100000 -mcp-addr 127.0.0.1:8080 -stripe-key-file ./stripe.key</code>
-              <button type="button" class="icon-copy-btn" data-copy="wf-step2" aria-label="Copy step 2 command" title="Copy">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <article class="step-card">
-            <div class="step-top">
-              <span class="step-num">03</span>
-              <h3 data-i18n="step3_title">Supervise Cockpit &amp; Trigger Local Kill-Switch</h3>
-            </div>
-            <p data-i18n="step3_desc">Open the embedded loopback Radar UI (9091), trip Kill-Switch L2 with a Bearer token (&gt;=16 chars), then re-arm to L0.</p>
-            <div class="code-row">
-              <code id="wf-step3">kintaro radar --web --web-addr 127.0.0.1:9091 &amp;&amp; KINTARO_ADMIN_TOKEN="&lt;16+chars&gt;" kintaro kill -reason "runaway-loop"</code>
-              <button type="button" class="icon-copy-btn" data-copy="wf-step3" aria-label="Copy step 3 command" title="Copy">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <article class="step-card">
-            <div class="step-top">
-              <span class="step-num">04</span>
-              <h3 data-i18n="step4_title">Audit Ledger Offline (CI) &amp; Export BlackBox</h3>
-            </div>
-            <p data-i18n="step4_desc">Verify every Ed25519 X-Kintaro-Proof offline (exit 0/1/2) and build a standalone HTML + JSON forensic incident pack.</p>
-            <div class="code-row">
-              <code id="wf-step4">kintaro verify -mode full-audit -require-ed25519 ./ledger.jsonl &amp;&amp; kintaro incident-pack -incident-id INC-001 -rule "TX_CAP_EXCEEDED" -out-html report.html -out-json report.json ./ledger.jsonl</code>
-              <button type="button" class="icon-copy-btn" data-copy="wf-step4" aria-label="Copy step 4 command" title="Copy">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-            </div>
-          </article>
+        <!-- 7-FACT AUTHORITY RIBBON -->
+        <div class="fact-ribbon" aria-label="Seven verified engineering facts">
+          <div class="fact-cell"><strong>8.98 MB</strong><span data-i18n="f1">Pure Go · 0 PyPI/npm</span></div>
+          <div class="fact-cell"><strong>0 float64</strong><span data-i18n="f2">Strict int64 centimes</span></div>
+          <div class="fact-cell"><strong>117 µs</strong><span data-i18n="f3">RAM cut P50 (bench)</span></div>
+          <div class="fact-cell"><strong>171 B</strong><span data-i18n="f4">StateSeal Ed25519</span></div>
+          <div class="fact-cell"><strong>PR_SET_DUMPABLE=0</strong><span data-i18n="f5">Linux hardening + 0600</span></div>
+          <div class="fact-cell"><strong>409 / 503</strong><span data-i18n="f6">Replay / Kill-Switch</span></div>
+          <div class="fact-cell"><strong>0 Cloud</strong><span data-i18n="f7">4 CLI locales (en/fr/ja/zh)</span></div>
         </div>
 
-        <div class="cli-ref-bar">
-          <div class="cli-ref-group">
-            <strong data-i18n="cli_exit_title">Deterministic CI Exit Codes (<code>verify</code> &amp; loopback):</strong>
-            <span><code class="badge-ok">0</code> <span data-i18n="exit_0">Valid chain &amp; Ed25519 proofs</span></span>
-            <span><code class="badge-err">1</code> <span data-i18n="exit_1">1-byte tamper / signature failure</span></span>
-            <span><code class="badge-warn">2</code> <span data-i18n="exit_2">Non-loopback bind / CLI / I/O error</span></span>
+        <!-- CHOOSE YOUR LENS (4 PERSONAS) -->
+        <div class="lens-wrap">
+          <div class="lens-tabs" role="tablist" aria-label="Choose your lens">
+            <button type="button" class="lens-tab" role="tab" aria-selected="true" data-lens="dev" data-i18n="lens_dev_tab">Senior Dev / DevSecOps</button>
+            <button type="button" class="lens-tab" role="tab" aria-selected="false" data-lens="cto" data-i18n="lens_cto_tab">CTO / FinOps</button>
+            <button type="button" class="lens-tab" role="tab" aria-selected="false" data-lens="dpo" data-i18n="lens_dpo_tab">DPO / CISO / Legal</button>
+            <button type="button" class="lens-tab" role="tab" aria-selected="false" data-lens="yt" data-i18n="lens_yt_tab">Tech Creator / Reviewer</button>
           </div>
-          <div class="cli-ref-group">
-            <strong data-i18n="cli_ops_title">Additional Ops Commands:</strong>
-            <span class="ops-inline"><code>resume</code> · <code>doctor</code> (StateSeal, 0600, 9090/9091) · <code>status -json</code> · <code>bench -json</code> · <code>lang [en|fr|ja|zh]</code> · <code>version</code> · <code>help -i</code></span>
+          <div class="lens-panel" id="lens-output" aria-live="polite">
+            <p data-i18n="lens_dev_body">Inspect <code>install.sh</code>, verify <code>SHA256SUMS</code>, run <code>kintaro serve -mode SHADOW_AUDIT</code> on <code>127.0.0.1:8080/mcp</code> or <code>stdio</code>, audit <code>0 float64</code> math and <code>PR_SET_DUMPABLE=0</code>, and reproduce <code>117 µs</code> RAM cuts vs <code>11.4 ms</code> durable <code>fsync</code> + Ed25519 with <code>kintaro bench</code>.</p>
+            <a class="btn btn-sm btn-amber" id="lens-cta" href="#serve-studio" data-i18n="lens_dev_cta">Open serve Studio →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. EMPIRICAL BENCHMARKS (RAM vs DURABLE FSYNC + ED25519) -->
-    <section class="section-block wrap" id="benchmarks">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">04 / MEASURED PERFORMANCE</span>
-          <h2 data-i18n="bench_heading">Empirical Benchmarks: RAM Cuts vs Durable fsync + Ed25519</h2>
+    <!-- ==================================================================
+         ACTE II — LIVE INTERACTIVE ARCHITECTURE & PLACEMENT ANIMATION
+         ================================================================== -->
+    <section class="band-deep sec" id="architecture">
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <span class="kicker" data-i18n="arch_kicker">ACT II · LIVE ARCHITECTURE &amp; NETWORK PLACEMENT</span>
+            <h2 class="sec-title" data-i18n="arch_title">Where KINTARO Sits &amp; How Every Packet Flows</h2>
+            <p class="sec-lead" data-i18n="arch_lead">Zero KINTARO cloud, zero silent telemetry. Healthy agents pass to Stripe and append to a <code>0600</code> Ed25519 ledger; runaway agents bounce in RAM (~250 µs) without touching Stripe or healthy workloads.</p>
+          </div>
+          <div class="arch-toolbar">
+            <div class="toggle-group" role="group" aria-label="Transport toggle">
+              <button type="button" class="toggle-pill active" data-arch-transport="http">HTTP Proxy (:8080)</button>
+              <button type="button" class="toggle-pill" data-arch-transport="stdio">Local stdio</button>
+            </div>
+            <div class="toggle-group" role="group" aria-label="Execution mode toggle">
+              <button type="button" class="toggle-pill active" data-arch-mode="enforce">ENFORCE (Block)</button>
+              <button type="button" class="toggle-pill" data-arch-mode="shadow">SHADOW_AUDIT (Observe)</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-dark-ghost" id="arch-pause-btn" aria-pressed="false" data-i18n="arch_pause">⏸ Pause</button>
+          </div>
         </div>
-        <p class="section-lead" data-i18n="bench_lead">No cherry-picked "&lt; 1 ms" blanket claim: breaker rejections run in RAM (µs), while allowed transactions pay real disk <code>fsync</code> + Ed25519 signing cost (ms).</p>
-      </div>
 
-      <div class="bench-card">
+        <div class="arch-stage" id="arch-stage" role="region" aria-label="Animated KINTARO packet architecture">
+          <svg class="arch-svg" viewBox="0 0 1120 445" aria-hidden="false">
+            <!-- WIRES -->
+            <path class="arch-wire arch-wire-allow" d="M 215 95 C 320 95, 360 175, 455 185"/>
+            <path class="arch-wire arch-wire-allow" d="M 215 195 C 310 195, 360 195, 455 195"/>
+            <path class="arch-wire arch-wire-block" d="M 215 295 C 320 295, 370 230, 455 218"/>
+            <path class="arch-wire arch-wire-block" d="M 455 228 C 375 265, 330 330, 215 330"/>
+            <path class="arch-wire arch-wire-allow" d="M 665 165 C 745 155, 780 95, 860 95"/>
+            <path class="arch-wire arch-wire-allow" d="M 665 205 C 745 205, 780 205, 860 205"/>
+            <path class="arch-wire arch-wire-loop" d="M 560 278 L 560 368"/>
+
+            <!-- ANIMATED PACKETS -->
+            <circle class="pkt pkt-green pkt-path-ok1"/>
+            <circle class="pkt pkt-green pkt-path-ok2"/>
+            <circle class="pkt pkt-red pkt-path-rogue"/>
+            <circle class="pkt pkt-red pkt-path-bounce"/>
+            <circle class="pkt pkt-blue pkt-path-stripe"/>
+            <circle class="pkt pkt-green pkt-path-ledger"/>
+            <circle class="pkt pkt-amber pkt-path-radar"/>
+
+            <!-- LEFT: AI AGENTS -->
+            <rect class="arch-node-box" x="18" y="58" width="197" height="72" rx="10"/>
+            <text class="arch-txt-green" x="32" y="80">● ACTIVE AGENT</text>
+            <text class="arch-txt-title" x="32" y="100">agent-billing-ok</text>
+            <text class="arch-txt-sub" x="32" y="118">64.00 / 500.00 EUR</text>
+
+            <rect class="arch-node-box" x="18" y="158" width="197" height="72" rx="10"/>
+            <text class="arch-txt-green" x="32" y="180">● ACTIVE AGENT</text>
+            <text class="arch-txt-title" x="32" y="200">agent-support-ok</text>
+            <text class="arch-txt-sub" x="32" y="218">40.00 / 500.00 EUR</text>
+
+            <rect class="arch-node-block" x="18" y="262" width="197" height="86" rx="10"/>
+            <text class="arch-txt-red" id="arch-rogue-tag" x="32" y="284">⛔ BLOCKED IN RAM (~250 µs)</text>
+            <text class="arch-txt-title" x="32" y="304">rogue-agent-alpha</text>
+            <text class="arch-txt-sub" id="arch-rogue-sub" x="32" y="322">$49/tx loop → HTTP 503 / 409</text>
+            <text class="arch-txt-sub" x="32" y="338">Never reaches Stripe API</text>
+
+            <!-- CENTER: OFFICIAL KINTARO SHIELD NODE -->
+            <rect class="arch-node-core" x="455" y="112" width="210" height="166" rx="14"/>
+            <g transform="translate(540, 124) scale(0.62)">
+              <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#0D1117" stroke="#F59E0B" stroke-width="3"/>
+              <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
+            </g>
+            <text class="arch-txt-amber" x="560" y="182" text-anchor="middle">KINTARO v1.1.0 SHIELD</text>
+            <text class="arch-txt-title" id="arch-core-transport" x="560" y="202" text-anchor="middle">127.0.0.1:8080/mcp</text>
+            <text class="arch-txt-sub" id="arch-core-mode" x="560" y="222" text-anchor="middle">MODE: ENFORCE · L0→L1</text>
+            <text class="arch-txt-sub" x="560" y="240" text-anchor="middle">0 float64 · PR_SET_DUMPABLE=0</text>
+            <text class="arch-txt-sub" x="560" y="258" text-anchor="middle">Pure Go · 0 Kintaro Cloud</text>
+
+            <!-- RIGHT TOP: STRIPE API + WEBHOOKS -->
+            <rect class="arch-node-stripe" x="860" y="54" width="242" height="92" rx="10"/>
+            <text class="arch-txt-blue" x="876" y="76">CONFIGURED EGRESS ONLY</text>
+            <text class="arch-txt-title" x="876" y="96">Stripe API (-stripe-base-url)</text>
+            <text class="arch-txt-sub" x="876" y="114">https://api.stripe.com (allowed tx)</text>
+            <text class="arch-txt-sub" x="876" y="132">Webhooks ← 127.0.0.1:8081</text>
+
+            <!-- RIGHT MIDDLE: DURABLE LEDGER -->
+            <rect class="arch-node-allow" x="860" y="168" width="242" height="92" rx="10"/>
+            <text class="arch-txt-green" x="876" y="190">DURABLE AUDIT (~11.4 ms P50)</text>
+            <text class="arch-txt-title" x="876" y="210">ledger.jsonl (0600)</text>
+            <text class="arch-txt-sub" x="876" y="228">StateSeal 171 B · Ed25519 + fsync</text>
+            <text class="arch-txt-sub" x="876" y="246">verify (0/1/2) · incident-pack</text>
+
+            <!-- BOTTOM: LOOPBACK CONTROL PLANE -->
+            <rect class="arch-node-loop" x="320" y="368" width="480" height="64" rx="10"/>
+            <text class="arch-txt-amber" x="560" y="390" text-anchor="middle">LOOPBACK CONTROL PLANE · 0 KINTARO CLOUD</text>
+            <text class="arch-txt-sub" x="560" y="408" text-anchor="middle">Telemetry :9090 · kintaro radar --web / kill / resume :9091</text>
+            <text class="arch-txt-sub" x="560" y="423" text-anchor="middle">Non-loopback rejected (exit 2) · KINTARO_ADMIN_TOKEN (&gt;=16 chars)</text>
+          </svg>
+        </div>
+
+        <div class="arch-status-bar">
+          <div class="arch-step">
+            <strong data-i18n="as1_t">1. Local Intercept (:8080 / stdio)</strong>
+            <p data-i18n="as1_d">Every MCP payment call enters KINTARO before touching Stripe keys.</p>
+          </div>
+          <div class="arch-step">
+            <strong data-i18n="as2_t">2. Day-1 SHADOW_AUDIT</strong>
+            <p data-i18n="as2_d">Observe real spend &amp; tune <code>-budget-minor</code> without blocking production traffic.</p>
+          </div>
+          <div class="arch-step">
+            <strong data-i18n="as3_t">3. Radar Cockpit (:9091)</strong>
+            <p data-i18n="as3_d">Inspect per-agent burn live and trigger L2 Kill-Switch or L0 Resume locally.</p>
+          </div>
+          <div class="arch-step">
+            <strong data-i18n="as4_t">4. 48h / 72h Forensic Proof</strong>
+            <p data-i18n="as4_d">Export standalone HTML/JSON <code>incident-pack</code> with Merkle &amp; Ed25519 proofs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ACTE III — 2026–2027 MARKET PROOF, SVG CHART #1 & REAL INCIDENTS
+         ================================================================== -->
+    <section class="band-light sec" id="market">
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <span class="kicker" data-i18n="mkt_kicker">ACT III · 2026–2027 MARKET EVIDENCE</span>
+            <h2 class="sec-title" data-i18n="mkt_title">Autonomous Agents Already Spend. Governance Lags Behind.</h2>
+            <p class="sec-lead" data-i18n="mkt_lead">Industry surveys (KPMG Dec 2026, IDC, DoiT, Gartner, UK AISI, Clutch, NSA May 2026) and documented six-figure incidents show why local deterministic spend caps are mandatory before January 2027.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-num amber">48% / 45% / 33%</div>
+            <h3 data-i18n="kpi1_t">KPMG AI Pulse (Dec 14, 2026)</h3>
+            <p data-i18n="kpi1_d">48% deploy agentic systems, 45% report unauthorized actions or budget drift, only 33% enforce deterministic spend ceilings.</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-num">96% / 79%</div>
+            <h3 data-i18n="kpi2_t">IDC &amp; DoiT FinOps (2026)</h3>
+            <p data-i18n="kpi2_d">96% cite governance gaps across autonomous workflows (IDC); 79% hit unexpected AI/API billing spikes (DoiT).</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-num crimson">&gt; 40% · 24% → 65%</div>
+            <h3 data-i18n="kpi3_t">Gartner &amp; UK AISI (2026)</h3>
+            <p data-i18n="kpi3_d">Gartner warns &gt;40% of agentic projects risk cancellation over runaway risk; UK AISI measured task autonomy jumping from 24% to 65%.</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-num">86% · &gt; 97M/mo</div>
+            <h3 data-i18n="kpi4_t">Clutch &amp; Practical DevSecOps</h3>
+            <p data-i18n="kpi4_d">86% run local MCP servers (Clutch); 30–82% of public MCP servers exhibit weak auth across &gt;97M monthly SDK installs.</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-num amber">NSA May 2026</div>
+            <h3 data-i18n="kpi5_t">MCP Security Advisory</h3>
+            <p data-i18n="kpi5_d">Recommends local loopback isolation, least-privilege tool boundaries, and immutable audit trails for MCP execution planes.</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-num crimson">$29,400 / min</div>
+            <h3 data-i18n="kpi6_t">Sub-Threshold Smurfing Math</h3>
+            <p data-i18n="kpi6_d">A single looping agent sending $49 charges at 10 req/s drains $29,400/min ($294,000 in 10 min) beneath $50 human-approval rules.</p>
+          </article>
+        </div>
+
+        <!-- SVG CHART #1: Governance Gap vs 6-Figure Incidents -->
+        <div class="chart-box">
+          <h3 data-i18n="chart1_title">Chart 1 — Enterprise Governance Gap (2026 Surveys) vs Documented Agentic Losses</h3>
+          <svg class="chart-svg" viewBox="0 0 960 230" role="img" aria-label="Governance gap bar chart versus documented six-figure incidents">
+            <rect x="0" y="0" width="960" height="230" fill="#F6F8FA" rx="8"/>
+            <!-- Left: Governance bars -->
+            <text x="24" y="28" fill="#0D1117" font-size="13" font-weight="800">GOVERNANCE EXPOSURE (%)</text>
+            <text x="24" y="64" fill="#334155" font-size="12">IDC Governance Gap</text>
+            <rect x="210" y="50" width="230" height="20" fill="#E2E8F0" rx="4"/>
+            <rect x="210" y="50" width="221" height="20" fill="#EF4444" rx="4"/>
+            <text x="448" y="65" fill="#0D1117" font-size="12" font-weight="800">96%</text>
+
+            <text x="24" y="102" fill="#334155" font-size="12">Clutch Local MCP Usage</text>
+            <rect x="210" y="88" width="230" height="20" fill="#E2E8F0" rx="4"/>
+            <rect x="210" y="88" width="198" height="20" fill="#3B82F6" rx="4"/>
+            <text x="448" y="103" fill="#0D1117" font-size="12" font-weight="800">86%</text>
+
+            <text x="24" y="140" fill="#334155" font-size="12">DoiT Unexpected Spikes</text>
+            <rect x="210" y="126" width="230" height="20" fill="#E2E8F0" rx="4"/>
+            <rect x="210" y="126" width="182" height="20" fill="#F59E0B" rx="4"/>
+            <text x="448" y="141" fill="#0D1117" font-size="12" font-weight="800">79%</text>
+
+            <text x="24" y="178" fill="#334155" font-size="12">KPMG Strict Spend Caps</text>
+            <rect x="210" y="164" width="230" height="20" fill="#E2E8F0" rx="4"/>
+            <rect x="210" y="164" width="76" height="20" fill="#10B981" rx="4"/>
+            <text x="448" y="179" fill="#047857" font-size="12" font-weight="800">33%</text>
+
+            <!-- Divider -->
+            <line x1="496" y1="20" x2="496" y2="210" stroke="#CBD5E1" stroke-width="1"/>
+
+            <!-- Right: Documented Losses -->
+            <text x="520" y="28" fill="#0D1117" font-size="13" font-weight="800">DOCUMENTED LOSSES ($ USD)</text>
+            <text x="520" y="64" fill="#334155" font-size="12">METR Autonomous Eval</text>
+            <rect x="690" y="50" width="210" height="20" fill="#EF4444" rx="4"/>
+            <text x="908" y="65" fill="#B91C1C" font-size="12" font-weight="800">~$600k</text>
+
+            <text x="520" y="102" fill="#334155" font-size="12">Lobstar Wilde Agent</text>
+            <rect x="690" y="88" width="154" height="20" fill="#EF4444" rx="4"/>
+            <text x="852" y="103" fill="#B91C1C" font-size="12" font-weight="800">$441k</text>
+
+            <text x="520" y="140" fill="#334155" font-size="12">48h Runaway Cloud/API</text>
+            <rect x="690" y="126" width="52" height="20" fill="#F59E0B" rx="4"/>
+            <text x="750" y="141" fill="#0D1117" font-size="12" font-weight="800">$82.3k</text>
+
+            <text x="520" y="178" fill="#334155" font-size="12">Recursive Loop Drain</text>
+            <rect x="690" y="164" width="32" height="20" fill="#F59E0B" rx="4"/>
+            <text x="730" y="179" fill="#0D1117" font-size="12" font-weight="800">$47k</text>
+          </svg>
+        </div>
+
         <div class="table-wrap">
-          <table class="spec-table">
+          <table class="data-table">
             <thead>
               <tr>
-                <th scope="col" data-i18n="bench_th_op">Operation (<code>kintaro bench -plain</code>)</th>
-                <th scope="col">P50</th>
-                <th scope="col">P95</th>
-                <th scope="col">P99</th>
-                <th scope="col" data-i18n="bench_th_rate">Throughput</th>
-                <th scope="col" data-i18n="bench_th_notes">Path &amp; Workload</th>
+                <th scope="col" data-i18n="inc_th1">Incident / Advisory (2025–2026)</th>
+                <th scope="col" data-i18n="inc_th2">Observed Impact</th>
+                <th scope="col" data-i18n="inc_th3">Root Failure Mode</th>
+                <th scope="col" data-i18n="inc_th4">KINTARO v1.1.0 Countermeasure</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>RAM Breaker Cut</strong> <code>(-iters 200)</code></td>
-                <td class="num-fast">117 µs</td>
-                <td class="num-fast">306 µs</td>
-                <td class="num-fast">446 µs</td>
-                <td><code>7,195 ops/s</code></td>
-                <td data-i18n="bench_ram_note">In-RAM int64 budget / TX-CAP / Kill-Switch rejection</td>
+                <td><strong>Recursive Agent Loop</strong></td>
+                <td><code>$47,000</code></td>
+                <td data-i18n="inc1_r">Unbounded retry loop without local hard spend stop</td>
+                <td data-i18n="inc1_c">Per-agent <code>-budget-minor</code> + <code>HTTP 503</code> in RAM (~250 µs)</td>
               </tr>
               <tr>
-                <td><strong>Ledger fsync + Ed25519</strong> <code>(-fsync-iters 25)</code></td>
-                <td class="num-dur">11.8 ms <span class="sub-us">(11,777 µs)</span></td>
-                <td class="num-dur">13.7 ms <span class="sub-us">(13,684 µs)</span></td>
-                <td class="num-dur">16.4 ms <span class="sub-us">(16,392 µs)</span></td>
-                <td><code>84 ops/s</code></td>
-                <td data-i18n="bench_fsync_note">Durable append-only JSONL commit + Ed25519 StateSeal</td>
+                <td><strong>Lobstar Wilde Autonomous Drain</strong></td>
+                <td><code>$250k – $441k</code></td>
+                <td data-i18n="inc2_r">Single-transaction cap bypass &amp; decimal/unit error</td>
+                <td data-i18n="inc2_c"><code>0 float64</code> int64 centimes + <code>TX-CAP</code> hard ceiling</td>
               </tr>
               <tr>
-                <td><strong>Offline Verify Audit</strong> <code>(50 entries)</code></td>
-                <td class="num-fast">4.8 ms <span class="sub-us">(4,791 µs)</span></td>
-                <td>4.8 ms</td>
-                <td>4.8 ms</td>
-                <td><code>10,436 ent/s</code></td>
-                <td data-i18n="bench_verify_note">Offline hash-chain + Ed25519 signature verification</td>
+                <td><strong>METR High-Cost Agent Run</strong></td>
+                <td><code>~$600,000</code></td>
+                <td data-i18n="inc3_r">Multi-agent cumulative spend unchecked over hours</td>
+                <td data-i18n="inc3_c">Cumulative per-agent ledger + <code>radar --web</code> + <code>kill</code> (L2)</td>
+              </tr>
+              <tr>
+                <td><strong>48h Weekend API Burn</strong></td>
+                <td><code>$82,314 / 48h</code></td>
+                <td data-i18n="inc4_r">Delayed billing alerts arriving after financial damage</td>
+                <td data-i18n="inc4_c">Inline synchronous pre-execution gate before Stripe call</td>
+              </tr>
+              <tr>
+                <td><strong>LiteLLM PyPI (<code>1.82.7/1.82.8</code>) · <code>CVE-2026-59822</code> (CISA KEV) · <code>CVE-2026-33032</code> (MCPwn)</strong></td>
+                <td data-i18n="inc5_i">Supply-chain &amp; MCP RCE / key exfiltration</td>
+                <td data-i18n="inc5_r">Python/npm dependency chains &amp; exposed MCP endpoints</td>
+                <td data-i18n="inc5_c">Pure Go <code>CGO_ENABLED=0</code> (0 PyPI/npm), loopback-only control, <code>0600</code>, <code>PR_SET_DUMPABLE=0</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ACTE IV — LIVE $49/TX SIMULATOR + RADAR COCKPIT + SVG CHART #2
+         ================================================================== -->
+    <section class="band-dark sec" id="simulator">
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <span class="kicker" data-i18n="sim_kicker">ACT IV · INTERACTIVE $49/TX SMURFING SIMULATOR &amp; RADAR (:9091)</span>
+            <h2 class="sec-title" data-i18n="sim_title">Watch $294,000 Drain in 10 Minutes — Or Stop at $1,000.00</h2>
+            <p class="sec-lead" data-i18n="sim_lead">Playable client-side simulation modeled directly on <code>kintaro demo -plain</code> mechanics (<code>-budget-minor 100000</code> = $1,000.00, <code>HTTP 409</code> replay rejection, <code>HTTP 503</code> budget/kill cutoff).</p>
+          </div>
+          <div class="toggle-group" role="group" aria-label="Simulator execution mode">
+            <button type="button" class="toggle-pill active" id="sim-mode-enforce">ENFORCE</button>
+            <button type="button" class="toggle-pill" id="sim-mode-shadow">SHADOW_AUDIT</button>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <button type="button" class="btn btn-crimson" id="sim-btn-smurf" data-i18n="sim_b1">▶ Run $49/tx Smurfing Attack (10 req/s)</button>
+          <button type="button" class="btn btn-amber" id="sim-btn-replay" data-i18n="sim_b2">⚡ Fire Replay Storm (50 × $250 → HTTP 409)</button>
+          <button type="button" class="btn btn-dark-ghost" id="sim-btn-kill" data-i18n="sim_b3">⛔ Escalate Kill-Switch (L0→L1→L2)</button>
+          <button type="button" class="btn btn-emerald" id="sim-btn-reset" data-i18n="sim_b4">↻ Resume / Reset</button>
+        </div>
+
+        <div class="sim-duel" aria-live="polite">
+          <article class="sim-panel sim-panel-bad">
+            <div class="sim-panel-head">
+              <h3 data-i18n="sim_without">Without KINTARO (Direct Stripe Key)</h3>
+              <span class="val-red mono">$0 BLOCKED</span>
+            </div>
+            <div class="sim-big-num val-red tabular" id="sim-unprotected-spend">$0.00</div>
+            <div class="sim-metrics">
+              <div class="sim-metric"><span>RATE</span><strong class="val-red" id="sim-unprotected-rate">$0/min</strong></div>
+              <div class="sim-metric"><span>10-MIN PROJ.</span><strong class="val-red" id="sim-unprotected-proj">$294,000.00</strong></div>
+              <div class="sim-metric"><span>HTTP BLOCKED</span><strong class="val-red">0</strong></div>
+            </div>
+            <div class="sim-log" id="sim-log-bad">Ready. Press "Run $49/tx Smurfing Attack" to simulate an unbounded Stripe loop.</div>
+          </article>
+
+          <article class="sim-panel sim-panel-good">
+            <div class="sim-panel-head">
+              <h3 data-i18n="sim_with">With kintaro serve + Radar (:9091)</h3>
+              <span class="val-amber mono" id="sim-ks-badge">KS: L0 · ENFORCE</span>
+            </div>
+            <div class="sim-big-num val-green tabular" id="sim-saved-capital">$0.00 saved</div>
+            <div class="sim-metrics">
+              <div class="sim-metric"><span>CAP (INT64)</span><strong class="val-amber">100000 ¢ ($1,000)</strong></div>
+              <div class="sim-metric"><span>HTTP 409 / 503</span><strong class="val-green" id="sim-blocked-count">0 / 0</strong></div>
+              <div class="sim-metric"><span>HEALTHY CUT</span><strong class="val-green" id="sim-healthy-cut">0</strong></div>
+            </div>
+            <div class="radar-agents">
+              <div class="radar-row" id="radar-ok1"><span>agent-billing-ok</span><span class="val-green">● ALLOWED · 10.9 ms</span></div>
+              <div class="radar-row" id="radar-ok2"><span>agent-support-ok</span><span class="val-green">● ALLOWED · 10.5 ms</span></div>
+              <div class="radar-row" id="radar-rogue"><span>rogue-agent-alpha</span><span class="val-amber" id="radar-rogue-state">● ARMED · 0/100000 ¢</span></div>
+            </div>
+            <div class="sim-log" id="sim-log-good">Loopback cockpit bound on 127.0.0.1:9091. Waiting for traffic...</div>
+          </article>
+        </div>
+
+        <!-- SVG CHART #2: Smurfing Hemorrhage Curve vs Flat KINTARO Ceiling -->
+        <div class="chart-box">
+          <h3 data-i18n="chart2_title">Chart 2 — 10-Minute Smurfing Hemorrhage ($49/tx × 10 req/s) vs KINTARO Hard Cap ($1,000.00)</h3>
+          <svg class="chart-svg" viewBox="0 0 960 220" role="img" aria-label="10-minute cumulative spend curve without KINTARO reaching 294000 dollars versus flat KINTARO ceiling at 1000 dollars">
+            <rect x="0" y="0" width="960" height="220" fill="#06090F" rx="8"/>
+            <line x1="72" y1="24" x2="72" y2="184" stroke="#334155"/>
+            <line x1="72" y1="184" x2="920" y2="184" stroke="#334155"/>
+            <line x1="72" y1="42" x2="920" y2="42" stroke="#1E293B" stroke-dasharray="4 4"/>
+            <line x1="72" y1="113" x2="920" y2="113" stroke="#1E293B" stroke-dasharray="4 4"/>
+            <text x="14" y="46" fill="#94A3B8" font-size="11">$294k</text>
+            <text x="14" y="117" fill="#94A3B8" font-size="11">$147k</text>
+            <text x="34" y="187" fill="#94A3B8" font-size="11">$0</text>
+            <text x="72" y="205" fill="#94A3B8" font-size="11">0m</text>
+            <text x="488" y="205" fill="#94A3B8" font-size="11">5m ($147,000)</text>
+            <text x="860" y="205" fill="#94A3B8" font-size="11">10m ($294,000)</text>
+            <!-- Red hemorrhage line -->
+            <polyline fill="none" stroke="#EF4444" stroke-width="3.5" points="72,184 920,42"/>
+            <circle cx="920" cy="42" r="5" fill="#EF4444"/>
+            <text x="700" y="34" fill="#F87171" font-size="12" font-weight="800">Unprotected: $294,000 drained</text>
+            <!-- Emerald flat ceiling -->
+            <polyline fill="none" stroke="#10B981" stroke-width="3.5" points="72,184 82,181 920,181"/>
+            <circle cx="82" cy="181" r="4.5" fill="#F59E0B"/>
+            <text x="108" y="172" fill="#34D399" font-size="12" font-weight="800">KINTARO Cap: $1,000.00 ceiling hit at t=2.04s → HTTP 503 ($293,000 saved)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ACTE V — 4 EMPIRICAL VIDEO PROOFS GALLERY & 60s CHALLENGE
+         ================================================================== -->
+    <section class="band-deep sec" id="video-proofs">
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <span class="kicker" data-i18n="vid_kicker">ACT V · 4 EMPIRICAL VIDEO PROOFS (REPRODUCIBLE LOCALLY)</span>
+            <h2 class="sec-title" data-i18n="vid_title">Raw Terminal &amp; Stress-Test Evidence on KINTARO v1.1.0</h2>
+            <p class="sec-lead" data-i18n="vid_lead">Every video below captures real outputs from the compiled <code>v1.1.0-pure-go</code> binary on <code>go1.22.2 linux/amd64</code>.</p>
+          </div>
+        </div>
+
+        <div class="video-tabs" role="tablist" aria-label="Empirical proof videos">
+          <button type="button" class="video-tab" role="tab" aria-selected="true" data-vid="0" data-i18n="vt_0">1. Full Shield Demo</button>
+          <button type="button" class="video-tab" role="tab" aria-selected="false" data-vid="1" data-i18n="vt_1">2. Radar &amp; Surgical Cutoff</button>
+          <button type="button" class="video-tab" role="tab" aria-selected="false" data-vid="2" data-i18n="vt_2">3. 1-Byte Tamper (EXIT 1)</button>
+          <button type="button" class="video-tab" role="tab" aria-selected="false" data-vid="3" data-i18n="vt_3">4. strace Zero-Egress &amp; Bench</button>
+        </div>
+
+        <div class="video-showcase">
+          <div class="video-shell">
+            <video class="video-player" id="proof-video" autoplay muted loop playsinline controls poster="./assets/kintaro_demo.gif">
+              <source id="proof-video-src" src="./assets/kintaro_demo.mp4" type="video/mp4">
+              <img src="./assets/kintaro_demo.gif" alt="KINTARO empirical terminal demonstration">
+            </video>
+          </div>
+
+          <div class="video-meta-card">
+            <h3 id="proof-title">1. Full KINTARO v1.1.0 Autonomous Shield Demo</h3>
+            <p id="proof-desc">End-to-end execution of <code>kintaro demo -plain</code>: 3 healthy agents stay <code>[ACTIVE]</code> (~10 ms durable fsync + Ed25519), 4 rogue agents are isolated in RAM (221–297 µs), <code>replay_409=31</code>, <code>kill_503=18</code>, <code>1-Byte Tamper Check: PASS (exit=1)</code>.</p>
+            <div class="code-copy-box">
+              <code id="proof-cmd">kintaro demo -plain</code>
+              <button type="button" class="copy-mini" data-copy="proof-cmd" data-i18n="copy">Copy</button>
+            </div>
+            <pre class="studio-pre" id="proof-raw">[•] ARMED | KILL-SWITCH: 258 µs | MODE: ENFORCE
+agent-billing-01   [ACTIVE]           64.00/500.00 EUR  10936 µs
+rogue-agent-alpha  [BLOCKED: BUDGET] 177.06/500.00 EUR    297 µs
+rogue-agent-beta   [BLOCKED: TX-CAP]   0.00/500.00 EUR    244 µs
+Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
+[✓] 1-Byte Tamper Check : PASS (exit=1 detected line=17)</pre>
+          </div>
+        </div>
+
+        <div class="challenge-box">
+          <h3 data-i18n="chal_title">🎬 60-Second Tech Reviewer / YouTuber Challenge (Filmable Live)</h3>
+          <p data-i18n="chal_desc">Download v1.1.0, verify SHA-256, run <code>strace -f -e trace=network kintaro demo -plain</code> to prove zero external sockets, flip 1 byte in <code>ledger.jsonl</code> to trigger <code>EXIT 1</code>, then run <code>kintaro bench -plain</code> on your own SSD.</p>
+          <div class="code-copy-box">
+            <code id="challenge-cmd">kintaro demo -plain -out-ledger ledger.jsonl &amp;&amp; sed 's/"amount_cents":1500/"amount_cents":1501/' ledger.jsonl &gt; bad.jsonl &amp;&amp; kintaro verify -mode full-audit bad.jsonl ; echo "EXIT=$?" &amp;&amp; kintaro bench -plain</code>
+            <button type="button" class="copy-mini" data-copy="challenge-cmd" data-i18n="copy">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ACTE VI — INTERACTIVE KINTARO SERVE STUDIO (100% REAL FLAGS)
+         ================================================================== -->
+    <section class="band-dark sec" id="serve-studio">
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <span class="kicker" data-i18n="st_kicker">ACT VI · INTERACTIVE KINTARO SERVE STUDIO</span>
+            <h2 class="sec-title" data-i18n="st_title">Build Your Exact Production Command (Verified CLI Flags)</h2>
+            <p class="sec-lead" data-i18n="st_lead">Every flag is extracted verbatim from <code>kintaro serve --help</code> (v1.1.0). Zero invented options.</p>
+          </div>
+        </div>
+
+        <div class="studio-presets">
+          <button type="button" class="btn btn-sm btn-amber" data-preset="shadow" data-i18n="pre_shadow">Preset 1: Day-1 SHADOW_AUDIT</button>
+          <button type="button" class="btn btn-sm btn-dark-ghost" data-preset="enforce" data-i18n="pre_enforce">Preset 2: Production ENFORCE $1,000 Cap</button>
+          <button type="button" class="btn btn-sm btn-dark-ghost" data-preset="stdio" data-i18n="pre_stdio">Preset 3: Local MCP stdio Sandbox</button>
+        </div>
+
+        <div class="studio-grid">
+          <form class="studio-form" id="studio-form">
+            <div class="field">
+              <label for="st-mode"><span>-mode</span><span>ENFORCE | SHADOW_AUDIT</span></label>
+              <select id="st-mode">
+                <option value="SHADOW_AUDIT">SHADOW_AUDIT (Dry-Run Observe)</option>
+                <option value="ENFORCE">ENFORCE (Active Blocking)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="st-budget"><span>-budget-minor (int64 centimes, 0 float64)</span><span id="st-budget-human">$1,000.00</span></label>
+              <input id="st-budget" type="number" min="100" max="100000000" step="100" value="100000">
+            </div>
+            <div class="field">
+              <label for="st-transport"><span>-transport</span><span>http | stdio</span></label>
+              <select id="st-transport">
+                <option value="http">http (POST /mcp on -mcp-addr)</option>
+                <option value="stdio">stdio (local MCP pipe)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="st-mcp-addr"><span>-mcp-addr</span><span>Loopback default</span></label>
+              <input id="st-mcp-addr" type="text" value="127.0.0.1:8080">
+            </div>
+            <div class="field">
+              <label for="st-stripe-url"><span>-stripe-base-url</span><span>Explicit HTTPS egress</span></label>
+              <input id="st-stripe-url" type="text" value="https://api.stripe.com">
+            </div>
+            <div class="field">
+              <label for="st-datadir"><span>-data-dir</span><span>0600 JSONL ledger dir</span></label>
+              <input id="st-datadir" type="text" value="./kintaro_data">
+            </div>
+            <label class="field-check">
+              <input type="checkbox" id="st-webhooks" checked>
+              <span>Include <code>-webhook-addr 127.0.0.1:8081</code> &amp; <code>-stripe-webhook-file ./stripe_whsec.key</code></span>
+            </label>
+            <label class="field-check">
+              <input type="checkbox" id="st-token" checked>
+              <span>Include <code>-telemetry-token-file ./telemetry.token</code> (&gt;=16 chars, 0600)</span>
+            </label>
+          </form>
+
+          <div class="studio-out">
+            <div class="code-copy-box">
+              <strong class="mono val-amber">1. Start Proxy &amp; Guard</strong>
+              <button type="button" class="copy-mini" data-copy="studio-serve-cmd" data-i18n="copy">Copy</button>
+            </div>
+            <pre class="studio-pre" id="studio-serve-cmd"></pre>
+
+            <div class="code-copy-box">
+              <strong class="mono val-green">2. Radar Cockpit + Audit + BlackBox</strong>
+              <button type="button" class="copy-mini" data-copy="studio-ops-cmd" data-i18n="copy">Copy</button>
+            </div>
+            <pre class="studio-pre" id="studio-ops-cmd"></pre>
+
+            <div class="port-pills">
+              <div class="port-pill"><strong id="p-8080">127.0.0.1:8080</strong><span>MCP Proxy (POST /mcp)</span></div>
+              <div class="port-pill"><strong id="p-8081">127.0.0.1:8081</strong><span>Stripe Webhooks</span></div>
+              <div class="port-pill"><strong>127.0.0.1:9090</strong><span>GET /api/v1/telemetry</span></div>
+              <div class="port-pill"><strong>127.0.0.1:9091</strong><span>Radar UI / kill / resume</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ACTE VII — INTERACTIVE 1-BYTE TAMPER LAB (171-BYTE STATESEAL)
+         ================================================================== -->
+    <section class="band-deep sec" id="tamper-lab">
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <span class="kicker" data-i18n="lab_kicker">ACT VII · INTERACTIVE 171-BYTE STATESEAL TAMPER LAB</span>
+            <h2 class="sec-title" data-i18n="lab_title">Flip 1 Bit Inside the 171-Byte Canonical StateSeal</h2>
+            <p class="sec-lead" data-i18n="lab_lead">Click any hex byte below (0x00–0xAA) to flip 1 bit and watch deterministic SHA-256 verification switch instantaneously from <code>EXIT 0</code> to <code>EXIT 1</code>.</p>
+          </div>
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-sm btn-emerald" id="lab-restore-btn" data-i18n="lab_restore">↻ Restore Byte</button>
+            <a class="btn btn-sm btn-amber" href="./verify.html" data-i18n="lab_open_verify">Open Full Offline Verifier (/verify.html) →</a>
+          </div>
+        </div>
+
+        <div class="tamper-banner is-ok" id="lab-status" aria-live="polite">
+          <span id="lab-status-text">VERIFIED · EXIT 0 · Canonical StateSeal 171 B (GV1=c7580341c9899531)</span>
+          <span class="tabular" id="lab-hash">SHA-256: a9d0602571b94154...</span>
+        </div>
+
+        <div class="hex-grid" id="hex-grid" role="group" aria-label="171-byte StateSeal hexadecimal inspector"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ACTE VIII — GDPR & 11-STANDARD FORTRESS, COMPARISON & 24M TCO
+         ================================================================== -->
+    <section class="band-paper sec" id="compliance">
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <span class="kicker" data-i18n="comp_kicker">ACT VIII · GDPR, 11 GLOBAL STANDARDS, COMPARISON &amp; 24M TCO</span>
+            <h2 class="sec-title" data-i18n="comp_title">Built for DPOs, CISOs, Auditors &amp; FinOps</h2>
+            <p class="sec-lead" data-i18n="comp_lead">Zero third-party SaaS data transfers, immutable offline proofs, and deterministic pre-execution controls aligned with global regulatory timelines.</p>
+          </div>
+          <a class="btn btn-light-outline" href="./system-card.html#compliance-matrix" data-i18n="comp_full_matrix">Full 11-Standard Matrix →</a>
+        </div>
+
+        <div class="gdpr-spotlight">
+          <h3 data-i18n="gdpr_t">GDPR / RGPD by Design (Art. 5, 25, 32, 33 &amp; Chapter V)</h3>
+          <p data-i18n="gdpr_d">KINTARO runs 100% locally with zero KINTARO cloud and zero telemetry, eliminating third-party processor transfers (Chapter V). Append-only <code>0600</code> ledgers with Ed25519 signatures support Integrity &amp; Confidentiality (Art. 5(1)(f), Art. 32), while instant <code>incident-pack</code> exports accelerate Art. 33 72-hour breach documentation. This website itself uses 0 cookies, 0 storage, 0 trackers, and CSP <code>connect-src 'none'</code>.</p>
+        </div>
+
+        <div class="std-grid">
+          <article class="std-card"><strong>GDPR / RGPD</strong><span>Art. 5, 25, 32, 33, Ch. V</span><p data-i18n="s_gdpr">Zero KINTARO cloud transfer; 0600 signed logs &amp; 72h incident-pack evidence.</p></article>
+          <article class="std-card"><strong>EU AI Act</strong><span>2024/1689 · 2026/1744</span><p data-i18n="s_aiact">Human override (kill/resume), deterministic logging (Dec 2, 2027 &amp; Aug 2, 2028).</p></article>
+          <article class="std-card"><strong>DORA</strong><span>EU 2022/2554</span><p data-i18n="s_dora">ICT operational resilience, local kill-switch containment &amp; incident forensics.</p></article>
+          <article class="std-card"><strong>PCI DSS v4.0.1</strong><span>Req 10.3–10.5 · WORM</span><p data-i18n="s_pci">Tamper-evident audit logs, 0600 key hygiene &amp; 12-month archive export.</p></article>
+          <article class="std-card"><strong>SOC 2 Type II</strong><span>CC6 / CC7 / CC8</span><p data-i18n="s_soc2">Authenticated control plane (Bearer &gt;=16) &amp; verifiable CI exit 0/1/2 trails.</p></article>
+          <article class="std-card"><strong>ISO 42001 &amp; 27001</strong><span>AIMS / ISMS</span><p data-i18n="s_iso">Technical controls for AI risk management &amp; cryptographic log integrity.</p></article>
+          <article class="std-card"><strong>NIST AI RMF &amp; CSF 2.0</strong><span>GOVERN / PROTECT</span><p data-i18n="s_nist">Deterministic guardrails, SHADOW_AUDIT dry-run &amp; measurable containment.</p></article>
+          <article class="std-card"><strong>OWASP LLM 2025 / Agentic 2026</strong><span>ASI01–ASI10</span><p data-i18n="s_owasp">Mitigates excessive agency, unbounded consumption &amp; tool replay loops.</p></article>
+          <article class="std-card"><strong>NSA MCP Advisory</strong><span>May 2026</span><p data-i18n="s_nsa">Loopback-only MCP control plane, stdio support &amp; non-loopback rejection (exit 2).</p></article>
+          <article class="std-card"><strong>Stripe UETA &amp; MCP</strong><span>Jan 6 &amp; Jan 11, 2027</span><p data-i18n="s_stripe">Pre-execution spend caps &amp; 48h evidentiary BlackBox under agentic liability rules.</p></article>
+          <article class="std-card"><strong>CCPA / CPRA</strong><span>Zero Data Sale</span><p data-i18n="s_ccpa">No external telemetry, no visitor tracking, local-first execution.</p></article>
+          <article class="std-card"><strong>Cyber Insurance 2026</strong><span>Underwriting Readiness</span><p data-i18n="s_ins">Hard financial blast-radius cap + cryptographic proof of containment.</p></article>
+        </div>
+
+        <p class="legal-disclaimer" data-i18n="legal_rigor"><strong>Legal &amp; Compliance Precision:</strong> KINTARO v1.1.0 provides deterministic technical controls and offline cryptographic evidence <em>in support of</em> organizational compliance programs. No software binary constitutes organizational certification or legal compliance on its own.</p>
+
+        <!-- 6-FAMILY COMPARISON TABLE -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="cmp_th1">Solution Family</th>
+                <th scope="col">RAM Cut Latency</th>
+                <th scope="col">0 float64</th>
+                <th scope="col">Zero SaaS Egress</th>
+                <th scope="col">MCP HTTP+stdio</th>
+                <th scope="col">Ed25519 + Merkle</th>
+                <th scope="col">0% Tx Fee</th>
+                <th scope="col">PR_SET_DUMPABLE</th>
+                <th scope="col">Offline Verify</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>KINTARO v1.1.0 (Pure Go)</strong></td>
+                <td><strong class="val-green">~117–306 µs</strong></td>
+                <td><strong>Yes</strong></td>
+                <td><strong>Yes</strong></td>
+                <td><strong>Yes</strong></td>
+                <td><strong>Yes (171 B)</strong></td>
+                <td><strong>Yes (0%)</strong></td>
+                <td><strong>Yes</strong></td>
+                <td><strong>Yes (exit 0/1/2)</strong></td>
+              </tr>
+              <tr>
+                <td>Cloud LLM / AI Gateways</td>
+                <td>40–250 ms</td>
+                <td>No (float/JSON)</td>
+                <td>No (SaaS proxy)</td>
+                <td>Partial</td>
+                <td>No</td>
+                <td>Per-req / tier</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Stripe Dashboard / Radar Rules</td>
+                <td>Async / post-tx</td>
+                <td>Stripe-side</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>Stripe fees</td>
+                <td>N/A</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Python / Node Agent Middleware</td>
+                <td>5–80 ms</td>
+                <td>No (IEEE 754)</td>
+                <td>Local (PyPI/npm)</td>
+                <td>Partial</td>
+                <td>Custom</td>
+                <td>Yes</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>FinOps Alerting &amp; Billing Hooks</td>
+                <td>Minutes–Hours</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>SaaS % / seat</td>
+                <td>N/A</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>In-House Custom Go/Rust Proxy</td>
+                <td>&lt; 1 ms (if built)</td>
+                <td>If engineered</td>
+                <td>Yes</td>
+                <td>Must build</td>
+                <td>Must build</td>
+                <td>Yes</td>
+                <td>Must build</td>
+                <td>Must build</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="bench-footer">
-          <p data-i18n="bench_repro">Measured on <code>go1.22.2 linux/amd64</code> (0 external network calls, temp dir cleaned automatically). Reproduce on your own disk/CPU:</p>
-          <div class="code-row bench-cmd">
-            <code id="bench-cmd">kintaro bench --iters 200 --fsync-iters 25 -plain</code>
-            <button type="button" class="icon-copy-btn" data-copy="bench-cmd" aria-label="Copy benchmark command" title="Copy">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
+        <!-- 24-MONTH BUILD-VS-BUY TCO CALCULATOR + SVG CHART #5 -->
+        <div class="tco-grid">
+          <div class="tco-panel">
+            <h3 data-i18n="tco_title">24-Month Build-vs-Buy TCO Estimator (Illustrative Model)</h3>
+            <label for="tco-region" data-i18n="tco_region">Engineering Region</label>
+            <select id="tco-region">
+              <option value="eu">Europe ($109k – $155k / 24 mo)</option>
+              <option value="us">United States ($192k – $253k / 24 mo)</option>
+            </select>
+            <label for="tco-agents"><span data-i18n="tco_agents">Autonomous Payment Agents:</span> <strong id="tco-agents-val">12</strong></label>
+            <input id="tco-agents" type="range" min="1" max="100" value="12">
+            <label for="tco-downtime"><span data-i18n="tco_down">Incident / Outage Cost Tier:</span> <strong id="tco-down-val">$50,000 / h</strong></label>
+            <input id="tco-downtime" type="range" min="7500" max="1800000" step="2500" value="50000">
+
+            <div class="tco-result-row"><span data-i18n="tco_build">In-House Build + 24m Maintenance:</span><strong class="tabular mono" id="tco-out-build">$132,000</strong></div>
+            <div class="tco-result-row"><span data-i18n="tco_comm">KINTARO Transaction Commission:</span><strong class="val-green mono">0% ($0/tx)</strong></div>
+            <div class="tco-result-row"><span data-i18n="tco_avoid">1 Prevented Outage Hour Value:</span><strong class="tabular mono" id="tco-out-avoid">$50,000</strong></div>
+            <p class="legal-disclaimer" data-i18n="tco_note">Illustrative TCO model only. KINTARO v1.1.0 is currently distributed as an evaluation binary with no published commercial price list; contact <code>kintaro.atlas@proton.me</code> for production licensing.</p>
+          </div>
+
+          <div class="chart-box">
+            <h3 data-i18n="chart5_title">Chart 5 — 24-Month In-House Build TCO ($109k–$253k) vs 0% Tx Commission</h3>
+            <svg class="chart-svg" viewBox="0 0 540 250" role="img" aria-label="24-month Build vs Buy TCO comparison chart">
+              <rect x="0" y="0" width="540" height="250" fill="#F6F8FA" rx="8"/>
+              <text x="20" y="34" fill="#334155" font-size="12" font-weight="700">US In-House Build (24m)</text>
+              <rect x="20" y="44" width="430" height="26" fill="#EF4444" rx="5"/>
+              <text x="458" y="62" fill="#B91C1C" font-size="12" font-weight="800">$253k</text>
+
+              <text x="20" y="96" fill="#334155" font-size="12" font-weight="700">EU In-House Build (24m)</text>
+              <rect x="20" y="106" width="265" height="26" fill="#F59E0B" rx="5"/>
+              <text x="293" y="124" fill="#B45309" font-size="12" font-weight="800">$155k</text>
+
+              <text x="20" y="158" fill="#334155" font-size="12" font-weight="700">Minimum EU Build Floor</text>
+              <rect x="20" y="168" width="186" height="26" fill="#3B82F6" rx="5"/>
+              <text x="214" y="186" fill="#1D4ED8" font-size="12" font-weight="800">$109k</text>
+
+              <text x="20" y="218" fill="#047857" font-size="12" font-weight="800">KINTARO v1.1.0 Tx Fee: 0% · Evaluation Binary Available Now</text>
+            </svg>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. THREAT MODEL, SECURITY & NETWORK TRANSPARENCY -->
-    <section class="section-block wrap mobile-accordion" id="security" data-accordion="acc-security">
-      <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-security">
-        <span class="accordion-title">
-          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span data-i18n="acc_security">Threat Model &amp; Network Boundaries</span>
-        </span>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-
-      <div class="accordion-panel" id="panel-security">
-        <div class="section-head">
+    <!-- ==================================================================
+         ACTE IX — BINARY SERENITY, 60s AUDIT & DIRECT DOWNLOAD v1.1.0
+         ================================================================== -->
+    <section class="band-light sec" id="download">
+      <div class="wrap">
+        <div class="sec-header">
           <div>
-            <span class="section-kicker">05 / DEVSECOPS THREAT MODEL</span>
-            <h2 data-i18n="sec_heading">Threat Model, Hardening &amp; Closed-Source Transparency</h2>
+            <span class="kicker" data-i18n="dl_kicker">ACT IX · VERIFIABLE BINARY SERENITY &amp; DIRECT DOWNLOAD v1.1.0</span>
+            <h2 class="sec-title" data-i18n="dl_title">Verify Every Byte Before You Run It</h2>
+            <p class="sec-lead" data-i18n="dl_lead">Trust built on inspectable engineering: static Pure Go binary, zero external runtime dependencies, verifiable SHA-256 checksums, and 60-second local sandbox verification.</p>
           </div>
-          <a class="release-link" href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md ↗</a>
+          <a class="btn btn-light-outline" href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">GitHub Release v1.1.0 ↗</a>
         </div>
 
-        <div class="threat-grid">
-          <article class="threat-card threat-mitigated">
-            <h3>
-              <span class="dot-status dot-ok" aria-hidden="true"></span>
-              <span data-i18n="tm_in_title">Mitigated by KINTARO v1.1.0</span>
-            </h3>
-            <ul>
-              <li data-i18n="tm_in_1"><strong>Runaway spend loops &amp; TX spikes:</strong> Per-agent <code>-budget-minor</code> (<code>0 float64</code>) &amp; <code>TX-CAP</code> return <code>HTTP 503</code> in RAM while healthy agents stay active.</li>
-              <li data-i18n="tm_in_2"><strong>Replay storms:</strong> Duplicate bursts rejected locally with <code>HTTP 409</code>.</li>
-              <li data-i18n="tm_in_3"><strong>Post-incident log tampering:</strong> Append-only <code>0600</code> JSONL with 171B <code>StateSeal</code>, Ed25519 <code>X-Kintaro-Proof</code>, and Merkle proofs (<code>-target-seq</code>); 1-byte edit triggers <code>verify</code> exit <code>1</code>.</li>
-              <li data-i18n="tm_in_4"><strong>Accidental exposure &amp; local memory dump:</strong> Non-loopback control binds rejected (exit <code>2</code>), <code>kill</code>/<code>resume</code> require Bearer token (&gt;=16 chars), Linux <code>PR_SET_DUMPABLE=0</code> enabled by default.</li>
-            </ul>
-          </article>
-
-          <article class="threat-card threat-boundaries">
-            <h3>
-              <span class="dot-status dot-warn" aria-hidden="true"></span>
-              <span data-i18n="tm_out_title">Explicit Scope, Egress &amp; Binary Trust Model</span>
-            </h3>
-            <ul>
-              <li data-i18n="tm_out_1"><strong>Outbound network transparency:</strong> Zero KINTARO cloud, telemetry, or auto-updates. When running <code>serve</code>, <strong>only your configured Stripe API endpoint (<code>-stripe-base-url</code>, default <code>https://api.stripe.com</code>)</strong> receives outbound HTTPS calls.</li>
-              <li data-i18n="tm_out_2"><strong>Closed-source binary honesty:</strong> Go core source is proprietary. Verify binaries via <code>SHA256SUMS</code>, inspect <code>install.sh</code> before running, and validate locally with <code>kintaro doctor</code> and <code>kintaro demo -plain</code>.</li>
-              <li data-i18n="tm_out_3"><strong>Out of scope:</strong> Compromised host root/kernel, Stripe keys leaked outside KINTARO, or agents bypassing the local MCP proxy to call Stripe directly.</li>
-              <li data-i18n="tm_out_4"><strong>macOS signing status:</strong> <code>kintaro-darwin-arm64</code> is not Apple Developer signed or notarized (verified via SHA-256).</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. DOWNLOAD, SHA-256, VERIFICATION, LICENSE & CONTACT -->
-    <section class="section-block wrap mobile-accordion" id="download" data-accordion="acc-download">
-      <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-download">
-        <span class="accordion-title">
-          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span data-i18n="acc_download">Download, SHA-256, License &amp; Contact</span>
-        </span>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-
-      <div class="accordion-panel" id="panel-download">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">06 / RELEASE ARTIFACTS &amp; VERIFICATION</span>
-            <h2 data-i18n="download_heading">Download v1.1.0, SHA-256 &amp; Verification</h2>
-          </div>
-          <div class="release-links-group">
-            <a class="release-link" href="https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/SHA256SUMS">SHA256SUMS ↓</a>
-            <a class="release-link" href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" data-i18n="release_link">GitHub Release v1.1.0 ↗</a>
-          </div>
+        <div class="serenity-grid">
+          <article class="serenity-card"><h3 data-i18n="ser1_t">Pure Go (CGO_ENABLED=0)</h3><p data-i18n="ser1_d">8.98 MB Linux / 8.85 MB macOS static binary. Zero PyPI, zero npm, zero hidden runtime or interpreter.</p></article>
+          <article class="serenity-card"><h3 data-i18n="ser2_t">PR_SET_DUMPABLE=0 &amp; 0600</h3><p data-i18n="ser2_d">Linux anti-memory-dump hardening enabled by default; keys and JSONL ledgers strictly enforced at 0600.</p></article>
+          <article class="serenity-card"><h3 data-i18n="ser3_t">0 Cloud · Transparent Egress</h3><p data-i18n="ser3_d">No KINTARO servers or background beacons. Only your explicitly configured Stripe API URL leaves the host.</p></article>
+          <article class="serenity-card"><h3 data-i18n="ser4_t">Offline Browser Verifier</h3><p data-i18n="ser4_d">Inspect any <code>ledger.jsonl</code> locally in <a href="./verify.html"><code>/verify.html</code></a> with CSP <code>connect-src 'none'</code>.</p></article>
         </div>
 
-        <div class="download-card">
-          <div class="table-wrap">
-            <table class="download-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="th_platform">Platform</th>
-                  <th scope="col" data-i18n="th_file">Direct Binary Artifact</th>
-                  <th scope="col" data-i18n="th_size">Exact Size</th>
-                  <th scope="col">SHA-256</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="cell-platform">
-                    <span class="os-badge os-linux" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/><path d="m8 9 3 2-3 2"/><line x1="13" y1="13" x2="16" y2="13"/></svg>
-                    </span>
-                    <div>
-                      <strong>Linux</strong>
-                      <span class="arch-label">(amd64)</span>
-                    </div>
-                  </td>
-                  <td>
-                    <a class="file-pill" href="https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/kintaro">kintaro ↓</a>
-                  </td>
-                  <td class="cell-size" data-i18n="size_linux">9,412,760 bytes<br>(8.98 MB)</td>
-                  <td class="cell-hash">
-                    <div class="hash-wrap">
-                      <code id="hash-linux">73057f91c2b78f1386f5ce0da2667fc6058f63a9ad308db56611c62f7ad60542</code>
-                      <button type="button" class="icon-copy-btn" data-copy="hash-linux" aria-label="Copy Linux SHA-256" title="Copy SHA-256">
-                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="cell-platform">
-                    <span class="os-badge os-macos" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.16.65-2.86 1.48-.62.72-1.17 1.9-1.02 3.03 1.09.08 2.2-.55 2.87-1.36z"/></svg>
-                    </span>
-                    <div>
-                      <strong>macOS</strong>
-                      <span class="arch-label">(arm64)</span>
-                    </div>
-                  </td>
-                  <td>
-                    <a class="file-pill" href="https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/kintaro-darwin-arm64">kintaro-darwin-arm64 ↓</a>
-                  </td>
-                  <td class="cell-size" data-i18n="size_macos">9,276,690 bytes<br>(8.85 MB)</td>
-                  <td class="cell-hash">
-                    <div class="hash-wrap">
-                      <code id="hash-macos">404fcdeee05a64d22f92bf4e80ec4aab171e0e19f7e1299d842a98974afc964c</code>
-                      <button type="button" class="icon-copy-btn" data-copy="hash-macos" aria-label="Copy macOS SHA-256" title="Copy SHA-256">
-                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="verify-grid">
-            <div class="verify-box">
-              <h3 class="box-title">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                <span data-i18n="verify_heading">Checksum Verification Commands</span>
-              </h3>
-
-              <div class="verify-item">
-                <div class="verify-code-wrap">
-                  <span class="verify-comment"># Linux</span>
-                  <code id="verify-linux">sha256sum -c SHA256SUMS --ignore-missing</code>
-                </div>
-                <button type="button" class="icon-copy-btn" data-copy="verify-linux" aria-label="Copy Linux verification command" title="Copy">
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                </button>
-              </div>
-
-              <div class="verify-item">
-                <div class="verify-code-wrap">
-                  <span class="verify-comment"># macOS</span>
-                  <code id="verify-macos">shasum -a 256 -c SHA256SUMS --ignore-missing</code>
-                </div>
-                <button type="button" class="icon-copy-btn" data-copy="verify-macos" aria-label="Copy macOS verification command" title="Copy">
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                </button>
-              </div>
+        <div class="audit-steps">
+          <div class="audit-step">
+            <strong data-i18n="au1">1. Inspect install.sh Before Running</strong>
+            <div class="code-copy-box">
+              <code id="au1-cmd">curl -fsSL https://raw.githubusercontent.com/x328741-droid/kintaro/main/install.sh -o install.sh &amp;&amp; less install.sh</code>
+              <button type="button" class="copy-mini" data-copy="au1-cmd" data-i18n="copy">Copy</button>
             </div>
-
-            <div class="gatekeeper-box">
-              <h3 class="box-title">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.16.65-2.86 1.48-.62.72-1.17 1.9-1.02 3.03 1.09.08 2.2-.55 2.87-1.36z"/></svg>
-                <span data-i18n="gk_title">macOS Gatekeeper Note</span>
-              </h3>
-              <p data-i18n="gk_desc">The macOS v1.1.0 binary is not signed by an Apple Developer. After verifying the SHA-256, remove quarantine:</p>
-              <div class="gk-cmd">
-                <code id="verify-gatekeeper">xattr -d com.apple.quarantine ./kintaro-darwin-arm64</code>
-                <button type="button" class="icon-copy-btn" data-copy="verify-gatekeeper" aria-label="Copy Gatekeeper command" title="Copy">
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                </button>
-              </div>
+          </div>
+          <div class="audit-step">
+            <strong data-i18n="au2">2. Verify Zero Egress (--network=none / strace)</strong>
+            <div class="code-copy-box">
+              <code id="au2-cmd">strace -f -e trace=network kintaro demo -plain 2&gt;&amp;1 | grep -E "bind|connect"</code>
+              <button type="button" class="copy-mini" data-copy="au2-cmd" data-i18n="copy">Copy</button>
+            </div>
+          </div>
+          <div class="audit-step">
+            <strong data-i18n="au3">3. Benchmark &amp; Audit Offline</strong>
+            <div class="code-copy-box">
+              <code id="au3-cmd">kintaro bench -plain &amp;&amp; kintaro verify -mode full-audit ./ledger.jsonl</code>
+              <button type="button" class="copy-mini" data-copy="au3-cmd" data-i18n="copy">Copy</button>
             </div>
           </div>
         </div>
 
-        <div class="legal-contact-grid">
-          <article class="lc-card" id="license">
-            <div class="lc-head">
-              <h3 data-i18n="lic_title">Evaluation &amp; Binary Distribution License (v1.1.0)</h3>
-              <a class="release-link" href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE ↗</a>
-            </div>
-            <p data-i18n="lic_terms"><strong>Permitted:</strong> evaluation, internal testing, and non-commercial demonstrations of compiled v1.1.0 binaries. <strong>Restricted:</strong> no source code license, no reverse engineering or decompilation, no redistribution, resale, or competing commercial service.</p>
-          </article>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="dl_th1">Platform</th>
+                <th scope="col" data-i18n="dl_th2">Direct Artifact (HTTP 200)</th>
+                <th scope="col" data-i18n="dl_th3">Exact Size</th>
+                <th scope="col">SHA-256 Checksum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Linux (amd64)</strong></td>
+                <td><a class="btn btn-sm btn-amber" href="https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/kintaro">kintaro ↓</a></td>
+                <td class="tabular">9,412,760 bytes (8.98 MB)</td>
+                <td>
+                  <div class="code-copy-box">
+                    <code id="sha-linux">73057f91c2b78f1386f5ce0da2667fc6058f63a9ad308db56611c62f7ad60542</code>
+                    <button type="button" class="copy-mini" data-copy="sha-linux" data-i18n="copy">Copy</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>macOS (arm64)</strong></td>
+                <td><a class="btn btn-sm btn-amber" href="https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/kintaro-darwin-arm64">kintaro-darwin-arm64 ↓</a></td>
+                <td class="tabular">9,276,690 bytes (8.85 MB)</td>
+                <td>
+                  <div class="code-copy-box">
+                    <code id="sha-macos">404fcdeee05a64d22f92bf4e80ec4aab171e0e19f7e1299d842a98974afc964c</code>
+                    <button type="button" class="copy-mini" data-copy="sha-macos" data-i18n="copy">Copy</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Checksums</strong></td>
+                <td><a class="btn btn-sm btn-light-outline" href="https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/SHA256SUMS">SHA256SUMS ↓</a></td>
+                <td class="tabular">161 bytes</td>
+                <td>
+                  <div class="code-copy-box">
+                    <code id="sha-cmd">sha256sum -c SHA256SUMS --ignore-missing</code>
+                    <button type="button" class="copy-mini" data-copy="sha-cmd" data-i18n="copy">Copy</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-          <article class="lc-card" id="contact">
-            <div class="lc-head">
-              <h3 data-i18n="contact_title">Commercial Licensing &amp; Security Contact</h3>
-            </div>
-            <p data-i18n="contact_desc">Production licensing, enterprise evaluation, or private security vulnerability disclosures:</p>
-            <div class="contact-email-row">
-              <a class="contact-email-link" id="contact-email" href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>
-              <button type="button" class="icon-copy-btn contact-copy-btn" data-copy="contact-email" aria-label="Copy contact email" title="Copy">
-                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-            </div>
-          </article>
+        <div class="gatekeeper-note">
+          <strong data-i18n="gk_title">macOS Gatekeeper Note (Apple Silicon arm64)</strong>
+          <span data-i18n="gk_desc">The v1.1.0 macOS binary is not Apple Developer signed or notarized. Verify SHA-256 first, then remove the quarantine attribute:</span>
+          <div class="code-copy-box">
+            <code id="gk-cmd">xattr -d com.apple.quarantine ./kintaro-darwin-arm64</code>
+            <button type="button" class="copy-mini" data-copy="gk-cmd" data-i18n="copy">Copy</button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-left">
-        <a class="brand footer-brand" href="#top" aria-label="KINTARO home">
-          <span class="brand-wordmark">KINTARO</span>
-        </a>
-        <span class="footer-sep" aria-hidden="true"></span>
-        <p class="footer-legal" data-i18n="footer_legal">Copyright © 2026 Kintaro ATLAS. All rights reserved.</p>
-      </div>
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-meta">
+          <a class="brand" href="./index.html" aria-label="KINTARO home">
+            <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="12" fill="#0b0f14"/>
+              <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
+              <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
+            </svg>
+            <span class="brand-wordmark">KINTARO</span>
+            <span class="version-pill">v1.1.0</span>
+          </a>
+          <p data-i18n="foot_lic">Compiled v1.1.0 binaries distributed under the proprietary Evaluation &amp; Binary Distribution License (evaluation, internal testing &amp; non-commercial demos; commercial licensing &amp; private security reports: <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>).</p>
+          <div class="footer-badges">
+            <span class="footer-badge">100% GDPR-by-Design</span>
+            <span class="footer-badge">0 Cookies · 0 Trackers</span>
+            <span class="footer-badge">CSP Strict (connect-src 'none')</span>
+            <span class="footer-badge">WCAG 2.2 AA</span>
+          </div>
+        </div>
 
-      <nav class="footer-links" aria-label="Footer links">
-        <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
-        </a>
-        <a href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span>LICENSE</span>
-        </a>
-        <a href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span>SECURITY.md</span>
-        </a>
-        <a href="https://github.com/x328741-droid/kintaro/issues" target="_blank" rel="noopener noreferrer">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <span data-i18n="footer_issues">Issues</span>
-        </a>
-        <a href="mailto:kintaro.atlas@proton.me">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span>kintaro.atlas@proton.me</span>
-        </a>
-      </nav>
+        <nav class="footer-nav" aria-label="Footer links">
+          <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Releases v1.1.0</a>
+          <a href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
+          <a href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
+          <a href="https://github.com/x328741-droid/kintaro/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          <a href="./system-card.html#privacy-rgpd" data-i18n="foot_privacy">Privacy &amp; GDPR Notice</a>
+          <a href="./llms.txt">llms.txt</a>
+          <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
+        <span data-i18n="foot_lang_note">Website: 10 languages · KINTARO v1.1.0 CLI: 4 embedded locales (en, fr, ja, zh)</span>
+      </div>
     </div>
   </footer>
 </body>
