@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://x328741-droid.github.io/kintaro-site/sitemap.xml

@@ -6,6 +6,19 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0D1117">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://x328741-droid.github.io/kintaro-site/">
+  <link rel="alternate" hreflang="en" href="https://x328741-droid.github.io/kintaro-site/">
+  <link rel="alternate" hreflang="fr" href="https://x328741-droid.github.io/kintaro-site/?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://x328741-droid.github.io/kintaro-site/?lang=es">
+  <link rel="alternate" hreflang="de" href="https://x328741-droid.github.io/kintaro-site/?lang=de">
+  <link rel="alternate" hreflang="pt" href="https://x328741-droid.github.io/kintaro-site/?lang=pt">
+  <link rel="alternate" hreflang="it" href="https://x328741-droid.github.io/kintaro-site/?lang=it">
+  <link rel="alternate" hreflang="ja" href="https://x328741-droid.github.io/kintaro-site/?lang=ja">
+  <link rel="alternate" hreflang="zh" href="https://x328741-droid.github.io/kintaro-site/?lang=zh">
+  <link rel="alternate" hreflang="ko" href="https://x328741-droid.github.io/kintaro-site/?lang=ko">
+  <link rel="alternate" hreflang="hi" href="https://x328741-droid.github.io/kintaro-site/?lang=hi">
+  <link rel="alternate" hreflang="x-default" href="https://x328741-droid.github.io/kintaro-site/">
   <meta name="description" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker for AI Agents. Pure Go (CGO_ENABLED=0), 0 float64, ~250 µs RAM cutoff, ~10 ms durable fsync + Ed25519 JSONL audit.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://x328741-droid.github.io/kintaro-site/">
@@ -19,6 +32,86 @@
   <meta name="twitter:description" content="Pure Go MCP proxy &amp; Stripe guard for AI agents. 0 float64, SHADOW_AUDIT/ENFORCE, HTTP 409/503, Ed25519 offline audit.">
   <meta name="twitter:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
   <title>KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "KINTARO AI Edition",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "MCP Proxy & Financial Circuit-Breaker",
+        "operatingSystem": "Linux (amd64), macOS (arm64)",
+        "softwareVersion": "1.1.0",
+        "url": "https://x328741-droid.github.io/kintaro-site/",
+        "downloadUrl": "https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0",
+        "codeRepository": "https://github.com/x328741-droid/kintaro",
+        "license": "https://github.com/x328741-droid/kintaro/blob/main/LICENSE",
+        "description": "Local Pure Go (CGO_ENABLED=0) MCP proxy and Stripe spend circuit-breaker for AI agents with 0 float64 integer budgets, ~117-306 us RAM surgical cutoffs (HTTP 409/503), and durable fsync + Ed25519 JSONL offline audit.",
+        "author": {
+          "@type": "Organization",
+          "name": "Kintaro ATLAS",
+          "email": "kintaro.atlas@proton.me",
+          "url": "https://x328741-droid.github.io/kintaro-site/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Evaluation binary under the proprietary Evaluation & Binary Distribution License (v1.1.0)"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does KINTARO intercept AI agent payments?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "KINTARO runs locally via kintaro serve as an MCP proxy on 127.0.0.1:8080/mcp (HTTP) or local stdio, alongside Stripe webhook verification on 127.0.0.1:8081. Each agent has an int64 minor-unit budget (-budget-minor, 0 float64) enforced synchronously before allowed requests forward to -stripe-base-url."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the real latency of KINTARO v1.1.0?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Measured locally on go1.22.2 linux/amd64 via kintaro bench -plain: RAM circuit-breaker cuts execute in 117 us P50 (226-306 us P95), while durable allowed transactions including disk fsync and Ed25519 signing execute in 11.4-11.8 ms P50 on consumer SSDs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does KINTARO send telemetry or cloud data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. KINTARO has zero KINTARO cloud and zero telemetry. Telemetry (127.0.0.1:9090) and Radar/Kill/Resume (127.0.0.1:9091) bind strictly to loopback, rejecting non-loopback targets with exit code 2. Only your explicitly configured Stripe API endpoint (-stripe-base-url) receives outbound HTTPS calls."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I verify audit ledger integrity offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run kintaro verify -mode full-audit ledger.jsonl (returns exit 0 when intact, exit 1 on 1-byte tamper, exit 2 on CLI or I/O error), export standalone HTML/JSON Merkle bundles with kintaro incident-pack, or use the zero-upload browser verifier at /verify.html."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "KINTARO v1.1.0",
+            "item": "https://x328741-droid.github.io/kintaro-site/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./i18n/en.js" defer></script>
