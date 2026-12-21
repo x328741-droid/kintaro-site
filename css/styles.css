@@ -1508,6 +1508,11 @@ code, pre, .mono { font-family: var(--mono); }
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 14px;
+  min-width: 0;
+}
+
+.docs-content {
+  min-width: 0;
 }
 
 .docs-toc h2 {
