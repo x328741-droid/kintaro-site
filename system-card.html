@@ -18,6 +18,7 @@
   <link rel="alternate" hreflang="zh" href="https://x328741-droid.github.io/kintaro-site/system-card.html?lang=zh">
   <link rel="alternate" hreflang="ko" href="https://x328741-droid.github.io/kintaro-site/system-card.html?lang=ko">
   <link rel="alternate" hreflang="hi" href="https://x328741-droid.github.io/kintaro-site/system-card.html?lang=hi">
+  <link rel="alternate" hreflang="ar" href="https://x328741-droid.github.io/kintaro-site/system-card.html?lang=ar">
   <link rel="alternate" hreflang="x-default" href="https://x328741-droid.github.io/kintaro-site/system-card.html">
   <meta name="description" content="KINTARO v1.1.0 System Card — Empirical latency physics, IEEE 754 float64 proof, adversarial evaluations, HashiCorp-style threat model, 11-standard compliance matrix &amp; GDPR notice.">
   <meta property="og:type" content="website">
@@ -47,7 +48,7 @@
           "name": "Kintaro ATLAS",
           "url": "https://x328741-droid.github.io/kintaro-site/"
         },
-        "description": "Empirical latency physics (~117 us RAM vs ~11.4 ms durable fsync), IEEE 754 float64 proof, 4 adversarial evaluations, HashiCorp-style threat model, GDPR notice, and 11 global regulatory standards."
+        "description": "Empirical latency physics (113 us P50 / 248 us P99 RAM, 8,306 ops/s vs ~11.4 ms durable fsync), IEEE 754 float64 proof, 4 adversarial evaluations, HashiCorp-style threat model, GDPR notice, and 11 global regulatory standards."
       },
       {
         "@type": "BreadcrumbList",
@@ -81,21 +82,16 @@
   <header class="site-header">
     <nav class="nav wrap" aria-label="Primary navigation">
       <a class="brand" href="./index.html" aria-label="KINTARO home">
-        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="12" fill="#0b0f14"/>
-          <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
-          <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
-        </svg>
-        <span class="brand-wordmark">KINTARO</span>
+        <img class="brand-logo" src="./assets/favicon.svg" alt="" width="30" height="30" aria-hidden="true">
+        <img class="brand-pixel-wordmark" src="./assets/wordmark-pixel.svg" alt="KINTARO" width="110" height="17">
         <span class="version-pill">v1.1.0</span>
       </a>
 
       <div class="nav-links" id="nav-links">
         <a href="./index.html" data-i18n="nav_product">Product</a>
         <a href="./index.html#architecture" data-i18n="nav_arch">Architecture</a>
-        <a href="./index.html#serve-studio" data-i18n="nav_serve">kintaro serve</a>
-        <a href="./index.html#video-proofs" data-i18n="nav_videos">Video Proofs</a>
-        <a href="./index.html#compliance" data-i18n="nav_compliance">Compliance &amp; GDPR</a>
+        <a href="./index.html#pricing" data-i18n="nav_pricing">Licensing</a>
+        <a href="./community.html" data-i18n="nav_community">Community</a>
         <a href="./system-card.html" aria-current="page" data-i18n="nav_syscard">System Card</a>
         <a href="./verify.html" data-i18n="nav_verify">Offline Verifier</a>
         <a href="./docs.html" data-i18n="nav_docs">Docs</a>
@@ -103,6 +99,7 @@
 
       <div class="nav-right">
         <a class="nav-gh" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
         <div class="lang-dropdown" id="lang-dropdown">
           <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
             <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -119,14 +116,27 @@
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="zh"><span>简体中文</span><span class="lang-item-code">ZH</span></button>
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ko"><span>한국어</span><span class="lang-item-code">KO</span></button>
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="hi"><span>हिन्दी</span><span class="lang-item-code">HI</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ar"><span>العربية</span><span class="lang-item-code">AR</span></button>
           </div>
         </div>
+
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
           <span></span><span></span><span></span>
         </button>
       </div>
     </nav>
   </header>
+
+  <div class="credibility-bar" role="region" aria-label="Verification status levels">
+    <div class="wrap credibility-inner">
+      <div class="cred-pills">
+        <span class="cred-pill cred-pill-doc" data-i18n="cred_doc">Documented: Architecture &amp; CLI Flags</span>
+        <span class="cred-pill cred-pill-test" data-i18n="cred_test">Tested Locally: Go 1.1.0-pure-go (113 µs P50 · 248 µs P99)</span>
+        <span class="cred-pill cred-pill-indep" data-i18n="cred_indep">Independently Validated: 0 External Audits (Open Challenge)</span>
+      </div>
+      <span class="mono">Kintaro ATLAS · Build 2026-12-21</span>
+    </div>
+  </div>
 
   <main id="main">
     <!-- 1. METHODOLOGY & TRANSPARENCY -->
@@ -149,9 +159,9 @@
           <h3 data-i18n="chart3_title">Chart 3 — Measured Latency Breakdown: RAM Cut vs Durable fsync+Ed25519 vs Stripe RTT (200 ms)</h3>
           <svg class="chart-svg" viewBox="0 0 960 245" role="img" aria-label="Latency breakdown comparing 250 microsecond RAM cut, 11.4 millisecond durable fsync with 97 percent disk physics, and 200 millisecond Stripe RTT">
             <rect x="0" y="0" width="960" height="245" fill="#F6F8FA" rx="8"/>
-            <text x="24" y="38" fill="#0D1117" font-size="12" font-weight="800">RAM Breaker Cut (P50 / P95)</text>
+            <text x="24" y="38" fill="#0D1117" font-size="12" font-weight="800">RAM Breaker Cut (P50 / P99)</text>
             <rect x="260" y="23" width="12" height="22" fill="#10B981" rx="3"/>
-            <text x="282" y="39" fill="#047857" font-size="12" font-weight="800">117 µs P50 · 226–306 µs P95 (Pure int64 RAM · 7,327 ops/s)</text>
+            <text x="282" y="39" fill="#047857" font-size="12" font-weight="800">113 µs P50 · 248 µs P99 (Pure int64 RAM · 8,306 ops/s · 171 B StateSeal)</text>
 
             <text x="24" y="88" fill="#0D1117" font-size="12" font-weight="800">Durable Commit (NVMe PLP)</text>
             <rect x="260" y="73" width="24" height="22" fill="#3B82F6" rx="3"/>
@@ -373,33 +383,45 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <div class="zellige-band" aria-hidden="true">
+    <img src="./assets/zellige-frieze.svg" alt="" width="1200" height="28">
+  </div>
+
+  <footer class="site-footer" id="contact">
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-meta">
           <a class="brand" href="./index.html" aria-label="KINTARO home">
-            <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-              <rect width="64" height="64" rx="12" fill="#0b0f14"/>
-              <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
-              <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
-            </svg>
-            <span class="brand-wordmark">KINTARO</span>
+            <img class="brand-logo" src="./assets/favicon.svg" alt="" width="30" height="30" aria-hidden="true">
+            <img class="brand-pixel-wordmark" src="./assets/wordmark-pixel.svg" alt="KINTARO" width="110" height="17">
             <span class="version-pill">v1.1.0</span>
           </a>
           <p data-i18n="foot_lic">Compiled v1.1.0 binaries distributed under the proprietary Evaluation &amp; Binary Distribution License (evaluation, internal testing &amp; non-commercial demos; commercial licensing &amp; private security reports: <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>).</p>
+          <div class="footer-badges">
+            <span class="footer-badge">GDPR-Aligned Local Architecture</span>
+            <span class="footer-badge">0 Cookies · 0 Trackers</span>
+            <span class="footer-badge">CSP Strict (connect-src 'none')</span>
+            <span class="footer-badge">WCAG 2.2 AA</span>
+          </div>
         </div>
+
         <nav class="footer-nav" aria-label="Footer links">
-          <a href="./index.html">Product</a>
-          <a href="./verify.html">Offline Verifier</a>
-          <a href="./docs.html">Docs</a>
+          <a href="./community.html" data-i18n="nav_community">Community</a>
+          <a href="./index.html#pricing" data-i18n="nav_pricing">Licensing</a>
           <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Releases v1.1.0</a>
+          <a href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
           <a href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
+          <a href="https://github.com/x328741-droid/kintaro/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          <a href="./system-card.html#privacy-rgpd" data-i18n="foot_privacy">Privacy &amp; GDPR Notice</a>
           <a href="./llms.txt">llms.txt</a>
+          <a href="BMC_URL" data-placeholder="BMC_URL" target="_blank" rel="noopener noreferrer" data-i18n="bmc_short">Buy Me a Coffee</a>
+          <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>
         </nav>
       </div>
       <div class="footer-bottom">
         <span>Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
-        <span>100% GDPR · 0 Cookies · CSP Strict · WCAG 2.2 AA</span>
+        <span data-i18n="foot_lang_note">Website: 10 languages + AR (RTL skeleton) · KINTARO v1.1.0 CLI: 4 embedded locales (en, fr, ja, zh)</span>
       </div>
     </div>
   </footer>

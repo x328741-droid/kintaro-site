@@ -8,6 +8,7 @@
 - System Card, Threat Model & 11-Standard Compliance Matrix: https://x328741-droid.github.io/kintaro-site/system-card.html
 - Zero-Upload Offline Ledger Verifier (Web Crypto): https://x328741-droid.github.io/kintaro-site/verify.html
 - Engineering Docs & Full CLI Reference: https://x328741-droid.github.io/kintaro-site/docs.html
+- Community Hub (#KintaroChallenge, #KintaroRust, KINTARO 40): https://x328741-droid.github.io/kintaro-site/community.html
 - GitHub Repository: https://github.com/x328741-droid/kintaro
 - Release v1.1.0: https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0
 
@@ -45,17 +46,17 @@
 - CLI Exit Codes (`verify` & loopback checks): 0 = valid, 1 = 1-byte tamper / signature failure, 2 = non-loopback bind / CLI / I/O error.
 
 ## Empirical Measurements (go1.22.2 linux/amd64, v1.1.0-pure-go)
-- RAM Breaker Cut (`kintaro bench`): P50 117 us, P95 226-306 us, P99 446-453 us (~7,195-7,327 ops/s).
+- RAM Breaker Cut (`kintaro bench`, Go 1.1.0-pure-go official baseline): P50 113 us, P99 248 us (~8,306 ops/s). Note: KINTARO Rust (0.1.0-rs-mirror, std only) is a parallel community mirror (#KintaroRust); internal Rust benchmarks are not published as official site reference.
 - Durable Ledger fsync + Ed25519 (`kintaro bench`): P50 11.4-11.8 ms (97% non-PLP SSD fsync; <0.15 ms NVMe PLP), ~84-86 ops/s.
 - Offline Verify Audit: 1-byte tamper detected with `KTR_04_TAMPER_DETECTED` and exit code 1.
 - Canonical StateSeal: 171 bytes (`GV1=c7580341c9899531`), Ed25519 `X-Kintaro-Proof`, Merkle proofs (`-target-seq`), standalone HTML/JSON `incident-pack`.
 - Transparency: No independent third-party benchmark published to date.
 
 ## Release Artifacts & SHA-256 (v1.1.0)
-- Linux amd64 (`kintaro`, 9,412,760 bytes / 8.98 MB): https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/kintaro
-  SHA-256: 73057f91c2b78f1386f5ce0da2667fc6058f63a9ad308db56611c62f7ad60542
-- macOS arm64 (`kintaro-darwin-arm64`, 9,276,690 bytes / 8.85 MB, unsigned): https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/kintaro-darwin-arm64
-  SHA-256: 404fcdeee05a64d22f92bf4e80ec4aab171e0e19f7e1299d842a98974afc964c
+- Linux amd64 (`kintaro`, 9,416,856 bytes / 8.98 MB, canonical build 2026-12-21): https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/kintaro
+  SHA-256: c4f9d6b1754e84d682759bd33875fa6cc3ac00b1c723dd9735b62e0030950be5
+- macOS arm64 (`kintaro-darwin-arm64`, unsigned, canonical build 2026-12-21): https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/kintaro-darwin-arm64
+  SHA-256: 5910f16807eebbf80936b6dfa7d38e4173b6718e7d8209a9e4737122f21b39a5
 - Checksums: https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/SHA256SUMS
 
 ## 11 Global Compliance Frameworks Supported (Technical Controls & Forensic Evidence)
@@ -63,6 +64,13 @@ GDPR/RGPD, EU AI Act (2024/1689 & 2026/1744), DORA, PCI DSS v4.0.1, SOC 2 Type I
 Note: KINTARO supplies technical controls and offline cryptographic proofs in support of compliance programs; a binary alone does not constitute organizational certification.
 
 ## Languages & Licensing
-- Website UI: 10 languages (en, fr, es, de, pt, it, ja, zh, ko, hi).
+- Website UI: 10 languages (en, fr, es, de, pt, it, ja, zh, ko, hi) + Arabic RTL skeleton (ar).
 - Compiled CLI Binary: 4 embedded locales (en, fr, ja, zh).
 - License: Proprietary Evaluation & Binary Distribution License (v1.1.0). Commercial licensing & private security contact: kintaro.atlas@proton.me.
+
+## Commercial Licensing Tiers (0% Transaction Commission)
+- Community: $0 (evaluation binary)
+- Professional: $149/yr (launch $99/yr)
+- Business: $790/yr (launch $590/yr; 30-day Pilot $490 deductible)
+- OEM / Source: $4,500+ (contract / SWIFT CIH)
+- Buy Me a Coffee: 100% voluntary independent support (0 paywall, 0 privileges)

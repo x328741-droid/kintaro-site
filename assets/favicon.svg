@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0b0f14"/><path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#f5a623" stroke-width="2"/><path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#f5a623" stroke-linecap="square" stroke-width="5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#0D1117"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#F59E0B" stroke-width="4"/>
+  <rect x="14" y="11" width="7" height="6" fill="#F59E0B"/>
+  <rect x="42" y="11" width="7" height="6" fill="#F59E0B"/>
+  <rect x="14" y="17" width="7" height="6" fill="#F59E0B"/>
+  <rect x="35" y="17" width="7" height="6" fill="#F59E0B"/>
+  <rect x="14" y="23" width="7" height="6" fill="#F59E0B"/>
+  <rect x="28" y="23" width="7" height="6" fill="#F59E0B"/>
+  <rect x="14" y="29" width="7" height="6" fill="#F59E0B"/>
+  <rect x="21" y="29" width="7" height="6" fill="#F59E0B"/>
+  <rect x="14" y="35" width="7" height="6" fill="#F59E0B"/>
+  <rect x="28" y="35" width="7" height="6" fill="#F59E0B"/>
+  <rect x="14" y="41" width="7" height="6" fill="#F59E0B"/>
+  <rect x="35" y="41" width="7" height="6" fill="#F59E0B"/>
+  <rect x="14" y="47" width="7" height="6" fill="#F59E0B"/>
+  <rect x="42" y="47" width="7" height="6" fill="#F59E0B"/>
+  <rect x="49" y="47" width="6" height="6" fill="#F0F6FC"/>
+</svg>

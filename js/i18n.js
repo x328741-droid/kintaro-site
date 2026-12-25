@@ -1,5 +1,6 @@
 (() => {
-  const SUPPORTED = ["en", "fr", "es", "de", "pt", "it", "ja", "zh", "ko", "hi"];
+  const SUPPORTED = ["en", "fr", "es", "de", "pt", "it", "ja", "zh", "ko", "hi", "ar"];
+  const RTL_LANGS = new Set(["ar"]);
   window.KINTARO_I18N = window.KINTARO_I18N || {};
 
   let currentLang = "en";
@@ -19,7 +20,7 @@
   };
 
   const propagateLinks = (lang) => {
-    const internalPages = ["index.html", "system-card.html", "verify.html", "docs.html"];
+    const internalPages = ["index.html", "system-card.html", "verify.html", "docs.html", "community.html"];
     document.querySelectorAll("a[href]").forEach((a) => {
       const raw = a.getAttribute("href");
       if (!raw || raw.startsWith("http") || raw.startsWith("mailto:") || raw.startsWith("#")) return;
@@ -39,6 +40,7 @@
     if (!dict) return;
     currentLang = lang;
     document.documentElement.lang = lang;
+    document.documentElement.dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
