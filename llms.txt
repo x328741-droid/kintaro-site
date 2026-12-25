@@ -46,7 +46,7 @@
 - CLI Exit Codes (`verify` & loopback checks): 0 = valid, 1 = 1-byte tamper / signature failure, 2 = non-loopback bind / CLI / I/O error.
 
 ## Empirical Measurements (go1.22.2 linux/amd64, v1.1.0-pure-go)
-- RAM Breaker Cut (`kintaro bench`, Go 1.1.0-pure-go official baseline): P50 113 us, P99 248 us (~8,306 ops/s). Note: KINTARO Rust (0.1.0-rs-mirror, std only) is a parallel community mirror (#KintaroRust); internal Rust benchmarks are not published as official site reference.
+- RAM Breaker Cut (`kintaro bench`, v1.1.0-pure-go official baseline): P50 113 us, P99 248 us (~8,306 ops/s). Note: KINTARO Rust (0.1.0-rs-mirror, std only) is a parallel community mirror (#KintaroRust); internal Rust benchmarks are not published as official site reference.
 - Durable Ledger fsync + Ed25519 (`kintaro bench`): P50 11.4-11.8 ms (97% non-PLP SSD fsync; <0.15 ms NVMe PLP), ~84-86 ops/s.
 - Offline Verify Audit: 1-byte tamper detected with `KTR_04_TAMPER_DETECTED` and exit code 1.
 - Canonical StateSeal: 171 bytes (`GV1=c7580341c9899531`), Ed25519 `X-Kintaro-Proof`, Merkle proofs (`-target-seq`), standalone HTML/JSON `incident-pack`.

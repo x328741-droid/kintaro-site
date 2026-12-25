@@ -206,7 +206,7 @@ window.KINTARO_I18N.it = {
   "nav_pricing": "Licenze",
   "nav_community": "Community",
   "cred_doc": "Documentato: Architettura e flag CLI",
-  "cred_test": "Testato localmente: Go 1.1.0-pure-go (113 µs P50 · 248 µs P99)",
+  "cred_test": "Testato localmente: v1.1.0-pure-go (113 µs P50 · 248 µs P99)",
   "cred_indep": "Validato indipendentemente: 0 audit esterni (sfida aperta)",
   "impl_kicker": "TWO IMPLEMENTATIONS · OFFICIAL GO BASELINE & PARALLEL RUST MIRROR",
   "impl_title": "Go <code>1.1.0-pure-go</code> Official Reference · Rust <code>0.1.0-rs-mirror</code> Challenge",
@@ -299,5 +299,7 @@ window.KINTARO_I18N.it = {
   "hw_l2": "Processore",
   "hw_l3": "Memoria",
   "hw_l4": "Archiviazione",
-  "hw_l5": "Sistema operativo"
+  "hw_l5": "Sistema operativo",
+  "foot_terms": "Termini di servizio",
+  "foot_refunds": "Politica di rimborso"
 };

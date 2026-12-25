@@ -20,7 +20,7 @@
   };
 
   const propagateLinks = (lang) => {
-    const internalPages = ["index.html", "system-card.html", "verify.html", "docs.html", "community.html"];
+    const internalPages = ["index.html", "system-card.html", "verify.html", "docs.html", "community.html", "legal.html"];
     document.querySelectorAll("a[href]").forEach((a) => {
       const raw = a.getAttribute("href");
       if (!raw || raw.startsWith("http") || raw.startsWith("mailto:") || raw.startsWith("#")) return;

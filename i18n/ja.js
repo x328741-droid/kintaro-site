@@ -206,7 +206,7 @@ window.KINTARO_I18N.ja = {
   "nav_pricing": "ライセンス",
   "nav_community": "コミュニティ",
   "cred_doc": "文書化済: アーキテクチャとCLIフラグ",
-  "cred_test": "ローカル検証済: Go 1.1.0-pure-go (113 µs P50 · 248 µs P99)",
+  "cred_test": "ローカル検証済: v1.1.0-pure-go (113 µs P50 · 248 µs P99)",
   "cred_indep": "第三者検証: 外部監査 0 件（検証チャレンジ公開中）",
   "impl_kicker": "TWO IMPLEMENTATIONS · OFFICIAL GO BASELINE & PARALLEL RUST MIRROR",
   "impl_title": "Go <code>1.1.0-pure-go</code> Official Reference · Rust <code>0.1.0-rs-mirror</code> Challenge",
@@ -299,5 +299,7 @@ window.KINTARO_I18N.ja = {
   "hw_l2": "プロセッサ",
   "hw_l3": "メモリ",
   "hw_l4": "ストレージ",
-  "hw_l5": "OS"
+  "hw_l5": "OS",
+  "foot_terms": "利用規約",
+  "foot_refunds": "返金ポリシー"
 };

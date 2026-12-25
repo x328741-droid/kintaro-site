@@ -207,7 +207,7 @@ window.KINTARO_I18N.ar = {
   "nav_pricing": "التراخيص",
   "nav_community": "المجتمع",
   "cred_doc": "موثّق: المعمارية وخيارات CLI",
-  "cred_test": "مختبر محلياً: Go 1.1.0-pure-go (113 µs P50 · 248 µs P99)",
+  "cred_test": "مختبر محلياً: v1.1.0-pure-go (113 µs P50 · 248 µs P99)",
   "cred_indep": "تحقق مستقل: 0 تدقيقات خارجية (تحدٍ مفتوح)",
   "impl_kicker": "تنفيذان · المرجع الرسمي Go ومرآة Rust الموازية",
   "impl_title": "Go <code>1.1.0-pure-go</code> المرجع الرسمي · Rust <code>0.1.0-rs-mirror</code> للتحدي",
@@ -300,5 +300,7 @@ window.KINTARO_I18N.ar = {
   "hw_l2": "المعالج",
   "hw_l3": "الذاكرة",
   "hw_l4": "التخزين",
-  "hw_l5": "نظام التشغيل"
+  "hw_l5": "نظام التشغيل",
+  "foot_terms": "شروط الخدمة",
+  "foot_refunds": "سياسة الاسترداد"
 };

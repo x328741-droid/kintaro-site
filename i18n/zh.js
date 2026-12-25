@@ -206,7 +206,7 @@ window.KINTARO_I18N.zh = {
   "nav_pricing": "许可方案",
   "nav_community": "社区",
   "cred_doc": "已文档化：架构与 CLI 参数",
-  "cred_test": "本地测试：Go 1.1.0-pure-go（113 µs P50 · 248 µs P99）",
+  "cred_test": "本地测试：v1.1.0-pure-go（113 µs P50 · 248 µs P99）",
   "cred_indep": "独立第三方验证：0 次外部审计（开放挑战）",
   "impl_kicker": "TWO IMPLEMENTATIONS · OFFICIAL GO BASELINE & PARALLEL RUST MIRROR",
   "impl_title": "Go <code>1.1.0-pure-go</code> Official Reference · Rust <code>0.1.0-rs-mirror</code> Challenge",
@@ -299,5 +299,7 @@ window.KINTARO_I18N.zh = {
   "hw_l2": "处理器",
   "hw_l3": "内存",
   "hw_l4": "存储",
-  "hw_l5": "操作系统"
+  "hw_l5": "操作系统",
+  "foot_terms": "服务条款",
+  "foot_refunds": "退款政策"
 };
