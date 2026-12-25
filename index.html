@@ -18,12 +18,13 @@
   <link rel="alternate" hreflang="zh" href="https://x328741-droid.github.io/kintaro-site/?lang=zh">
   <link rel="alternate" hreflang="ko" href="https://x328741-droid.github.io/kintaro-site/?lang=ko">
   <link rel="alternate" hreflang="hi" href="https://x328741-droid.github.io/kintaro-site/?lang=hi">
+  <link rel="alternate" hreflang="ar" href="https://x328741-droid.github.io/kintaro-site/?lang=ar">
   <link rel="alternate" hreflang="x-default" href="https://x328741-droid.github.io/kintaro-site/">
-  <meta name="description" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker for AI Agents. Pure Go (CGO_ENABLED=0), 0 float64, ~250 µs RAM cutoff, ~10 ms durable fsync + Ed25519 JSONL audit.">
+  <meta name="description" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker for AI Agents. Pure Go (CGO_ENABLED=0), 0 float64, 113 µs RAM cutoff, 13.6 ms durable fsync + Ed25519 JSONL audit.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://x328741-droid.github.io/kintaro-site/">
   <meta property="og:title" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker">
-  <meta property="og:description" content="One runaway AI agent can drain $29,400/min on Stripe. kintaro serve stops it in ~250 µs in RAM with Ed25519 offline audit and zero KINTARO cloud.">
+  <meta property="og:description" content="One runaway AI agent can drain $29,400/min on Stripe. kintaro serve stops it in 113 µs P50 in RAM with Ed25519 offline audit and zero KINTARO cloud.">
   <meta property="og:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -47,10 +48,10 @@
         "downloadUrl": "https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0",
         "codeRepository": "https://github.com/x328741-droid/kintaro",
         "license": "https://github.com/x328741-droid/kintaro/blob/main/LICENSE",
-        "description": "Local Pure Go (CGO_ENABLED=0) MCP proxy and Stripe spend circuit-breaker for AI agents with 0 float64 integer budgets, ~117-306 us RAM surgical cutoffs (HTTP 409/503), and durable fsync + Ed25519 JSONL offline audit.",
+        "description": "Local Pure Go (CGO_ENABLED=0) MCP proxy and Stripe spend circuit-breaker for AI agents with 0 float64 integer budgets, 113 us P50 (248 us P99) RAM surgical cutoffs (HTTP 409/503), and durable fsync + Ed25519 JSONL offline audit.",
         "author": {
           "@type": "Organization",
-          "name": "Kintaro ATLAS",
+          "name": "KINTARO ATLAS",
           "email": "kintaro.atlas@proton.me",
           "url": "https://x328741-droid.github.io/kintaro-site/"
         },
@@ -77,7 +78,7 @@
             "name": "What is the real latency of KINTARO v1.1.0?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Measured locally on go1.22.2 linux/amd64 via kintaro bench -plain: RAM circuit-breaker cuts execute in 117 us P50 (226-306 us P95), while durable allowed transactions including disk fsync and Ed25519 signing execute in 11.4-11.8 ms P50 on consumer SSDs."
+              "text": "Measured locally on go1.22.2 linux/amd64 (HP EliteDesk 800 G1 DM, Core i3-4130, SATA SSD) via kintaro bench: RAM circuit-breaker cuts execute in 113 us P50 (163 us P95, 248 us P99, 8,306 ops/s), while durable allowed transactions including disk fsync and Ed25519 signing execute in 13.6 ms P50 on consumer SATA SSDs."
             }
           },
           {
@@ -127,12 +128,8 @@
   <header class="site-header">
     <nav class="nav wrap" aria-label="Primary navigation">
       <a class="brand" href="./index.html" aria-label="KINTARO home">
-        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="12" fill="#0b0f14"/>
-          <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
-          <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
-        </svg>
-        <span class="brand-wordmark">KINTARO</span>
+        <img class="brand-logo-img" src="./assets/favicon.svg" alt="" width="30" height="30">
+        <img class="brand-wordmark-img" src="./assets/kintaro-wordmark.svg" alt="KINTARO" height="20">
         <span class="version-pill">v1.1.0</span>
       </a>
 
@@ -145,6 +142,7 @@
         <a href="./system-card.html" data-i18n="nav_syscard">System Card</a>
         <a href="./verify.html" data-i18n="nav_verify">Offline Verifier</a>
         <a href="./docs.html" data-i18n="nav_docs">Docs</a>
+        <a href="./community.html" data-i18n="nav_community">Community</a>
       </div>
 
       <div class="nav-right">
@@ -166,6 +164,7 @@
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="zh"><span>简体中文</span><span class="lang-item-code">ZH</span></button>
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ko"><span>한국어</span><span class="lang-item-code">KO</span></button>
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="hi"><span>हिन्दी</span><span class="lang-item-code">HI</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ar"><span>العربية</span><span class="lang-item-code">AR</span></button>
           </div>
         </div>
 
@@ -175,21 +174,6 @@
       </div>
     </nav>
   </header>
-
-  <!-- LIVE STRIPE JAN 2027 COUNTDOWN BANNER -->
-  <div class="deadline-banner" role="region" aria-label="Stripe 2027 enforcement deadlines">
-    <div class="wrap deadline-inner">
-      <div class="deadline-item">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <strong data-i18n="cd_jan6_label">Stripe UETA &amp; 48h Liability Cutoff (Jan 6, 2027 UTC):</strong>
-        <span class="countdown-chip tabular" id="cd-jan6" aria-live="off">--d --h --m --s</span>
-      </div>
-      <div class="deadline-item">
-        <strong data-i18n="cd_jan11_label">mcp.stripe.com Key Enforcement (Jan 11, 2027 UTC):</strong>
-        <span class="countdown-chip tabular" id="cd-jan11" aria-live="off">--d --h --m --s</span>
-      </div>
-    </div>
-  </div>
 
   <main id="main">
     <!-- ==================================================================
@@ -206,13 +190,13 @@
             <div class="hero-ctas">
               <a class="btn btn-crimson" href="#simulator" id="cta-trigger-attack" data-i18n="cta_attack">▶ Trigger Live $49/tx Attack</a>
               <a class="btn btn-amber" href="#serve-studio" data-i18n="cta_studio">Configure kintaro serve</a>
-              <a class="btn btn-dark-ghost" href="./system-card.html" data-i18n="cta_syscard">Compliance &amp; System Card →</a>
+              <a class="btn btn-dark-ghost" href="./community.html" data-i18n="cta_community">Join #KintaroChallenge →</a>
             </div>
           </div>
 
           <aside class="shock-card" aria-label="Empirical shock snapshot">
             <div class="shock-head">
-              <span>KINTARO v1.1.0 · EMPIRICAL SNAPSHOT</span>
+              <span>KINTARO v1.1.0 · GOLDEN BASELINE</span>
               <span class="badge-live">● ARMED · L0→L1</span>
             </div>
             <div class="shock-rows">
@@ -222,11 +206,11 @@
               </div>
               <div class="shock-row shock-row-ok">
                 <span data-i18n="snap_ram">RAM Breaker Cut (P50 / P95 measured)</span>
-                <span class="shock-val val-green">117 µs / 226 µs</span>
+                <span class="shock-val val-green">113 µs / 163 µs</span>
               </div>
               <div class="shock-row shock-row-amber">
                 <span data-i18n="snap_fsync">Durable Ledger fsync + Ed25519 (P50)</span>
-                <span class="shock-val val-amber">11.4 ms</span>
+                <span class="shock-val val-amber">13.6 ms</span>
               </div>
               <div class="shock-row shock-row-ok">
                 <span data-i18n="snap_iso">Surgical Isolation (demo -plain)</span>
@@ -244,7 +228,7 @@
         <div class="fact-ribbon" aria-label="Seven verified engineering facts">
           <div class="fact-cell"><strong>8.98 MB</strong><span data-i18n="f1">Pure Go · 0 PyPI/npm</span></div>
           <div class="fact-cell"><strong>0 float64</strong><span data-i18n="f2">Strict int64 centimes</span></div>
-          <div class="fact-cell"><strong>117 µs</strong><span data-i18n="f3">RAM cut P50 (bench)</span></div>
+          <div class="fact-cell"><strong>113 µs</strong><span data-i18n="f3">RAM cut P50 (bench)</span></div>
           <div class="fact-cell"><strong>171 B</strong><span data-i18n="f4">StateSeal Ed25519</span></div>
           <div class="fact-cell"><strong>PR_SET_DUMPABLE=0</strong><span data-i18n="f5">Linux hardening + 0600</span></div>
           <div class="fact-cell"><strong>409 / 503</strong><span data-i18n="f6">Replay / Kill-Switch</span></div>
@@ -260,9 +244,43 @@
             <button type="button" class="lens-tab" role="tab" aria-selected="false" data-lens="yt" data-i18n="lens_yt_tab">Tech Creator / Reviewer</button>
           </div>
           <div class="lens-panel" id="lens-output" aria-live="polite">
-            <p data-i18n="lens_dev_body">Inspect <code>install.sh</code>, verify <code>SHA256SUMS</code>, run <code>kintaro serve -mode SHADOW_AUDIT</code> on <code>127.0.0.1:8080/mcp</code> or <code>stdio</code>, audit <code>0 float64</code> math and <code>PR_SET_DUMPABLE=0</code>, and reproduce <code>117 µs</code> RAM cuts vs <code>11.4 ms</code> durable <code>fsync</code> + Ed25519 with <code>kintaro bench</code>.</p>
+            <p data-i18n="lens_dev_body">Inspect <code>install.sh</code>, verify <code>SHA256SUMS</code>, run <code>kintaro serve -mode SHADOW_AUDIT</code> on <code>127.0.0.1:8080/mcp</code> or <code>stdio</code>, audit <code>0 float64</code> math and <code>PR_SET_DUMPABLE=0</code>, and reproduce <code>113 µs</code> RAM cuts vs <code>13.6 ms</code> durable <code>fsync</code> + Ed25519 with <code>kintaro bench</code>.</p>
             <a class="btn btn-sm btn-amber" id="lens-cta" href="#serve-studio" data-i18n="lens_dev_cta">Open serve Studio →</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="zellige-band" aria-hidden="true">
+      <img class="zellige-frieze" src="./assets/zellige-frieze.svg" alt="" height="30">
+    </div>
+
+    <!-- ONE PRODUCT · TWO IMPLEMENTATIONS + COMMUNITY CHALLENGE BANNER -->
+    <section class="band-dark sec-compact" id="dual-implementation">
+      <div class="wrap">
+        <span class="kicker" data-i18n="dual_kicker">ONE PRODUCT · TWO IMPLEMENTATIONS</span>
+        <h2 class="sec-title" data-i18n="dual_title">Two Independent Implementations. One Shared Security Architecture.</h2>
+        <p class="sec-lead" data-i18n="dual_lead">Both implementations share the same zero-dependency, local-first security discipline. On this public website, only the sealed Go 1.1.0 Golden Baseline is published as official reference—leaving the Rust mirror open for independent, reproducible community benchmarks.</p>
+
+        <div class="dual-impl-grid">
+          <article class="impl-card impl-card-go">
+            <span class="impl-badge impl-badge-go" data-i18n="dual_go_badge">OFFICIAL REFERENCE · SEALED</span>
+            <h3 data-i18n="dual_go_title">KINTARO Go (1.1.0-pure-go)</h3>
+            <p data-i18n="dual_go_desc">The canonical, deterministic financial shield. Compiled with <code>CGO_ENABLED=0</code>, zero third-party dependencies, zero <code>float64</code> arithmetic, and zero silent WAN egress.</p>
+          </article>
+          <article class="impl-card impl-card-rust">
+            <span class="impl-badge impl-badge-rust" data-i18n="dual_rs_badge">PARALLEL MIRROR · #KINTARORUST</span>
+            <h3 data-i18n="dual_rs_title">KINTARO Rust (0.1.0-rs-mirror)</h3>
+            <p data-i18n="dual_rs_desc">An independent parallel mirror written strictly in pure Rust <code>std</code>—zero external crates, built for formal cross-checking and the global <code>#KintaroRust</code> systems engineering challenge.</p>
+          </article>
+        </div>
+
+        <div class="community-strip">
+          <div>
+            <h3 data-i18n="idx_com_title">KINTARO Global Community Challenge &amp; KINTARO 40 Registry</h3>
+            <p data-i18n="idx_com_desc">Test it. Record it. Share it with <code>#KintaroChallenge</code> &amp; <code>#KintaroRust</code>. Claim one of 40 Founding Contributor seats inscribed permanently on the site and in KINTARO V2.</p>
+          </div>
+          <a class="btn btn-amber" href="./community.html" data-i18n="idx_com_cta">Explore Community Hub →</a>
         </div>
       </div>
     </section>
@@ -1052,20 +1070,19 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
 
   <footer class="site-footer" id="contact">
     <div class="wrap">
+      <div class="footer-frieze" aria-hidden="true">
+        <img class="zellige-frieze" src="./assets/zellige-frieze.svg" alt="" height="26">
+      </div>
       <div class="footer-top">
         <div class="footer-meta">
           <a class="brand" href="./index.html" aria-label="KINTARO home">
-            <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-              <rect width="64" height="64" rx="12" fill="#0b0f14"/>
-              <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
-              <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
-            </svg>
-            <span class="brand-wordmark">KINTARO</span>
+            <img class="brand-logo-img" src="./assets/favicon.svg" alt="" width="30" height="30">
+            <img class="brand-wordmark-img" src="./assets/kintaro-wordmark.svg" alt="KINTARO" height="20">
             <span class="version-pill">v1.1.0</span>
           </a>
           <p data-i18n="foot_lic">Compiled v1.1.0 binaries distributed under the proprietary Evaluation &amp; Binary Distribution License (evaluation, internal testing &amp; non-commercial demos; commercial licensing &amp; private security reports: <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>).</p>
           <div class="footer-badges">
-            <span class="footer-badge">100% GDPR-by-Design</span>
+            <span class="footer-badge">Privacy-by-Design (GDPR Art. 25)</span>
             <span class="footer-badge">0 Cookies · 0 Trackers</span>
             <span class="footer-badge">CSP Strict (connect-src 'none')</span>
             <span class="footer-badge">WCAG 2.2 AA</span>
@@ -1073,6 +1090,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
         </div>
 
         <nav class="footer-nav" aria-label="Footer links">
+          <a href="./community.html" data-i18n="nav_community">Community</a>
           <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Releases v1.1.0</a>
           <a href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
@@ -1084,8 +1102,8 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
-        <span data-i18n="foot_lang_note">Website: 10 languages · KINTARO v1.1.0 CLI: 4 embedded locales (en, fr, ja, zh)</span>
+        <span>Copyright © 2026 KINTARO ATLAS · Founded &amp; Created by Abdelouahad Bakkouch.</span>
+        <span data-i18n="foot_lang_note">Website: 11 languages · KINTARO v1.1.0 CLI: 4 embedded locales (en, fr, ja, zh)</span>
       </div>
     </div>
   </footer>

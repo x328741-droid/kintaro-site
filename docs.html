@@ -18,8 +18,9 @@
   <link rel="alternate" hreflang="zh" href="https://x328741-droid.github.io/kintaro-site/docs.html?lang=zh">
   <link rel="alternate" hreflang="ko" href="https://x328741-droid.github.io/kintaro-site/docs.html?lang=ko">
   <link rel="alternate" hreflang="hi" href="https://x328741-droid.github.io/kintaro-site/docs.html?lang=hi">
+  <link rel="alternate" hreflang="ar" href="https://x328741-droid.github.io/kintaro-site/docs.html?lang=ar">
   <link rel="alternate" hreflang="x-default" href="https://x328741-droid.github.io/kintaro-site/docs.html">
-  <meta name="description" content="KINTARO v1.1.0 Engineering Documentation — Quickstart 60s, exhaustive kintaro serve flags, 4-port matrix, HTTP 409/503, Kill-Switch L0–L2, StateSeal 171B, and all 13 CLI commands.">
+  <meta name="description" content="KINTARO v1.1.0 Engineering Documentation — Quickstart 60s, exhaustive kintaro serve flags, 4-port matrix, HTTP 409/503, Kill-Switch L0–L2, StateSeal 171B, Rust 0.1.0 mirror, and all 13 CLI commands.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://x328741-droid.github.io/kintaro-site/docs.html">
   <meta property="og:title" content="KINTARO v1.1.0 — Engineering Documentation">
@@ -38,14 +39,14 @@
         "headline": "KINTARO v1.1.0 Engineering Documentation & Operator Reference",
         "url": "https://x328741-droid.github.io/kintaro-site/docs.html",
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-21",
+        "dateModified": "2026-12-25",
         "proficiencyLevel": "Expert",
         "author": {
           "@type": "Organization",
-          "name": "Kintaro ATLAS",
+          "name": "KINTARO ATLAS",
           "url": "https://x328741-droid.github.io/kintaro-site/"
         },
-        "description": "Exhaustive kintaro serve CLI flags, 4-port loopback matrix (8080, 8081, 9090, 9091), HTTP 409/503 and CI exit codes 0/1/2, StateSeal 171B, all 13 CLI commands, and OS hardening."
+        "description": "Exhaustive kintaro serve CLI flags, 4-port loopback matrix (8080, 8081, 9090, 9091), HTTP 409/503 and CI exit codes 0/1/2, StateSeal 171B, all 13 CLI commands, Rust 0.1.0 mirror, and OS hardening."
       },
       {
         "@type": "BreadcrumbList",
@@ -79,12 +80,8 @@
   <header class="site-header">
     <nav class="nav wrap" aria-label="Primary navigation">
       <a class="brand" href="./index.html" aria-label="KINTARO home">
-        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="12" fill="#0b0f14"/>
-          <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
-          <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
-        </svg>
-        <span class="brand-wordmark">KINTARO</span>
+        <img class="brand-logo-img" src="./assets/favicon.svg" alt="" width="30" height="30">
+        <img class="brand-wordmark-img" src="./assets/kintaro-wordmark.svg" alt="KINTARO" height="20">
         <span class="version-pill">v1.1.0</span>
       </a>
 
@@ -97,6 +94,7 @@
         <a href="./system-card.html" data-i18n="nav_syscard">System Card</a>
         <a href="./verify.html" data-i18n="nav_verify">Offline Verifier</a>
         <a href="./docs.html" aria-current="page" data-i18n="nav_docs">Docs</a>
+        <a href="./community.html" data-i18n="nav_community">Community</a>
       </div>
 
       <div class="nav-right">
@@ -117,6 +115,7 @@
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="zh"><span>简体中文</span><span class="lang-item-code">ZH</span></button>
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ko"><span>한국어</span><span class="lang-item-code">KO</span></button>
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="hi"><span>हिन्दी</span><span class="lang-item-code">HI</span></button>
+            <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ar"><span>العربية</span><span class="lang-item-code">AR</span></button>
           </div>
         </div>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
@@ -129,9 +128,9 @@
   <main id="main">
     <section class="band-dark sec-compact">
       <div class="wrap">
-        <span class="kicker">ENGINEERING PORTAL · KINTARO v1.1.0-PURE-GO</span>
+        <span class="kicker">ENGINEERING PORTAL · KINTARO v1.1.0-PURE-GO · RUST 0.1.0 MIRROR</span>
         <h1 class="hero-h1" data-i18n="docs_h1">Technical Reference &amp; <span class="accent">Operator Docs</span></h1>
-        <p class="hero-sub" data-i18n="docs_sub">Complete CLI reference extracted directly from <code>kintaro v1.1.0-pure-go</code>. Website supports 10 languages; the compiled binary embeds 4 native CLI locales (<code>en</code>, <code>fr</code>, <code>ja</code>, <code>zh</code>).</p>
+        <p class="hero-sub" data-i18n="docs_sub">Complete CLI reference extracted directly from <code>kintaro v1.1.0-pure-go</code>. Website supports 11 languages (including Arabic RTL); the compiled binary embeds 4 native CLI locales (<code>en</code>, <code>fr</code>, <code>ja</code>, <code>zh</code>).</p>
       </div>
     </section>
 
@@ -147,6 +146,7 @@
             <li><a href="#stateseal">5. StateSeal 171 B &amp; Merkle</a></li>
             <li><a href="#cli-13">6. All 13 CLI Commands</a></li>
             <li><a href="#hardening">7. OS Hardening &amp; Compliance</a></li>
+            <li><a href="#rust-mirror">8. Rust Mirror (0.1.0-rs-mirror)</a></li>
           </ul>
         </aside>
 
@@ -253,6 +253,16 @@
               <li><strong>macOS arm64 Gatekeeper:</strong> After <code>shasum -a 256 -c SHA256SUMS --ignore-missing</code>, run <code>xattr -d com.apple.quarantine ./kintaro-darwin-arm64</code>.</li>
             </ul>
           </section>
+
+          <section id="rust-mirror">
+            <h2 data-i18n="doc_s8">8. KINTARO Rust Mirror (0.1.0-rs-mirror) &amp; #KintaroRust</h2>
+            <p data-i18n="doc_s8_lead">Under the <strong>ONE PRODUCT · TWO IMPLEMENTATIONS</strong> vision, KINTARO maintains an independent parallel mirror written strictly in pure Rust <code>std</code> (zero external crates, <code>rustc 1.101.0</code>), covering all 10 core security modules.</p>
+            <ul>
+              <li data-i18n="doc_s8_li1"><strong>Strict Reference Separation:</strong> KINTARO Go (<code>1.1.0-pure-go</code>) remains the sole sealed official reference published on this site. Cross-implementation metrics are never extrapolated without a shared test protocol.</li>
+              <li data-i18n="doc_s8_li2"><strong>Quality Gates:</strong> Validated locally with <code>cargo fmt --check</code>, <code>cargo clippy --all-targets -- -D warnings</code> (0 warnings), unit tests, and E2E test suites.</li>
+              <li data-i18n="doc_s8_li3"><strong>Community Challenge:</strong> Systems engineers are invited to profile memory allocations, startup latency, and SHA-256 throughput independently under <a href="./community.html#challenge"><code>#KintaroRust</code></a>.</li>
+            </ul>
+          </section>
         </div>
       </div>
     </section>
@@ -260,29 +270,29 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      <div class="footer-frieze" aria-hidden="true">
+        <img class="zellige-frieze" src="./assets/zellige-frieze.svg" alt="" height="26">
+      </div>
       <div class="footer-top">
         <div class="footer-meta">
           <a class="brand" href="./index.html" aria-label="KINTARO home">
-            <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-              <rect width="64" height="64" rx="12" fill="#0b0f14"/>
-              <path d="M32 7 53 17v17c0 13-8 20-21 25C19 54 11 47 11 34V17L32 7Z" fill="#141c25" stroke="#F59E0B" stroke-width="2.4"/>
-              <path d="M23 21v22m0-11 17-11M30 33l11 10" fill="none" stroke="#F59E0B" stroke-linecap="square" stroke-width="5"/>
-            </svg>
-            <span class="brand-wordmark">KINTARO</span>
+            <img class="brand-logo-img" src="./assets/favicon.svg" alt="" width="30" height="30">
+            <img class="brand-wordmark-img" src="./assets/kintaro-wordmark.svg" alt="KINTARO" height="20">
             <span class="version-pill">v1.1.0</span>
           </a>
-          <p>Pure Go (CGO_ENABLED=0) · 0 float64 · 13 CLI Commands · 4 Embedded CLI Locales (en, fr, ja, zh).</p>
+          <p>Pure Go (CGO_ENABLED=0) · Pure Rust std Mirror · 0 float64 · 13 CLI Commands · 4 Embedded CLI Locales (en, fr, ja, zh).</p>
         </div>
         <nav class="footer-nav" aria-label="Footer links">
-          <a href="./index.html">Product</a>
-          <a href="./system-card.html">System Card</a>
-          <a href="./verify.html">Offline Verifier</a>
+          <a href="./index.html" data-i18n="nav_product">Product</a>
+          <a href="./system-card.html" data-i18n="nav_syscard">System Card</a>
+          <a href="./verify.html" data-i18n="nav_verify">Offline Verifier</a>
+          <a href="./community.html" data-i18n="nav_community">Community</a>
           <a href="./llms.txt">llms.txt</a>
           <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
+        <span>Copyright © 2026 KINTARO ATLAS · Founded &amp; Created by Abdelouahad Bakkouch.</span>
         <span>kintaro.atlas@proton.me</span>
       </div>
     </div>

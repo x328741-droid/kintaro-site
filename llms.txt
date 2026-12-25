@@ -1,20 +1,22 @@
-# KINTARO AI Edition v1.1.0-pure-go
+# KINTARO — Autonomous Financial Shield & Local Circuit-Breaker for AI Agents
 
-> Local MCP Proxy & Stripe Spend Circuit-Breaker for AI Agents.
-> Pure Go (CGO_ENABLED=0), < 9 MB static binary, 0 float64 (int64 minor units), zero KINTARO cloud, Ed25519 + Merkle offline audit.
+> STAND FIRM. STAY IN CONTROL.
+> Independent Technology Initiative: KINTARO ATLAS (Founded & Created by Abdelouahad Bakkouch).
+> ONE PRODUCT · TWO IMPLEMENTATIONS: KINTARO Go (`1.1.0-pure-go`, Official Reference) & KINTARO Rust (`0.1.0-rs-mirror`, Pure `std` Community Mirror).
+> Pure Go (`CGO_ENABLED=0`), < 9 MB static binary, 0 float64 (`int64` minor units), zero KINTARO cloud, Ed25519 + Merkle offline audit.
 
-## Official Website Surfaces
+## Official Website Surfaces (5 Pages, 11 Languages incl. Arabic RTL)
 - Product & Interactive Launchpad: https://x328741-droid.github.io/kintaro-site/
+- Global Community Hub (#KintaroChallenge, KINTARO 40, Go/Rust): https://x328741-droid.github.io/kintaro-site/community.html
 - System Card, Threat Model & 11-Standard Compliance Matrix: https://x328741-droid.github.io/kintaro-site/system-card.html
 - Zero-Upload Offline Ledger Verifier (Web Crypto): https://x328741-droid.github.io/kintaro-site/verify.html
 - Engineering Docs & Full CLI Reference: https://x328741-droid.github.io/kintaro-site/docs.html
 - GitHub Repository: https://github.com/x328741-droid/kintaro
 - Release v1.1.0: https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0
 
-## January 2027 Stripe Enforcement Context
-- January 6, 2027 UTC: Stripe UETA & 48-hour liability notice cutoff for autonomous agentic transactions.
-- January 11, 2027 UTC: mcp.stripe.com enforcement rejecting unrestricted/untagged keys.
-- Risk profile: Sub-threshold smurfing ($49/tx at 10 req/s) drains $29,400/min ($294,000 in 10 minutes) without a local synchronous spend ceiling.
+## Dual Implementation Architecture (ONE PRODUCT · TWO IMPLEMENTATIONS)
+- **KINTARO Go (`1.1.0-pure-go`) — Official Reference Implementation:** `CGO_ENABLED=0`, 0 external dependencies, 0 `float64`, 0 bytes WAN egress, StateSeal `171 B` (`GV1=c7580341c9899531`).
+- **KINTARO Rust (`0.1.0-rs-mirror`) — Parallel Mirror & `#KintaroRust` Community Challenge:** Pure Rust `std` only (0 external crates), covering all 10 core security modules. Only the sealed Go Golden Baseline is published as official reference on the website so the community can run independent, reproducible Rust benchmarks.
 
 ## Real Architecture & Loopback Port Matrix
 - 127.0.0.1:8080 (`-mcp-addr`) or `-transport stdio`: Local MCP proxy (`POST /mcp`) for AI agents.
@@ -44,12 +46,13 @@
 - HTTP 503: Per-agent budget cap, TX-CAP, or Kill-Switch cutoff (levels L0 -> L1 -> L2).
 - CLI Exit Codes (`verify` & loopback checks): 0 = valid, 1 = 1-byte tamper / signature failure, 2 = non-loopback bind / CLI / I/O error.
 
-## Empirical Measurements (go1.22.2 linux/amd64, v1.1.0-pure-go)
-- RAM Breaker Cut (`kintaro bench`): P50 117 us, P95 226-306 us, P99 446-453 us (~7,195-7,327 ops/s).
-- Durable Ledger fsync + Ed25519 (`kintaro bench`): P50 11.4-11.8 ms (97% non-PLP SSD fsync; <0.15 ms NVMe PLP), ~84-86 ops/s.
-- Offline Verify Audit: 1-byte tamper detected with `KTR_04_TAMPER_DETECTED` and exit code 1.
+## Empirical Golden Baseline — KINTARO Go v1.1.0-pure-go (2026-12-25)
+- Reference Hardware: HP EliteDesk 800 G1 DM (Intel Core i3-4130 @ 3.40 GHz, 4 threads, 15.5 GiB RAM, SATA SSD), Linux Mint 22.2 (x86_64), kernel 7.0.0-44-generic, `go1.22.2`.
+- RAM Breaker Cut (`kintaro bench`, pure int64, 0 WAN): P50 `113 us`, P95 `163 us`, P99 `248 us` (`8,306 ops/s`).
+- Durable Ledger fsync + Ed25519 (`kintaro bench`): P50 `13.6 ms` (13,625 us), P95 `14.2 ms`, P99 `14.3 ms` (`77 ops/s` on non-PLP SATA SSD; <0.15 ms fsync on NVMe PLP).
+- Offline Verify Audit: `2,824 entries/s`; 1-byte tamper detected with `KTR_04_TAMPER_DETECTED` and exit code 1.
 - Canonical StateSeal: 171 bytes (`GV1=c7580341c9899531`), Ed25519 `X-Kintaro-Proof`, Merkle proofs (`-target-seq`), standalone HTML/JSON `incident-pack`.
-- Transparency: No independent third-party benchmark published to date.
+- Verification Rigor Levels: Documented -> Tested (reproducible on named hardware) -> Independently Validated (open community challenge). No independent third-party benchmark has been published to date.
 
 ## Release Artifacts & SHA-256 (v1.1.0)
 - Linux amd64 (`kintaro`, 9,412,760 bytes / 8.98 MB): https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/kintaro
@@ -58,11 +61,16 @@
   SHA-256: 404fcdeee05a64d22f92bf4e80ec4aab171e0e19f7e1299d842a98974afc964c
 - Checksums: https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/SHA256SUMS
 
+## Community Challenge & KINTARO 40
+- Global Community Challenge: `#KintaroChallenge` & `#KintaroRust` (5 categories: Best Technical Demonstration, Best Rust Performance Test, Best Security Test, Best Reproducibility, Best Community Contribution).
+- KINTARO 40: First 40 validated founding contributors inscribed in `community.html` and the KINTARO V2 terminal splash screen.
+- Built With Limited Resources: Engineered independently on a refurbished HP EliteDesk 800 G1 DM with EUR 0.00 external funding and transparent AI-assisted tooling.
+
 ## 11 Global Compliance Frameworks Supported (Technical Controls & Forensic Evidence)
 GDPR/RGPD, EU AI Act (2024/1689 & 2026/1744), DORA, PCI DSS v4.0.1, SOC 2 Type II, ISO/IEC 42001:2023, ISO/IEC 27001:2022, NIST AI RMF 1.0 & CSF 2.0, OWASP LLM 2025 & Agentic 2026, NSA MCP Advisory (May 2026), Stripe UETA / CCPA-CPRA / Cyber Insurance 2026.
-Note: KINTARO supplies technical controls and offline cryptographic proofs in support of compliance programs; a binary alone does not constitute organizational certification.
+Note: KINTARO supplies technical controls and offline cryptographic proofs in support of compliance programs; a software binary alone does not constitute organizational certification.
 
 ## Languages & Licensing
-- Website UI: 10 languages (en, fr, es, de, pt, it, ja, zh, ko, hi).
-- Compiled CLI Binary: 4 embedded locales (en, fr, ja, zh).
+- Website UI: 11 languages (`en`, `fr`, `es`, `de`, `pt`, `it`, `ja`, `zh`, `ko`, `hi`, `ar` with RTL).
+- Compiled CLI Binary: 4 embedded locales (`en`, `fr`, `ja`, `zh`).
 - License: Proprietary Evaluation & Binary Distribution License (v1.1.0). Commercial licensing & private security contact: kintaro.atlas@proton.me.
