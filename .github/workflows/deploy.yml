@@ -1,0 +1,57 @@
+name: Deploy KINTARO Site to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    name: Build Static Bundle & Deploy to Cloudflare Pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare clean public bundle in /tmp/kintaro-dist
+        run: |
+          rm -rf /tmp/kintaro-dist
+          mkdir -p /tmp/kintaro-dist
+          cp index.html community.html docs.html system-card.html verify.html legal.html \
+             robots.txt sitemap.xml llms.txt /tmp/kintaro-dist/
+          cp -r assets css js i18n /tmp/kintaro-dist/
+          rm -rf /tmp/kintaro-dist/.git /tmp/kintaro-dist/.github \
+                 /tmp/kintaro-dist/scripts /tmp/kintaro-dist/tests /tmp/kintaro-dist/node_modules
+          find /tmp/kintaro-dist -maxdepth 2 \( -name '*.md' -o -name '.gitignore' -o -name '.assetsignore' -o -name '.nojekyll' -o -name 'wrangler.*' \) -delete
+
+          for required in \
+            /tmp/kintaro-dist/index.html \
+            /tmp/kintaro-dist/community.html \
+            /tmp/kintaro-dist/docs.html \
+            /tmp/kintaro-dist/system-card.html \
+            /tmp/kintaro-dist/verify.html \
+            /tmp/kintaro-dist/legal.html \
+            /tmp/kintaro-dist/assets/logo-kintaro-pixel.png; do
+            test -s "$required" || { echo "Missing required file: $required"; exit 1; }
+          done
+
+          echo "Prepared /tmp/kintaro-dist:"
+          find /tmp/kintaro-dist -type f | sort
+
+      - name: Ensure Cloudflare Pages project exists (idempotent)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages project create kintaro-site --production-branch=main || true
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy /tmp/kintaro-dist --project-name=kintaro-site --branch=main
