@@ -4,11 +4,11 @@
 > Pure Go (CGO_ENABLED=0), < 9 MB static binary, 0 float64 (int64 minor units), zero KINTARO cloud, Ed25519 + Merkle offline audit.
 
 ## Official Website Surfaces
-- Product & Interactive Launchpad: https://x328741-droid.github.io/kintaro-site/
-- System Card, Threat Model & 11-Standard Compliance Matrix: https://x328741-droid.github.io/kintaro-site/system-card.html
-- Zero-Upload Offline Ledger Verifier (Web Crypto): https://x328741-droid.github.io/kintaro-site/verify.html
-- Engineering Docs & Full CLI Reference: https://x328741-droid.github.io/kintaro-site/docs.html
-- Community Hub (#KintaroChallenge, #KintaroRust, KINTARO 40): https://x328741-droid.github.io/kintaro-site/community.html
+- Product & Interactive Launchpad: https://kintaro-site.pages.dev/
+- System Card, Threat Model & 11-Standard Compliance Matrix: https://kintaro-site.pages.dev/system-card.html
+- Zero-Upload Offline Ledger Verifier (Web Crypto): https://kintaro-site.pages.dev/verify.html
+- Engineering Docs & Full CLI Reference: https://kintaro-site.pages.dev/docs.html
+- Community Hub (#KintaroChallenge, #KintaroRust, KINTARO 40): https://kintaro-site.pages.dev/community.html
 - GitHub Repository: https://github.com/x328741-droid/kintaro
 - Release v1.1.0: https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0
 
@@ -18,19 +18,19 @@
 - Risk profile: Sub-threshold smurfing ($49/tx at 10 req/s) drains $29,400/min ($294,000 in 10 minutes) without a local synchronous spend ceiling.
 
 ## Real Architecture & Loopback Port Matrix
-- 127.0.0.1:8080 (`-mcp-addr`) or `-transport stdio`: Local MCP proxy (`POST /mcp`) for AI agents.
-- 127.0.0.1:8081 (`-webhook-addr`): Stripe webhook receiver (`POST /api/v1/webhooks/stripe`, `-stripe-webhook-file` 0600).
-- 127.0.0.1:9090 (`-telemetry-addr`): Read-only loopback telemetry (`GET /api/v1/telemetry`, optional `-telemetry-token-file` >=16 chars).
-- 127.0.0.1:9091 (`-web-addr` / `-addr`): `kintaro radar --web`, `status`, `kill` (L2), `resume` (L0). Non-loopback rejected with exit code 2. Bearer auth via `KINTARO_ADMIN_TOKEN`.
+- 127.0.0.1:19472 (`-mcp-addr`) or `-transport stdio`: Local MCP proxy (`POST /mcp`) for AI agents.
+- 127.0.0.1:19473 (`-webhook-addr`): Stripe webhook receiver (`POST /api/v1/webhooks/stripe`, `-stripe-webhook-file` 0600).
+- 127.0.0.1:19470 (`-telemetry-addr`): Read-only loopback telemetry (`GET /api/v1/telemetry`, optional `-telemetry-token-file` >=16 chars).
+- 127.0.0.1:19470 (`-web-addr` / `-addr`): `kintaro radar --web`, `status`, `kill` (L2), `resume` (L0). Non-loopback rejected with exit code 2. Bearer auth via `KINTARO_ADMIN_TOKEN`.
 - Explicit User-Configured Egress Only: `-stripe-base-url` (default `https://api.stripe.com`) with `-stripe-key-file` (0600). Zero KINTARO cloud or background telemetry.
 
 ## Exact `kintaro serve` CLI Flags (v1.1.0)
 - `-budget-minor int` (default 100000): Per-agent budget ceiling in minor units (centimes, 0 float64).
 - `-mode string` (default "ENFORCE"): ExecutionMode `ENFORCE` | `SHADOW_AUDIT`.
 - `-transport string` (default "http"): MCP transport `http` | `stdio`.
-- `-mcp-addr string` (default "127.0.0.1:8080")
-- `-webhook-addr string` (default "127.0.0.1:8081")
-- `-telemetry-addr string` (default "127.0.0.1:9090")
+- `-mcp-addr string` (default "127.0.0.1:19472")
+- `-webhook-addr string` (default "127.0.0.1:19473")
+- `-telemetry-addr string` (default "127.0.0.1:19470")
 - `-telemetry-token-file string`: Optional 0600 Bearer token file (>=16 chars).
 - `-stripe-base-url string` (default "https://api.stripe.com")
 - `-stripe-key-file string`: 0600 Stripe API key file.
@@ -64,7 +64,7 @@ GDPR/RGPD, EU AI Act (2024/1689 & 2026/1744), DORA, PCI DSS v4.0.1, SOC 2 Type I
 Note: KINTARO supplies technical controls and offline cryptographic proofs in support of compliance programs; a binary alone does not constitute organizational certification.
 
 ## Languages & Licensing
-- Website UI: 10 languages (en, fr, es, de, pt, it, ja, zh, ko, hi) + Arabic RTL skeleton (ar).
+- Website UI: 10 LTR languages (en, fr, es, de, pt, it, ja, zh, ko, hi).
 - Compiled CLI Binary: 4 embedded locales (en, fr, ja, zh).
 - License: Proprietary Evaluation & Binary Distribution License (v1.1.0). Commercial licensing & private security contact: kintaro.atlas@proton.me.
 

@@ -117,9 +117,9 @@
       },
       {
         src: "./assets/proof_radar_cutoff.mp4",
-        title: "2. Radar (:9091) & Surgical Per-Agent Cutoff (~221–297 µs)",
+        title: "2. Radar (:19470) & Surgical Per-Agent Cutoff (~221–297 µs)",
         desc: "Real kintaro serve + kintaro radar --web + kintaro demo -plain run showing rogue-agent-alpha [BLOCKED: BUDGET] and rogue-agent-beta [BLOCKED: TX-CAP] frozen in RAM while healthy billing/support/treasury agents continue.",
-        cmd: "kintaro radar --web --web-addr 127.0.0.1:9091",
+        cmd: "kintaro radar --web --web-addr 127.0.0.1:19470",
         raw: "agent-billing-01   [ACTIVE]           64.00/500.00 EUR  10936 µs\nagent-support-02   [ACTIVE]           40.00/500.00 EUR  10565 µs\nagent-treasury-03  [ACTIVE]           90.00/500.00 EUR   9670 µs\nrogue-agent-alpha  [BLOCKED: BUDGET] 177.06/500.00 EUR    297 µs\nrogue-agent-delta  [BLOCKED: TX-CAP]   0.00/500.00 EUR    221 µs\n[✓] SURGICAL CIRCUIT BREAKER : 4 AGENTS BLOCKED, 3 HEALTHY AGENTS"
       },
       {
@@ -132,9 +132,9 @@
       {
         src: "./assets/proof_zero_egress_bench.mp4",
         title: "4. strace Zero Hidden Egress + Local Pure-Int64 Benchmark",
-        desc: "strace -f -e trace=network confirms every socket binds/connects exclusively to 127.0.0.1, followed by kintaro bench -plain (RAM Cut 113 µs P50 / 248 µs P99, 8,306 ops/s vs Durable fsync+Ed25519 P50 11.4 ms).",
+        desc: "strace -f -e trace=network confirms every socket binds/connects exclusively to 127.0.0.1, followed by kintaro bench -plain (RAM Cut 113 µs P50 / 248 µs P99, 8,306 ops/s vs Durable fsync+Ed25519 P50 12.8–13.8 ms).",
         cmd: "strace -f -e trace=network kintaro demo -plain && kintaro bench -plain",
-        raw: "bind(3, 127.0.0.1:0) = 0 · connect(11, 127.0.0.1) (0 external hosts)\nRAM Breaker Cut        P50: 113 µs   P99: 248 µs   8,306 ops/s\nLedger fsync+Ed25519   P50: 11.4 ms  P95: 14.1 ms     86 ops/s\nOffline Verify Audit   171 B StateSeal · Ed25519 · EXIT 0/1"
+        raw: "bind(3, 127.0.0.1:0) = 0 · connect(11, 127.0.0.1) (0 external hosts)\nRAM Breaker Cut        P50: 113 µs   P99: 248 µs   8,306 ops/s\nLedger fsync+Ed25519   P50: 12.8–13.8 ms  P95: 14.1 ms     86 ops/s\nOffline Verify Audit   171 B StateSeal · Ed25519 · EXIT 0/1"
       }
     ];
 

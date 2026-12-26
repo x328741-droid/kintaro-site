@@ -22,7 +22,7 @@
     stage.classList.toggle("is-paused", paused);
 
     if (coreTransport) {
-      coreTransport.textContent = transport === "http" ? "127.0.0.1:8080/mcp" : "Local MCP stdio pipe";
+      coreTransport.textContent = transport === "http" ? "127.0.0.1:19472/mcp" : "Local MCP stdio pipe";
     }
     if (coreMode) {
       coreMode.textContent = mode === "enforce" ? "MODE: ENFORCE · L0→L1" : "MODE: SHADOW_AUDIT · OBSERVE";

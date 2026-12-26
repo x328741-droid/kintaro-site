@@ -14,14 +14,14 @@
 
   const outServe = document.getElementById("studio-serve-cmd");
   const outOps = document.getElementById("studio-ops-cmd");
-  const p8080 = document.getElementById("p-8080");
-  const p8081 = document.getElementById("p-8081");
+  const pMcp = document.getElementById("p-mcp");
+  const pWebhook = document.getElementById("p-webhook");
 
   const update = () => {
     const mode = elMode.value;
     const budget = Math.max(100, parseInt(elBudget.value || "100000", 10));
     const transport = elTransport.value;
-    const mcpAddr = elMcpAddr.value.trim() || "127.0.0.1:8080";
+    const mcpAddr = elMcpAddr.value.trim() || "127.0.0.1:19472";
     const stripeUrl = elStripeUrl.value.trim() || "https://api.stripe.com";
     const dataDir = elDataDir.value.trim() || "./kintaro_data";
 
@@ -37,9 +37,9 @@
 
     if (transport === "http") {
       parts.push(`-mcp-addr ${mcpAddr}`);
-      if (p8080) p8080.textContent = mcpAddr;
-    } else if (p8080) {
-      p8080.textContent = "stdio (local pipe)";
+      if (pMcp) pMcp.textContent = mcpAddr;
+    } else if (pMcp) {
+      pMcp.textContent = "stdio (local pipe)";
     }
 
     parts.push(`-data-dir ${dataDir}`);
@@ -47,14 +47,14 @@
     parts.push("-stripe-key-file ./stripe.key");
 
     if (elWebhooks.checked) {
-      parts.push("-webhook-addr 127.0.0.1:8081");
+      parts.push("-webhook-addr 127.0.0.1:19473");
       parts.push("-stripe-webhook-file ./stripe_whsec.key");
-      if (p8081) p8081.textContent = "127.0.0.1:8081 (active)";
-    } else if (p8081) {
-      p8081.textContent = "127.0.0.1:8081 (default)";
+      if (pWebhook) pWebhook.textContent = "127.0.0.1:19473 (active)";
+    } else if (pWebhook) {
+      pWebhook.textContent = "127.0.0.1:19473 (default)";
     }
 
-    parts.push("-telemetry-addr 127.0.0.1:9090");
+    parts.push("-telemetry-addr 127.0.0.1:19470");
     if (elToken.checked) {
       parts.push("-telemetry-token-file ./telemetry.token");
     }
@@ -62,8 +62,8 @@
     outServe.textContent = parts.join(" \\\n  ");
 
     outOps.textContent = [
-      "# Live loopback cockpit (127.0.0.1:9091)",
-      "kintaro radar --web --web-addr 127.0.0.1:9091",
+      "# Live loopback cockpit (127.0.0.1:19470)",
+      "kintaro radar --web --web-addr 127.0.0.1:19470",
       "",
       "# Emergency L2 Kill-Switch & L0 Resume",
       'KINTARO_ADMIN_TOKEN="<16+char-secret>" kintaro kill -reason "budget-anomaly"',
@@ -86,14 +86,14 @@
         elMode.value = "SHADOW_AUDIT";
         elBudget.value = "100000";
         elTransport.value = "http";
-        elMcpAddr.value = "127.0.0.1:8080";
+        elMcpAddr.value = "127.0.0.1:19472";
         elWebhooks.checked = true;
         elToken.checked = true;
       } else if (p === "enforce") {
         elMode.value = "ENFORCE";
         elBudget.value = "100000";
         elTransport.value = "http";
-        elMcpAddr.value = "127.0.0.1:8080";
+        elMcpAddr.value = "127.0.0.1:19472";
         elWebhooks.checked = true;
         elToken.checked = true;
       } else if (p === "stdio") {

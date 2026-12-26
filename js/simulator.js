@@ -127,7 +127,7 @@
 
   btnKill.addEventListener("click", () => {
     ksLevel = ksLevel < 2 ? ksLevel + 1 : 2;
-    appendLog(logGood, `[KILL-SWITCH] Local operator escalated Kill-Switch to L${ksLevel} via 127.0.0.1:9091`);
+    appendLog(logGood, `[KILL-SWITCH] Local operator escalated Kill-Switch to L${ksLevel} via 127.0.0.1:19470`);
     render();
   });
 
@@ -141,7 +141,7 @@
     ticks = 0;
     elBadRate.textContent = "$0/min";
     logBad.textContent = "Reset complete. Ready for next attack simulation.";
-    logGood.textContent = "kintaro resume → Kill-Switch re-armed to L0. Loopback 127.0.0.1:9091 ready.";
+    logGood.textContent = "kintaro resume → Kill-Switch re-armed to L0. Loopback 127.0.0.1:19470 ready.";
     render();
   });
 

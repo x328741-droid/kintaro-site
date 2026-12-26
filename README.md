@@ -1,6 +1,6 @@
 # KINTARO ATLAS — Official Static Website (`kintaro-site`)
 
-Pure static HTML/CSS/Vanilla JS website for **KINTARO (`v1.1.0-pure-go`)** with strict CSP (`connect-src 'none'`), zero cookies, zero `localStorage`, zero external CDNs, 10 full UI locales + Arabic RTL skeleton (`i18n/ar.js`), and 5 client-side interactive demos.
+Pure static HTML/CSS/Vanilla JS website for **KINTARO (`v1.1.0-pure-go`)** with strict CSP (cookieless Cloudflare Web Analytics on informational pages; strict `connect-src 'none'` on `verify.html`), zero cookies, zero `localStorage`, zero external CDNs, 10 full LTR UI locales, and 5 client-side interactive demos.
 
 ## Pages (5 Surfaces)
 - `index.html` — Product overview, interactive architecture, `$49/tx` simulator, 4 video proofs, `kintaro serve` studio, 171 B StateSeal tamper lab, Two Implementations (Go official vs Rust parallel mirror), 4-tier licensing grid, Ko-fi, and canonical Dec 21 download checksums.

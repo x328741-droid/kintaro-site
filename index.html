@@ -7,31 +7,30 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0D1117">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <link rel="canonical" href="https://x328741-droid.github.io/kintaro-site/">
-  <link rel="alternate" hreflang="en" href="https://x328741-droid.github.io/kintaro-site/">
-  <link rel="alternate" hreflang="fr" href="https://x328741-droid.github.io/kintaro-site/?lang=fr">
-  <link rel="alternate" hreflang="es" href="https://x328741-droid.github.io/kintaro-site/?lang=es">
-  <link rel="alternate" hreflang="de" href="https://x328741-droid.github.io/kintaro-site/?lang=de">
-  <link rel="alternate" hreflang="pt" href="https://x328741-droid.github.io/kintaro-site/?lang=pt">
-  <link rel="alternate" hreflang="it" href="https://x328741-droid.github.io/kintaro-site/?lang=it">
-  <link rel="alternate" hreflang="ja" href="https://x328741-droid.github.io/kintaro-site/?lang=ja">
-  <link rel="alternate" hreflang="zh" href="https://x328741-droid.github.io/kintaro-site/?lang=zh">
-  <link rel="alternate" hreflang="ko" href="https://x328741-droid.github.io/kintaro-site/?lang=ko">
-  <link rel="alternate" hreflang="hi" href="https://x328741-droid.github.io/kintaro-site/?lang=hi">
-  <link rel="alternate" hreflang="ar" href="https://x328741-droid.github.io/kintaro-site/?lang=ar">
-  <link rel="alternate" hreflang="x-default" href="https://x328741-droid.github.io/kintaro-site/">
+  <link rel="canonical" href="https://kintaro-site.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://kintaro-site.pages.dev/">
+  <link rel="alternate" hreflang="fr" href="https://kintaro-site.pages.dev/?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://kintaro-site.pages.dev/?lang=es">
+  <link rel="alternate" hreflang="de" href="https://kintaro-site.pages.dev/?lang=de">
+  <link rel="alternate" hreflang="pt" href="https://kintaro-site.pages.dev/?lang=pt">
+  <link rel="alternate" hreflang="it" href="https://kintaro-site.pages.dev/?lang=it">
+  <link rel="alternate" hreflang="ja" href="https://kintaro-site.pages.dev/?lang=ja">
+  <link rel="alternate" hreflang="zh" href="https://kintaro-site.pages.dev/?lang=zh">
+  <link rel="alternate" hreflang="ko" href="https://kintaro-site.pages.dev/?lang=ko">
+  <link rel="alternate" hreflang="hi" href="https://kintaro-site.pages.dev/?lang=hi">
+  <link rel="alternate" hreflang="x-default" href="https://kintaro-site.pages.dev/">
   <meta name="description" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker for AI Agents. Pure Go (CGO_ENABLED=0), 0 float64, ~250 µs RAM cutoff, ~10 ms durable fsync + Ed25519 JSONL audit.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://x328741-droid.github.io/kintaro-site/">
+  <meta property="og:url" content="https://kintaro-site.pages.dev/">
   <meta property="og:title" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker">
   <meta property="og:description" content="One runaway AI agent can drain $29,400/min on Stripe. kintaro serve stops it in ~250 µs in RAM with Ed25519 offline audit and zero KINTARO cloud.">
-  <meta property="og:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
+  <meta property="og:image" content="https://kintaro-site.pages.dev/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker">
   <meta name="twitter:description" content="Pure Go MCP proxy &amp; Stripe guard for AI agents. 0 float64, SHADOW_AUDIT/ENFORCE, HTTP 409/503, Ed25519 offline audit.">
-  <meta name="twitter:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
+  <meta name="twitter:image" content="https://kintaro-site.pages.dev/assets/og-card.png">
   <title>KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker</title>
   <script type="application/ld+json">
   {
@@ -44,7 +43,7 @@
         "applicationSubCategory": "MCP Proxy & Financial Circuit-Breaker",
         "operatingSystem": "Linux (amd64), macOS (arm64)",
         "softwareVersion": "1.1.0",
-        "url": "https://x328741-droid.github.io/kintaro-site/",
+        "url": "https://kintaro-site.pages.dev/",
         "downloadUrl": "https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0",
         "codeRepository": "https://github.com/x328741-droid/kintaro",
         "license": "https://github.com/x328741-droid/kintaro/blob/main/LICENSE",
@@ -53,7 +52,7 @@
           "@type": "Organization",
           "name": "Kintaro ATLAS",
           "email": "kintaro.atlas@proton.me",
-          "url": "https://x328741-droid.github.io/kintaro-site/"
+          "url": "https://kintaro-site.pages.dev/"
         },
         "offers": {
           "@type": "Offer",
@@ -70,7 +69,7 @@
             "name": "How does KINTARO intercept AI agent payments?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "KINTARO runs locally via kintaro serve as an MCP proxy on 127.0.0.1:8080/mcp (HTTP) or local stdio, alongside Stripe webhook verification on 127.0.0.1:8081. Each agent has an int64 minor-unit budget (-budget-minor, 0 float64) enforced synchronously before allowed requests forward to -stripe-base-url."
+              "text": "KINTARO runs locally via kintaro serve as an MCP proxy on 127.0.0.1:19472/mcp (HTTP) or local stdio, alongside Stripe webhook verification on 127.0.0.1:19473. Each agent has an int64 minor-unit budget (-budget-minor, 0 float64) enforced synchronously before allowed requests forward to -stripe-base-url."
             }
           },
           {
@@ -86,7 +85,7 @@
             "name": "Does KINTARO send telemetry or cloud data?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. KINTARO has zero KINTARO cloud and zero telemetry. Telemetry (127.0.0.1:9090) and Radar/Kill/Resume (127.0.0.1:9091) bind strictly to loopback, rejecting non-loopback targets with exit code 2. Only your explicitly configured Stripe API endpoint (-stripe-base-url) receives outbound HTTPS calls."
+              "text": "No. KINTARO has zero KINTARO cloud and zero telemetry. Telemetry (127.0.0.1:19470) and Radar/Kill/Resume (127.0.0.1:19470) bind strictly to loopback, rejecting non-loopback targets with exit code 2. Only your explicitly configured Stripe API endpoint (-stripe-base-url) receives outbound HTTPS calls."
             }
           },
           {
@@ -106,7 +105,7 @@
             "@type": "ListItem",
             "position": 1,
             "name": "KINTARO v1.1.0",
-            "item": "https://x328741-droid.github.io/kintaro-site/"
+            "item": "https://kintaro-site.pages.dev/"
           }
         ]
       }
@@ -193,7 +192,7 @@
           <div>
             <span class="kicker" data-i18n="hero_kicker">PURE GO (CGO_ENABLED=0) · 0 FLOAT64 · LOCAL MCP &amp; STRIPE GUARD</span>
             <h1 class="hero-h1" data-i18n="hero_h1">One runaway AI agent can drain <span class="danger">$29,400/min</span> on Stripe. <code class="accent">kintaro serve</code> stops it in <span class="accent nowrap">250&nbsp;µs</span>.</h1>
-            <p class="hero-sub" data-i18n="hero_sub">Drop a single static Go binary (&lt; 9 MB) between your AI agents (<code>POST 127.0.0.1:8080/mcp</code> or <code>stdio</code>) and Stripe (<code>-stripe-base-url</code>, webhooks <code>:8081</code>). Integer centime budgets, surgical per-agent RAM cutoffs (<code>HTTP 409/503</code>), durable <code>fsync</code> + Ed25519 JSONL audit, zero KINTARO cloud.</p>
+            <p class="hero-sub" data-i18n="hero_sub">Drop a single static Go binary (&lt; 9 MB) between your AI agents (<code>POST 127.0.0.1:19472/mcp</code> or <code>stdio</code>) and Stripe (<code>-stripe-base-url</code>, webhooks <code>:19473</code>). Integer centime budgets, surgical per-agent RAM cutoffs (<code>HTTP 409/503</code>), durable <code>fsync</code> + Ed25519 JSONL audit, zero KINTARO cloud.</p>
 
             <div class="hero-ctas">
               <a class="btn btn-crimson" href="#simulator" id="cta-trigger-attack" data-i18n="cta_attack">▶ Trigger Live $49/tx Attack</a>
@@ -218,7 +217,7 @@
               </div>
               <div class="shock-row shock-row-amber">
                 <span data-i18n="snap_fsync">Durable Ledger fsync + Ed25519 (P50)</span>
-                <span class="shock-val val-amber">11.4 ms</span>
+                <span class="shock-val val-amber">12.8–13.8 ms</span>
               </div>
               <div class="shock-row shock-row-ok">
                 <span data-i18n="snap_iso">Surgical Isolation (demo -plain)</span>
@@ -252,7 +251,7 @@
             <button type="button" class="lens-tab" role="tab" aria-selected="false" data-lens="yt" data-i18n="lens_yt_tab">Tech Creator / Reviewer</button>
           </div>
           <div class="lens-panel" id="lens-output" aria-live="polite">
-            <p data-i18n="lens_dev_body">Inspect <code>install.sh</code>, verify <code>SHA256SUMS</code>, run <code>kintaro serve -mode SHADOW_AUDIT</code> on <code>127.0.0.1:8080/mcp</code> or <code>stdio</code>, audit <code>0 float64</code> math and <code>PR_SET_DUMPABLE=0</code>, and reproduce <code>113 µs</code> P50 / <code>248 µs</code> P99 RAM cuts vs <code>11.4 ms</code> durable <code>fsync</code> + Ed25519 with <code>kintaro bench</code>.</p>
+            <p data-i18n="lens_dev_body">Inspect <code>install.sh</code>, verify <code>SHA256SUMS</code>, run <code>kintaro serve -mode SHADOW_AUDIT</code> on <code>127.0.0.1:19472/mcp</code> or <code>stdio</code>, audit <code>0 float64</code> math and <code>PR_SET_DUMPABLE=0</code>, and reproduce <code>113 µs</code> P50 / <code>248 µs</code> P99 RAM cuts vs <code>12.8–13.8 ms</code> durable <code>fsync</code> + Ed25519 with <code>kintaro bench</code>.</p>
             <a class="btn btn-sm btn-amber" id="lens-cta" href="#serve-studio" data-i18n="lens_dev_cta">Open serve Studio →</a>
           </div>
         </div>
@@ -272,7 +271,7 @@
           </div>
           <div class="arch-toolbar">
             <div class="toggle-group" role="group" aria-label="Transport toggle" data-i18n-aria="attr_aria_1c16bb">
-              <button type="button" class="toggle-pill active" data-arch-transport="http" data-i18n="tx_index_36d95b">HTTP Proxy (:8080)</button>
+              <button type="button" class="toggle-pill active" data-arch-transport="http" data-i18n="tx_index_36d95b">HTTP Proxy (:19472)</button>
               <button type="button" class="toggle-pill" data-arch-transport="stdio" data-i18n="tx_index_45f117">Local stdio</button>
             </div>
             <div class="toggle-group" role="group" aria-label="Execution mode toggle" data-i18n-aria="attr_aria_05bd7b">
@@ -324,7 +323,7 @@
             <rect class="arch-node-core" x="455" y="112" width="210" height="166" rx="14"/>
             <image class="arch-brand-logo" href="./assets/logo-kintaro-pixel.png" x="498" y="132" width="124" height="26" preserveAspectRatio="xMidYMid meet"/>
             <text class="arch-txt-amber" x="560" y="182" text-anchor="middle" data-i18n="tx_index_2fe9a4">KINTARO v1.1.0 SHIELD</text>
-            <text class="arch-txt-title" id="arch-core-transport" x="560" y="202" text-anchor="middle">127.0.0.1:8080/mcp</text>
+            <text class="arch-txt-title" id="arch-core-transport" x="560" y="202" text-anchor="middle">127.0.0.1:19472/mcp</text>
             <text class="arch-txt-sub" id="arch-core-mode" x="560" y="222" text-anchor="middle" data-i18n="tx_index_3c1119">MODE: ENFORCE · L0→L1</text>
             <text class="arch-txt-sub" x="560" y="240" text-anchor="middle" data-i18n="tx_index_bce284">0 float64 · PR_SET_DUMPABLE=0</text>
             <text class="arch-txt-sub" x="560" y="258" text-anchor="middle" data-i18n="tx_index_5f1f0c">Pure Go · 0 Kintaro Cloud</text>
@@ -334,11 +333,11 @@
             <text class="arch-txt-blue" x="876" y="76" data-i18n="tx_index_bdf3f8">CONFIGURED EGRESS ONLY</text>
             <text class="arch-txt-title" x="876" y="96" data-i18n="tx_index_f5e390">Stripe API (-stripe-base-url)</text>
             <text class="arch-txt-sub" x="876" y="114" data-i18n="tx_index_aab604">https://api.stripe.com (allowed tx)</text>
-            <text class="arch-txt-sub" x="876" y="132" data-i18n="tx_index_dc095c">Webhooks ← 127.0.0.1:8081</text>
+            <text class="arch-txt-sub" x="876" y="132" data-i18n="tx_index_dc095c">Webhooks ← 127.0.0.1:19473</text>
 
             <!-- RIGHT MIDDLE: DURABLE LEDGER -->
             <rect class="arch-node-allow" x="860" y="168" width="242" height="92" rx="10"/>
-            <text class="arch-txt-green" x="876" y="190" data-i18n="tx_index_a3a8a1">DURABLE AUDIT (~11.4 ms P50)</text>
+            <text class="arch-txt-green" x="876" y="190" data-i18n="tx_index_a3a8a1">DURABLE AUDIT (12.8–13.8 ms P50)</text>
             <text class="arch-txt-title" x="876" y="210" data-i18n="tx_index_e68f37">ledger.jsonl (0600)</text>
             <text class="arch-txt-sub" x="876" y="228" data-i18n="tx_index_c50e2d">StateSeal 171 B · Ed25519 + fsync</text>
             <text class="arch-txt-sub" x="876" y="246" data-i18n="tx_index_07206f">verify (0/1/2) · incident-pack</text>
@@ -346,14 +345,14 @@
             <!-- BOTTOM: LOOPBACK CONTROL PLANE -->
             <rect class="arch-node-loop" x="320" y="368" width="480" height="64" rx="10"/>
             <text class="arch-txt-amber" x="560" y="390" text-anchor="middle" data-i18n="tx_index_f5f69a">LOOPBACK CONTROL PLANE · 0 KINTARO CLOUD</text>
-            <text class="arch-txt-sub" x="560" y="408" text-anchor="middle" data-i18n="tx_index_8eaa5a">Telemetry :9090 · kintaro radar --web / kill / resume :9091</text>
+            <text class="arch-txt-sub" x="560" y="408" text-anchor="middle" data-i18n="tx_index_8eaa5a">Telemetry :19470 · kintaro radar --web / kill / resume :19470</text>
             <text class="arch-txt-sub" x="560" y="423" text-anchor="middle" data-i18n="tx_index_18ed5b">Non-loopback rejected (exit 2) · KINTARO_ADMIN_TOKEN (&gt;=16 chars)</text>
           </svg>
         </div>
 
         <div class="arch-status-bar">
           <div class="arch-step">
-            <strong data-i18n="as1_t">1. Local Intercept (:8080 / stdio)</strong>
+            <strong data-i18n="as1_t">1. Local Intercept (:19472 / stdio)</strong>
             <p data-i18n="as1_d">Every MCP payment call enters KINTARO before touching Stripe keys.</p>
           </div>
           <div class="arch-step">
@@ -361,7 +360,7 @@
             <p data-i18n="as2_d">Observe real spend &amp; tune <code>-budget-minor</code> without blocking production traffic.</p>
           </div>
           <div class="arch-step">
-            <strong data-i18n="as3_t">3. Radar Cockpit (:9091)</strong>
+            <strong data-i18n="as3_t">3. Radar Cockpit (:19470)</strong>
             <p data-i18n="as3_d">Inspect per-agent burn live and trigger L2 Kill-Switch or L0 Resume locally.</p>
           </div>
           <div class="arch-step">
@@ -522,7 +521,7 @@
       <div class="wrap">
         <div class="sec-header">
           <div>
-            <span class="kicker" data-i18n="sim_kicker">ACT IV · INTERACTIVE $49/TX SMURFING SIMULATOR &amp; RADAR (:9091)</span>
+            <span class="kicker" data-i18n="sim_kicker">ACT IV · INTERACTIVE $49/TX SMURFING SIMULATOR &amp; RADAR (:19470)</span>
             <h2 class="sec-title" data-i18n="sim_title">Watch $294,000 Drain in 10 Minutes — Or Stop at $1,000.00</h2>
             <p class="sec-lead" data-i18n="sim_lead">Playable client-side simulation modeled directly on <code>kintaro demo -plain</code> mechanics (<code>-budget-minor 100000</code> = $1,000.00, <code>HTTP 409</code> replay rejection, <code>HTTP 503</code> budget/kill cutoff).</p>
           </div>
@@ -556,7 +555,7 @@
 
           <article class="sim-panel sim-panel-good">
             <div class="sim-panel-head">
-              <h3 data-i18n="sim_with">With kintaro serve + Radar (:9091)</h3>
+              <h3 data-i18n="sim_with">With kintaro serve + Radar (:19470)</h3>
               <span class="val-amber mono" id="sim-ks-badge" data-i18n="tx_index_b7a3e5">KS: L0 · ENFORCE</span>
             </div>
             <div class="sim-big-num val-green tabular" id="sim-saved-capital" data-i18n="sim_saved_init">$0.00 saved</div>
@@ -570,7 +569,7 @@
               <div class="radar-row" id="radar-ok2" data-i18n="tx_index_055328"><span>agent-support-ok</span><span class="val-green">● ALLOWED · 10.5 ms</span></div>
               <div class="radar-row" id="radar-rogue" data-i18n="tx_index_599665"><span>rogue-agent-alpha</span><span class="val-amber" id="radar-rogue-state">● ARMED · 0/100000 ¢</span></div>
             </div>
-            <div class="sim-log" id="sim-log-good" data-i18n="tx_index_e8c14b">Loopback cockpit bound on 127.0.0.1:9091. Waiting for traffic...</div>
+            <div class="sim-log" id="sim-log-good" data-i18n="tx_index_e8c14b">Loopback cockpit bound on 127.0.0.1:19470. Waiting for traffic...</div>
           </article>
         </div>
 
@@ -698,7 +697,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
             </div>
             <div class="field">
               <label for="st-mcp-addr" data-i18n="tx_index_9f18ac"><span>-mcp-addr</span><span>Loopback default</span></label>
-              <input id="st-mcp-addr" type="text" value="127.0.0.1:8080">
+              <input id="st-mcp-addr" type="text" value="127.0.0.1:19472">
             </div>
             <div class="field">
               <label for="st-stripe-url" data-i18n="tx_index_f2691d"><span>-stripe-base-url</span><span>Explicit HTTPS egress</span></label>
@@ -710,7 +709,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
             </div>
             <label class="field-check">
               <input type="checkbox" id="st-webhooks" checked>
-              <span data-i18n="tx_index_e167e3">Include <code>-webhook-addr 127.0.0.1:8081</code> &amp; <code>-stripe-webhook-file ./stripe_whsec.key</code></span>
+              <span data-i18n="tx_index_e167e3">Include <code>-webhook-addr 127.0.0.1:19473</code> &amp; <code>-stripe-webhook-file ./stripe_whsec.key</code></span>
             </label>
             <label class="field-check">
               <input type="checkbox" id="st-token" checked>
@@ -732,10 +731,9 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
             <pre class="studio-pre" id="studio-ops-cmd"></pre>
 
             <div class="port-pills">
-              <div class="port-pill" data-i18n="tx_index_3fc7e0"><strong id="p-8080">127.0.0.1:8080</strong><span>MCP Proxy (POST /mcp)</span></div>
-              <div class="port-pill" data-i18n="tx_index_73d6eb"><strong id="p-8081">127.0.0.1:8081</strong><span>Stripe Webhooks</span></div>
-              <div class="port-pill" data-i18n="tx_index_f05509"><strong>127.0.0.1:9090</strong><span>GET /api/v1/telemetry</span></div>
-              <div class="port-pill" data-i18n="tx_index_3e5e09"><strong>127.0.0.1:9091</strong><span>Radar UI / kill / resume</span></div>
+              <div class="port-pill" data-i18n="tx_index_3fc7e0"><strong id="p-mcp">127.0.0.1:19472</strong><span>MCP Proxy (POST /mcp)</span></div>
+              <div class="port-pill" data-i18n="tx_index_73d6eb"><strong id="p-webhook">127.0.0.1:19473</strong><span>Stripe Webhooks</span></div>
+              <div class="port-pill" data-i18n="tx_index_3e5e09"><strong>127.0.0.1:19470</strong><span>Radar UI · Telemetry · Kill-Switch</span></div>
             </div>
           </div>
         </div>
@@ -784,7 +782,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
 
         <div class="gdpr-spotlight">
           <h3 data-i18n="gdpr_t">GDPR / RGPD by Design (Art. 5, 25, 32, 33 &amp; Chapter V)</h3>
-          <p data-i18n="gdpr_d">KINTARO runs 100% locally with zero KINTARO cloud and zero telemetry, eliminating third-party processor transfers (Chapter V). Append-only <code>0600</code> ledgers with Ed25519 signatures support Integrity &amp; Confidentiality (Art. 5(1)(f), Art. 32), while instant <code>incident-pack</code> exports accelerate Art. 33 72-hour breach documentation. This website itself uses 0 cookies, 0 storage, 0 trackers, and CSP <code>connect-src 'none'</code>.</p>
+          <p data-i18n="gdpr_d">KINTARO runs 100% locally with zero KINTARO cloud and zero telemetry, eliminating third-party processor transfers (Chapter V). Append-only <code>0600</code> ledgers with Ed25519 signatures support Integrity &amp; Confidentiality (Art. 5(1)(f), Art. 32), while instant <code>incident-pack</code> exports accelerate Art. 33 72-hour breach documentation. This website itself uses 0 cookies, 0 storage, 0 trackers, and Cloudflare Web Analytics (0 cookie) · <code>verify.html</code> Cloudflare Web Analytics (0 cookie) · <code>verify.html</code> <code>connect-src 'none'</code>.</p>
         </div>
 
         <div class="std-grid">
@@ -1014,7 +1012,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
               </tr>
               <tr>
                 <td data-i18n="tx_index_cd9bf3"><strong>Checksums</strong></td>
-                <td data-i18n="tx_index_80817f"><a class="btn btn-sm btn-light-outline" href="https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/SHA256SUMS">SHA256SUMS ↓</a></td>
+                <td data-i18n="tx_index_sha256dl"><a class="btn btn-sm btn-light-outline" href="https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/SHA256SUMS">SHA256SUMS ↓</a></td>
                 <td class="tabular">161 bytes</td>
                 <td>
                   <div class="code-copy-box">
@@ -1073,7 +1071,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
       </div>
     </section>
 
-    <!-- 4-TIER COMMERCIALIZATION GRID + BUY ME A COFFEE -->
+    <!-- 4-TIER COMMERCIALIZATION GRID + KO-FI -->
     <section class="band-paper sec" id="pricing">
       <div class="wrap">
         <div class="sec-header">
@@ -1195,8 +1193,8 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
           <p data-i18n="foot_lic">Compiled v1.1.0 binaries distributed under the proprietary Evaluation &amp; Binary Distribution License (evaluation, internal testing &amp; non-commercial demos; commercial licensing &amp; private security reports: <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>).</p>
           <div class="footer-badges" data-i18n="tx_index_067165">
             <span class="footer-badge">GDPR-Aligned Local Architecture</span>
-            <span class="footer-badge">0 Cookies · 0 Trackers</span>
-            <span class="footer-badge">CSP Strict (connect-src 'none')</span>
+            <span class="footer-badge">0 Cookie · 0 Ad Tracker</span>
+            <span class="footer-badge">Cloudflare Web Analytics (Cookieless)</span>
             <span class="footer-badge">WCAG 2.2 AA</span>
           </div>
         </div>
