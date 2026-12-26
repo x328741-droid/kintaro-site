@@ -73,4 +73,4 @@ Note: KINTARO supplies technical controls and offline cryptographic proofs in su
 - Professional: $149/yr (launch $99/yr)
 - Business: $790/yr (launch $590/yr; 30-day Pilot $490 deductible)
 - OEM / Source: $4,500+ (contract / SWIFT CIH)
-- Buy Me a Coffee: 100% voluntary independent support (0 paywall, 0 privileges)
+- Ko-fi: 100% voluntary independent support (0 paywall, 0 privileges)

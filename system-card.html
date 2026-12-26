@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0D1117">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -343,8 +343,8 @@
         <span class="kicker">06 / WEBSITE PRIVACY &amp; GDPR NOTICE</span>
         <h2 class="sec-title" data-i18n="sc_priv_title">Privacy-by-Design Guarantee (Zero Cookies, Zero Transfers)</h2>
         <div class="gdpr-spotlight">
-          <h3>Zero Personal Data Collected on This Site (Art. 25 GDPR / ePrivacy)</h3>
-          <p>This static website hosted on GitHub Pages sets <strong>0 cookies</strong>, uses <strong>0 browser web storage</strong>, embeds <strong>0 analytics or third-party scripts</strong>, loads <strong>0 external fonts or CDNs</strong>, and enforces a strict browser Content-Security-Policy with <code>connect-src 'none'</code> and <code>referrer="no-referrer"</code>. Language selection propagates strictly in memory and via the optional URL query parameter <code>?lang=xx</code>. The <a href="./verify.html"><code>/verify.html</code></a> forensic tool executes 100% locally in your browser via the native Web Crypto API without uploading any file.</p>
+          <h3>Minimal Data Collected on This Site (Art. 25 GDPR / ePrivacy)</h3>
+          <p>This static website hosted on GitHub Pages sets <strong>0 cookies</strong>, uses <strong>0 browser web storage</strong>, embeds <strong>only cookie-free Cloudflare Web Analytics (aggregated statistics)</strong> as its sole third-party script, loads <strong>0 external fonts or CDNs</strong>, and enforces a strict browser Content-Security-Policy with a CSP restricted to Cloudflare Web Analytics endpoints and <code>referrer="no-referrer"</code>. Language selection propagates strictly in memory and via the optional URL query parameter <code>?lang=xx</code>. The <a href="./verify.html"><code>/verify.html</code></a> forensic tool executes 100% locally in your browser via the native Web Crypto API without uploading any file.</p>
         </div>
       </div>
     </section>
@@ -417,7 +417,7 @@
           <a href="https://github.com/x328741-droid/kintaro/issues" target="_blank" rel="noopener noreferrer">Issues</a>
           <a href="./system-card.html#privacy-rgpd" data-i18n="foot_privacy">Privacy &amp; GDPR Notice</a>
           <a href="./llms.txt">llms.txt</a>
-          <a href="BMC_URL" data-placeholder="BMC_URL" target="_blank" rel="noopener noreferrer" data-i18n="bmc_short">Buy Me a Coffee</a>
+          <a href="https://ko-fi.com/kintaroatlas" target="_blank" rel="noopener noreferrer" data-i18n="bmc_short">Ko-fi</a>
           <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>
         </nav>
       </div>
@@ -427,5 +427,6 @@
       </div>
     </div>
   </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1fcc456f958d4a038cb2171cede4eaae"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

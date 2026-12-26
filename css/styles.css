@@ -1867,7 +1867,7 @@ code, pre, .mono { font-family: var(--mono); }
 .impl-card p { margin: 0 0 12px; color: var(--dark-muted); font-size: 14px; }
 .impl-list { margin: 0; padding-left: 18px; color: #CBD5E1; font-size: 13.5px; display: grid; gap: 6px; }
 
-/* 4-Tier Commercial Grid + Buy Me a Coffee */
+/* 4-Tier Commercial Grid + Ko-fi */
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
