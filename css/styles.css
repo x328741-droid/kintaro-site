@@ -1791,6 +1791,7 @@ code, pre, .mono { font-family: var(--mono); }
   max-width: none;
   display: block;
   image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 .credibility-bar {

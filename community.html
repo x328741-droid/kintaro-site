@@ -63,8 +63,8 @@
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
 
   <header class="site-header">
-    <nav class="nav wrap" aria-label="Primary navigation">
-      <a class="brand" href="./index.html" aria-label="KINTARO home">
+    <nav class="nav wrap" aria-label="Primary navigation" data-i18n-aria="attr_aria_9c022d">
+      <a class="brand" href="./index.html" aria-label="KINTARO home" data-i18n-aria="attr_aria_4572d6">
         <img class="brand-pixel-wordmark" src="./assets/logo-kintaro-pixel.png" alt="KINTARO" width="132" height="28">
         <span class="version-pill">v1.1.0</span>
       </a>
@@ -80,13 +80,13 @@
       </div>
 
       <div class="nav-right">
-        <a class="nav-gh" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="nav-gh" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer" data-i18n="tx_index_0828a0">GitHub ↗</a>
         <div class="lang-dropdown" id="lang-dropdown">
           <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
             <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <span>Language · <strong id="lang-active-code">EN</strong> ▾</span>
+            <span data-i18n="tx_index_04bcbf">Language · <strong id="lang-active-code">EN</strong> ▾</span>
           </button>
-          <div class="lang-menu hidden" id="lang-menu" role="menu" aria-label="Select website language">
+          <div class="lang-menu hidden" id="lang-menu" role="menu" aria-label="Select website language" data-i18n-aria="attr_aria_a0befa">
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="true" data-lang="en"><span>English</span><span class="lang-item-code">EN</span></button>
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="fr"><span>Français</span><span class="lang-item-code">FR</span></button>
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="es"><span>Español</span><span class="lang-item-code">ES</span></button>
@@ -100,21 +100,21 @@
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ar"><span>العربية</span><span class="lang-item-code">AR</span></button>
           </div>
         </div>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu" data-i18n-aria="attr_aria_100522">
           <span></span><span></span><span></span>
         </button>
       </div>
     </nav>
   </header>
 
-  <div class="credibility-bar" role="region" aria-label="Verification status levels">
+  <div class="credibility-bar" role="region" aria-label="Verification status levels" data-i18n-aria="attr_aria_261f43">
     <div class="wrap credibility-inner">
       <div class="cred-pills">
         <span class="cred-pill cred-pill-doc" data-i18n="cred_doc">Documented: Architecture &amp; CLI Flags</span>
         <span class="cred-pill cred-pill-test" data-i18n="cred_test">Tested Locally: v1.1.0-pure-go (113 µs P50 · 248 µs P99)</span>
         <span class="cred-pill cred-pill-indep" data-i18n="cred_indep">Independently Validated: 0 External Audits (Open Challenge)</span>
       </div>
-      <span class="mono">Kintaro ATLAS · Build 2026-12-21</span>
+      <span class="mono" data-i18n="tx_index_4640c9">Kintaro ATLAS · Build 2026-12-21</span>
     </div>
   </div>
 
@@ -151,32 +151,32 @@
 
         <div class="challenge-grid">
           <article class="challenge-card">
-            <span class="tier-kicker">CAT 01</span>
+            <span class="tier-kicker" data-i18n="tx_community_7b3117">CAT 01</span>
             <h3 data-i18n="ch1_t">Zero-Egress &amp; Loopback Audit</h3>
             <p data-i18n="ch1_d">Run <code>strace -f -e trace=network</code> or <code>--network=none</code> against <code>kintaro demo -plain</code> and verify zero hidden WAN sockets and exit code <code>2</code> on non-loopback targets.</p>
           </article>
           <article class="challenge-card">
-            <span class="tier-kicker">CAT 02</span>
+            <span class="tier-kicker" data-i18n="tx_community_d93497">CAT 02</span>
             <h3 data-i18n="ch2_t">1-Byte StateSeal Tamper Forensics</h3>
             <p data-i18n="ch2_d">Generate a ledger, alter 1 byte inside the <code>171 B</code> StateSeal, confirm deterministic <code>EXIT 1</code> in CLI and in <code>verify.html</code> (Web Crypto).</p>
           </article>
           <article class="challenge-card">
-            <span class="tier-kicker">CAT 03</span>
+            <span class="tier-kicker" data-i18n="tx_community_bac103">CAT 03</span>
             <h3 data-i18n="ch3_t">Budget &amp; Replay Stress</h3>
             <p data-i18n="ch3_d">Hammer local <code>kintaro serve</code> with sub-threshold smurfing and duplicate idempotency storms to verify <code>0 float64</code> math and <code>HTTP 409 / 503</code> isolation.</p>
           </article>
           <article class="challenge-card">
-            <span class="tier-kicker">CAT 04</span>
+            <span class="tier-kicker" data-i18n="tx_community_a782a3">CAT 04</span>
             <h3 data-i18n="ch4_t">Cross-Hardware Local Bench</h3>
             <p data-i18n="ch4_d">Run <code>kintaro bench -plain</code> on your own CPU/SSD/NVMe and publish raw P50/P99 latency and <code>fsync</code> physics vs the Go baseline (<code>113 µs P50 / 248 µs P99</code>, <code>8,306 ops/s</code>).</p>
           </article>
           <article class="challenge-card">
-            <span class="tier-kicker">CAT 05 · LIMIT-HUNTING</span>
+            <span class="tier-kicker" data-i18n="tx_community_66ad7f">CAT 05 · LIMIT-HUNTING</span>
             <h3 data-i18n="ch5_t">Limit-Hunting &amp; Boundary Breaking</h3>
             <p data-i18n="ch5_d">Actively hunt real limits: malformed MCP payloads, concurrency races, disk-full behavior, permission edge cases, or documentation gaps. Constructive bug reports earn full recognition.</p>
           </article>
           <article class="challenge-card">
-            <span class="tier-kicker">CRITERIA</span>
+            <span class="tier-kicker" data-i18n="tx_community_947c86">CRITERIA</span>
             <h3 data-i18n="ch6_t">Qualification Rules</h3>
             <p data-i18n="ch6_d">Include OS/arch, canonical binary SHA-256, exact commands, verbatim stdout/stderr, and whether you found a limit or confirmed behavior. Zero marketing fluff required.</p>
           </article>
@@ -194,17 +194,17 @@
         <div class="impl-grid">
           <article class="impl-card impl-card-official">
             <span class="impl-badge impl-badge-go" data-i18n="impl_go_badge">OFFICIAL BASELINE</span>
-            <h3>KINTARO Go — <code>1.1.0-pure-go</code></h3>
+            <h3 data-i18n="tx_index_16a778">KINTARO Go — <code>1.1.0-pure-go</code></h3>
             <p data-i18n="impl_go_desc">Official compiled release baseline for Linux amd64 &amp; macOS arm64. Pure Go (<code>CGO_ENABLED=0</code>), <code>0 dep</code>, <code>0 float64</code>, <code>0 WAN</code>.</p>
             <ul class="impl-list">
-              <li>Canonical build (21 Dec 2026): <code>9,416,856 B</code> Linux amd64</li>
-              <li>Measured locally: <code>113 µs P50</code> · <code>248 µs P99</code> · <code>8,306 ops/s</code></li>
-              <li><code>171 B</code> StateSeal · Ed25519 · Merkle · 4 CLI locales</li>
+              <li data-i18n="tx_community_c4ccbd">Canonical build (21 Dec 2026): <code>9,416,856 B</code> Linux amd64</li>
+              <li data-i18n="tx_community_5850f9">Measured locally: <code>113 µs P50</code> · <code>248 µs P99</code> · <code>8,306 ops/s</code></li>
+              <li data-i18n="tx_index_bea48b"><code>171 B</code> StateSeal · Ed25519 · Merkle · 4 CLI locales</li>
             </ul>
           </article>
           <article class="impl-card">
             <span class="impl-badge impl-badge-rust" data-i18n="impl_rs_badge">PARALLEL MIRROR · #KINTARORUST</span>
-            <h3>KINTARO Rust — <code>0.1.0-rs-mirror</code></h3>
+            <h3 data-i18n="tx_index_9c9989">KINTARO Rust — <code>0.1.0-rs-mirror</code></h3>
             <p data-i18n="impl_rs_desc">Parallel <code>std</code>-only Rust mirror (zero external crates) designed for behavioral parity testing and community challenge submissions under <code>#KintaroRust</code>.</p>
             <ul class="impl-list">
               <li data-i18n="kr_li1">Strict <code>std</code>-only constraint (no external crate bloat)</li>
@@ -236,7 +236,7 @@
           </div>
 
           <div>
-            <pre class="terminal-preview" dir="ltr" aria-label="KINTARO 40 V2 Terminal Registry Preview"><code>$ kintaro registry --v2-preview
+            <pre class="terminal-preview" dir="ltr" aria-label="KINTARO 40 V2 Terminal Registry Preview" data-i18n-aria="attr_aria_e15456"><code>$ kintaro registry --v2-preview
 ================================================================
 KINTARO 40 — INDEPENDENT VERIFICATION REGISTRY (V2 PREVIEW)
 Status: 0 / 40 claimed · Canonical Baseline: v1.1.0-pure-go
@@ -264,11 +264,11 @@ Submit: https://github.com/x328741-droid/kintaro/issues</code></pre>
         <p class="sec-lead" data-i18n="hw_lead">KINTARO was designed, compiled, stress-tested, and benchmarked locally on an ordinary refurbished mini-desktop rather than a cloud cluster. Tight hardware constraints enforced strict zero-dependency discipline, deterministic memory footprints, and honest <code>fsync</code> physics.</p>
 
         <div class="hw-spec-grid">
-          <div class="hw-cell"><span data-i18n="hw_l1">Machine</span><strong>HP EliteDesk 800 G1 DM</strong></div>
-          <div class="hw-cell"><span data-i18n="hw_l2">Processor</span><strong>Core i3-4130</strong></div>
-          <div class="hw-cell"><span data-i18n="hw_l3">Memory</span><strong>15,5 GiB RAM</strong></div>
-          <div class="hw-cell"><span data-i18n="hw_l4">Storage</span><strong>SSD SATA</strong></div>
-          <div class="hw-cell"><span data-i18n="hw_l5">Operating System</span><strong>Linux Mint 22.2</strong></div>
+          <div class="hw-cell"><span data-i18n="hw_l1">Machine</span><strong data-i18n="tx_community_5c4a21">HP EliteDesk 800 G1 DM</strong></div>
+          <div class="hw-cell"><span data-i18n="hw_l2">Processor</span><strong data-i18n="tx_community_d98738">Core i3-4130</strong></div>
+          <div class="hw-cell"><span data-i18n="hw_l3">Memory</span><strong data-i18n="tx_community_648f2a">15,5 GiB RAM</strong></div>
+          <div class="hw-cell"><span data-i18n="hw_l4">Storage</span><strong data-i18n="tx_community_8aac5a">SSD SATA</strong></div>
+          <div class="hw-cell"><span data-i18n="hw_l5">Operating System</span><strong data-i18n="tx_community_ca01ee">Linux Mint 22.2</strong></div>
         </div>
       </div>
     </section>
@@ -296,12 +296,12 @@ Submit: https://github.com/x328741-droid/kintaro/issues</code></pre>
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-meta">
-          <a class="brand" href="./index.html" aria-label="KINTARO home">
+          <a class="brand" href="./index.html" aria-label="KINTARO home" data-i18n-aria="attr_aria_4572d6">
             <img class="brand-pixel-wordmark" src="./assets/logo-kintaro-pixel.png" alt="KINTARO" width="132" height="28">
             <span class="version-pill">v1.1.0</span>
           </a>
           <p data-i18n="foot_lic">Compiled v1.1.0 binaries distributed under the proprietary Evaluation &amp; Binary Distribution License (evaluation, internal testing &amp; non-commercial demos; commercial licensing &amp; private security reports: <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>).</p>
-          <div class="footer-badges">
+          <div class="footer-badges" data-i18n="tx_index_067165">
             <span class="footer-badge">GDPR-Aligned Local Architecture</span>
             <span class="footer-badge">0 Cookies · 0 Trackers</span>
             <span class="footer-badge">CSP Strict (connect-src 'none')</span>
@@ -309,16 +309,16 @@ Submit: https://github.com/x328741-droid/kintaro/issues</code></pre>
           </div>
         </div>
 
-        <nav class="footer-nav" aria-label="Footer links">
+        <nav class="footer-nav" aria-label="Footer links" data-i18n-aria="attr_aria_6f3ebe">
           <a href="./community.html" data-i18n="nav_community">Community</a>
           <a href="./index.html#pricing" data-i18n="nav_pricing">Licensing</a>
           <a href="./legal.html#terms" data-i18n="foot_terms">Terms of Service</a>
           <a href="./legal.html#refunds" data-i18n="foot_refunds">Refund Policy</a>
           <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Releases v1.1.0</a>
-          <a href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
-          <a href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
-          <a href="https://github.com/x328741-droid/kintaro/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          <a href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" data-i18n="tx_index_512953">Releases v1.1.0</a>
+          <a href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="tx_index_9879d6">LICENSE</a>
+          <a href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="tx_index_f1a97c">SECURITY.md</a>
+          <a href="https://github.com/x328741-droid/kintaro/issues" target="_blank" rel="noopener noreferrer" data-i18n="tx_index_80b768">Issues</a>
           <a href="./system-card.html#privacy-rgpd" data-i18n="foot_privacy">Privacy &amp; GDPR Notice</a>
           <a href="./llms.txt">llms.txt</a>
           <a href="https://ko-fi.com/kintaroatlas" target="_blank" rel="noopener noreferrer" data-i18n="bmc_short">Ko-fi</a>
@@ -326,7 +326,7 @@ Submit: https://github.com/x328741-droid/kintaro/issues</code></pre>
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
+        <span data-i18n="tx_index_10eccd">Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
         <span data-i18n="foot_lang_note">Website: 10 languages + AR (RTL skeleton) · KINTARO v1.1.0 CLI: 4 embedded locales (en, fr, ja, zh)</span>
       </div>
     </div>

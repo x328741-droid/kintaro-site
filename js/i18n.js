@@ -35,6 +35,22 @@
     });
   };
 
+  const getPageKey = () => {
+    const p = (window.location.pathname || "").split("/").pop() || "index.html";
+    if (p.startsWith("community")) return "community";
+    if (p.startsWith("docs")) return "docs";
+    if (p.startsWith("system-card")) return "system_card";
+    if (p.startsWith("verify")) return "verify";
+    if (p.startsWith("legal")) return "legal";
+    return "index";
+  };
+
+  const setMeta = (selector, val) => {
+    if (!val) return;
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute("content", val);
+  };
+
   const applyDict = (lang) => {
     const dict = window.KINTARO_I18N[lang] || window.KINTARO_I18N.en;
     if (!dict) return;
@@ -46,12 +62,34 @@
       const key = el.getAttribute("data-i18n");
       if (!(key in dict)) return;
       const val = dict[key];
-      if (/<(?:span|code|strong|em|a|br)\b/.test(val)) {
+      const isSvg = el.namespaceURI === "http://www.w3.org/2000/svg";
+      if (!isSvg && /<(?:span|code|strong|em|a|br)\b/.test(val)) {
         el.innerHTML = val;
       } else {
         el.textContent = val;
       }
     });
+
+    const attrMap = [
+      ["data-i18n-aria", "aria-label"],
+      ["data-i18n-title", "title"],
+      ["data-i18n-placeholder", "placeholder"],
+      ["data-i18n-alt", "alt"]
+    ];
+    attrMap.forEach(([dataAttr, targetAttr]) => {
+      document.querySelectorAll(`[${dataAttr}]`).forEach((el) => {
+        const key = el.getAttribute(dataAttr);
+        if (key in dict) el.setAttribute(targetAttr, dict[key]);
+      });
+    });
+
+    const pg = getPageKey();
+    if (dict[`meta_${pg}_title`]) document.title = dict[`meta_${pg}_title`];
+    setMeta('meta[name="description"]', dict[`meta_${pg}_desc`]);
+    setMeta('meta[property="og:title"]', dict[`meta_${pg}_og_title`] || dict[`meta_${pg}_title`]);
+    setMeta('meta[property="og:description"]', dict[`meta_${pg}_og_desc`] || dict[`meta_${pg}_desc`]);
+    setMeta('meta[name="twitter:title"]', dict[`meta_${pg}_og_title`] || dict[`meta_${pg}_title`]);
+    setMeta('meta[name="twitter:description"]', dict[`meta_${pg}_og_desc`] || dict[`meta_${pg}_desc`]);
 
     const codeBadge = document.getElementById("lang-active-code");
     if (codeBadge) codeBadge.textContent = lang.toUpperCase();
@@ -88,9 +126,15 @@
 
   window.KintaroI18n = {
     getLang: () => currentLang,
-    t: (key) => {
+    t: (key, vars) => {
       const d = window.KINTARO_I18N[currentLang] || window.KINTARO_I18N.en || {};
-      return d[key] ?? (window.KINTARO_I18N.en ? window.KINTARO_I18N.en[key] : key) ?? key;
+      let val = d[key] ?? (window.KINTARO_I18N.en ? window.KINTARO_I18N.en[key] : key) ?? key;
+      if (vars && typeof val === "string") {
+        Object.keys(vars).forEach((k) => {
+          val = val.replaceAll(`{${k}}`, String(vars[k]));
+        });
+      }
+      return val;
     },
     setLang: loadAndApply
   };

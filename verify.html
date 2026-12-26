@@ -79,8 +79,8 @@
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
 
   <header class="site-header">
-    <nav class="nav wrap" aria-label="Primary navigation">
-      <a class="brand" href="./index.html" aria-label="KINTARO home">
+    <nav class="nav wrap" aria-label="Primary navigation" data-i18n-aria="attr_aria_9c022d">
+      <a class="brand" href="./index.html" aria-label="KINTARO home" data-i18n-aria="attr_aria_4572d6">
         <img class="brand-pixel-wordmark" src="./assets/logo-kintaro-pixel.png" alt="KINTARO" width="132" height="28">
         <span class="version-pill">v1.1.0</span>
       </a>
@@ -96,14 +96,14 @@
       </div>
 
       <div class="nav-right">
-        <a class="nav-gh" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="nav-gh" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer" data-i18n="tx_index_0828a0">GitHub ↗</a>
 
         <div class="lang-dropdown" id="lang-dropdown">
           <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
             <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <span>Language · <strong id="lang-active-code">EN</strong> ▾</span>
+            <span data-i18n="tx_index_04bcbf">Language · <strong id="lang-active-code">EN</strong> ▾</span>
           </button>
-          <div class="lang-menu hidden" id="lang-menu" role="menu" aria-label="Select website language">
+          <div class="lang-menu hidden" id="lang-menu" role="menu" aria-label="Select website language" data-i18n-aria="attr_aria_a0befa">
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="true" data-lang="en"><span>English</span><span class="lang-item-code">EN</span></button>
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="fr"><span>Français</span><span class="lang-item-code">FR</span></button>
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="es"><span>Español</span><span class="lang-item-code">ES</span></button>
@@ -118,7 +118,7 @@
           </div>
         </div>
 
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu" data-i18n-aria="attr_aria_100522">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -137,7 +137,7 @@
   <main id="main">
     <section class="band-dark sec">
       <div class="wrap">
-        <span class="kicker">OFFLINE CRYPTOGRAPHIC AUDIT TOOL</span>
+        <span class="kicker" data-i18n="tx_verify_3e3735">OFFLINE CRYPTOGRAPHIC AUDIT TOOL</span>
         <h1 class="hero-h1" data-i18n="ver_h1">Zero-Upload <span class="accent">ledger.jsonl</span> Forensic Verifier</h1>
         <p class="hero-sub" data-i18n="ver_sub">Drop any KINTARO <code>ledger.jsonl</code> file or load a real v1.1.0 sample below. Verification computes native <code>crypto.subtle.digest('SHA-256')</code> chain linkage, sequence monotonicity, and payload integrity locally in your browser.</p>
 
@@ -150,13 +150,13 @@
 
         <div class="dropzone" id="ver-dropzone">
           <p data-i18n="ver_drop">Drag &amp; drop a <code>ledger.jsonl</code> file here, or choose a file locally (never uploaded):</p>
-          <input type="file" id="ver-file-input" accept=".jsonl,.json,.txt" aria-label="Choose local ledger.jsonl file">
+          <input type="file" id="ver-file-input" accept=".jsonl,.json,.txt" aria-label="Choose local ledger.jsonl file" data-i18n-aria="attr_aria_a1e69e">
         </div>
 
-        <label class="sr-only" for="ver-textarea">Ledger JSONL content</label>
-        <textarea class="verify-textarea" id="ver-textarea" spellcheck="false" placeholder="Paste ledger.jsonl lines here or click 'Load Valid Demo Ledger'..."></textarea>
+        <label class="sr-only" for="ver-textarea" data-i18n="tx_verify_295961">Ledger JSONL content</label>
+        <textarea class="verify-textarea" id="ver-textarea" spellcheck="false" placeholder="Paste ledger.jsonl lines here or click 'Load Valid Demo Ledger'..." data-i18n-placeholder="attr_ph_ee24ed"></textarea>
 
-        <div class="tamper-banner is-ok" id="ver-result" aria-live="polite">
+        <div class="tamper-banner is-ok" id="ver-result" aria-live="polite" data-i18n="tx_verify_602a3f">
           <span id="ver-result-title">READY · Load a ledger to run offline SHA-256 verification.</span>
           <span class="tabular" id="ver-result-meta">EXIT —</span>
         </div>
@@ -183,12 +183,12 @@
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-meta">
-          <a class="brand" href="./index.html" aria-label="KINTARO home">
+          <a class="brand" href="./index.html" aria-label="KINTARO home" data-i18n-aria="attr_aria_4572d6">
             <img class="brand-pixel-wordmark" src="./assets/logo-kintaro-pixel.png" alt="KINTARO" width="132" height="28">
             <span class="version-pill">v1.1.0</span>
           </a>
           <p data-i18n="foot_lic">Compiled v1.1.0 binaries distributed under the proprietary Evaluation &amp; Binary Distribution License (evaluation, internal testing &amp; non-commercial demos; commercial licensing &amp; private security reports: <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>).</p>
-          <div class="footer-badges">
+          <div class="footer-badges" data-i18n="tx_index_067165">
             <span class="footer-badge">GDPR-Aligned Local Architecture</span>
             <span class="footer-badge">0 Cookies · 0 Trackers</span>
             <span class="footer-badge">CSP Strict (connect-src 'none')</span>
@@ -196,16 +196,16 @@
           </div>
         </div>
 
-        <nav class="footer-nav" aria-label="Footer links">
+        <nav class="footer-nav" aria-label="Footer links" data-i18n-aria="attr_aria_6f3ebe">
           <a href="./community.html" data-i18n="nav_community">Community</a>
           <a href="./index.html#pricing" data-i18n="nav_pricing">Licensing</a>
           <a href="./legal.html#terms" data-i18n="foot_terms">Terms of Service</a>
           <a href="./legal.html#refunds" data-i18n="foot_refunds">Refund Policy</a>
           <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Releases v1.1.0</a>
-          <a href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
-          <a href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
-          <a href="https://github.com/x328741-droid/kintaro/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          <a href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" data-i18n="tx_index_512953">Releases v1.1.0</a>
+          <a href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="tx_index_9879d6">LICENSE</a>
+          <a href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="tx_index_f1a97c">SECURITY.md</a>
+          <a href="https://github.com/x328741-droid/kintaro/issues" target="_blank" rel="noopener noreferrer" data-i18n="tx_index_80b768">Issues</a>
           <a href="./system-card.html#privacy-rgpd" data-i18n="foot_privacy">Privacy &amp; GDPR Notice</a>
           <a href="./llms.txt">llms.txt</a>
           <a href="https://ko-fi.com/kintaroatlas" target="_blank" rel="noopener noreferrer" data-i18n="bmc_short">Ko-fi</a>
@@ -213,7 +213,7 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
+        <span data-i18n="tx_index_10eccd">Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
         <span data-i18n="foot_lang_note">Website: 10 languages + AR (RTL skeleton) · KINTARO v1.1.0 CLI: 4 embedded locales (en, fr, ja, zh)</span>
       </div>
     </div>
