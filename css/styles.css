@@ -135,12 +135,6 @@ code, pre, .mono { font-family: var(--mono); }
   flex-shrink: 0;
 }
 
-.brand-logo {
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-}
-
 .brand-wordmark {
   font-size: 19px;
   font-weight: 900;
@@ -1759,11 +1753,23 @@ code, pre, .mono { font-family: var(--mono); }
    Two Implementations, 4-Tier Commercial Grid, Community Hub & RTL Support
    ========================================================================== */
 .brand-pixel-wordmark {
-  height: 22px;
+  height: 28px;
   width: auto;
   display: block;
   object-fit: contain;
   image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.arch-brand-logo {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@media (max-width: 480px) {
+  .brand-pixel-wordmark {
+    height: 24px;
+  }
 }
 
 .zellige-band {
