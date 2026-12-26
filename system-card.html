@@ -20,11 +20,11 @@
   <link rel="alternate" hreflang="hi" href="https://x328741-droid.github.io/kintaro-site/system-card.html?lang=hi">
   <link rel="alternate" hreflang="ar" href="https://x328741-droid.github.io/kintaro-site/system-card.html?lang=ar">
   <link rel="alternate" hreflang="x-default" href="https://x328741-droid.github.io/kintaro-site/system-card.html">
-  <meta name="description" content="KINTARO v1.1.0 System Card — Empirical Golden Baseline latency physics, 3-tier verification rigor, IEEE 754 float64 proof, adversarial evaluations, threat model, 11-standard compliance matrix &amp; GDPR notice.">
+  <meta name="description" content="KINTARO v1.1.0 System Card — Empirical latency physics, IEEE 754 float64 proof, adversarial evaluations, HashiCorp-style threat model, 11-standard compliance matrix &amp; GDPR notice.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://x328741-droid.github.io/kintaro-site/system-card.html">
   <meta property="og:title" content="KINTARO v1.1.0 — System Card, Threat Model &amp; 11-Standard Matrix">
-  <meta property="og:description" content="Golden Baseline latency physics (113 µs P50 RAM vs 13.6 ms durable fsync), 0 float64 proof, Threat Model, and 11 global compliance standards.">
+  <meta property="og:description" content="Honest latency physics (~250 µs RAM vs ~11 ms fsync), 0 float64 proof, Threat Model, and 11 global compliance standards.">
   <meta property="og:image" content="https://x328741-droid.github.io/kintaro-site/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -41,14 +41,14 @@
         "headline": "KINTARO v1.1.0 System Card — Empirical Latency Physics, Threat Model & 11-Standard Compliance Matrix",
         "url": "https://x328741-droid.github.io/kintaro-site/system-card.html",
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-21",
         "proficiencyLevel": "Expert",
         "author": {
           "@type": "Organization",
-          "name": "KINTARO ATLAS",
+          "name": "Kintaro ATLAS",
           "url": "https://x328741-droid.github.io/kintaro-site/"
         },
-        "description": "Empirical Golden Baseline latency physics (113 us P50 / 248 us P99 RAM vs 13.6 ms durable fsync), IEEE 754 float64 proof, 4 adversarial evaluations, HashiCorp-style threat model, GDPR notice, and 11 global regulatory standards."
+        "description": "Empirical latency physics (113 us P50 / 248 us P99 RAM, 8,306 ops/s vs ~11.4 ms durable fsync), IEEE 754 float64 proof, 4 adversarial evaluations, HashiCorp-style threat model, GDPR notice, and 11 global regulatory standards."
       },
       {
         "@type": "BreadcrumbList",
@@ -70,7 +70,7 @@
     ]
   }
   </script>
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./i18n/en.js" defer></script>
   <script src="./js/i18n.js" defer></script>
@@ -82,25 +82,24 @@
   <header class="site-header">
     <nav class="nav wrap" aria-label="Primary navigation">
       <a class="brand" href="./index.html" aria-label="KINTARO home">
-        <img class="brand-logo-img" src="./assets/favicon.svg" alt="" width="30" height="30">
-        <img class="brand-wordmark-img" src="./assets/kintaro-wordmark.svg" alt="KINTARO" height="20">
+        <img class="brand-logo" src="./assets/favicon.png" alt="" width="30" height="30" aria-hidden="true">
+        <img class="brand-pixel-wordmark" src="./assets/wordmark-pixel.png" alt="KINTARO" width="108" height="22">
         <span class="version-pill">v1.1.0</span>
       </a>
 
       <div class="nav-links" id="nav-links">
         <a href="./index.html" data-i18n="nav_product">Product</a>
         <a href="./index.html#architecture" data-i18n="nav_arch">Architecture</a>
-        <a href="./index.html#serve-studio" data-i18n="nav_serve">kintaro serve</a>
-        <a href="./index.html#video-proofs" data-i18n="nav_videos">Video Proofs</a>
-        <a href="./index.html#compliance" data-i18n="nav_compliance">Compliance &amp; GDPR</a>
+        <a href="./index.html#pricing" data-i18n="nav_pricing">Licensing</a>
+        <a href="./community.html" data-i18n="nav_community">Community</a>
         <a href="./system-card.html" aria-current="page" data-i18n="nav_syscard">System Card</a>
         <a href="./verify.html" data-i18n="nav_verify">Offline Verifier</a>
         <a href="./docs.html" data-i18n="nav_docs">Docs</a>
-        <a href="./community.html" data-i18n="nav_community">Community</a>
       </div>
 
       <div class="nav-right">
         <a class="nav-gh" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
         <div class="lang-dropdown" id="lang-dropdown">
           <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
             <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -120,6 +119,7 @@
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ar"><span>العربية</span><span class="lang-item-code">AR</span></button>
           </div>
         </div>
+
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
           <span></span><span></span><span></span>
         </button>
@@ -127,45 +127,41 @@
     </nav>
   </header>
 
+  <div class="credibility-bar" role="region" aria-label="Verification status levels">
+    <div class="wrap credibility-inner">
+      <div class="cred-pills">
+        <span class="cred-pill cred-pill-doc" data-i18n="cred_doc">Documented: Architecture &amp; CLI Flags</span>
+        <span class="cred-pill cred-pill-test" data-i18n="cred_test">Tested Locally: v1.1.0-pure-go (113 µs P50 · 248 µs P99)</span>
+        <span class="cred-pill cred-pill-indep" data-i18n="cred_indep">Independently Validated: 0 External Audits (Open Challenge)</span>
+      </div>
+      <span class="mono">Kintaro ATLAS · Build 2026-12-21</span>
+    </div>
+  </div>
+
   <main id="main">
     <!-- 1. METHODOLOGY & TRANSPARENCY -->
     <section class="hero-band band-grid">
       <div class="wrap">
         <span class="kicker" data-i18n="sc_kicker">SYSTEM CARD · KINTARO AI EDITION v1.1.0-PURE-GO</span>
         <h1 class="hero-h1" data-i18n="sc_h1">Empirical Physics, Threat Model &amp; <span class="accent">11-Standard Matrix</span></h1>
-        <p class="hero-sub" data-i18n="sc_sub">Every latency number on this card comes from local executions of <code>kintaro demo -plain</code> and <code>kintaro bench -plain</code> on <code>go1.22.2 linux/amd64</code> (HP EliteDesk 800 G1 DM, Core i3-4130, 15.5 GiB RAM, SATA SSD). Transparency notice: <strong>no independent third-party benchmark has been published to date</strong>; every test is reproducible offline in under 60 seconds on your own hardware.</p>
+        <p class="hero-sub" data-i18n="sc_sub">Every latency number on this card comes from local executions of <code>kintaro demo -plain</code> and <code>kintaro bench -plain</code> on <code>go1.22.2 linux/amd64</code>. Transparency notice: <strong>no independent third-party benchmark has been published to date</strong>; every test is reproducible offline in under 60 seconds on your own hardware.</p>
       </div>
     </section>
 
     <!-- 2. HONEST LATENCY PHYSICS + SVG CHART #3 -->
     <section class="band-light sec" id="latency-physics">
       <div class="wrap">
-        <span class="kicker">01 / HONEST LATENCY PHYSICS · GOLDEN BASELINE (2026-12-25)</span>
-        <h2 class="sec-title" data-i18n="sc_lat_title">113 µs P50 RAM Cut vs 13.6 ms Durable fsync (97% SSD Physics)</h2>
-        <p class="sec-lead" data-i18n="sc_lat_lead">KINTARO separates fast RAM rejections from durable disk-committed authorizations. On consumer SATA SSDs without Power-Loss Protection (PLP), <code>fsync()</code> accounts for ~97% of allowed-tx latency; on enterprise NVMe with PLP, <code>fsync()</code> drops below <code>0.15 ms</code>. Even on consumer SSD, ~13.6 ms represents ~6.8% of a typical ~200 ms Stripe HTTPS round-trip.</p>
+        <span class="kicker">01 / HONEST LATENCY PHYSICS</span>
+        <h2 class="sec-title" data-i18n="sc_lat_title">~250 µs RAM Cut vs ~10–11.4 ms Durable fsync (97% SSD Physics)</h2>
+        <p class="sec-lead" data-i18n="sc_lat_lead">KINTARO separates fast RAM rejections from durable disk-committed authorizations. On consumer SSDs without Power-Loss Protection (PLP), <code>fsync()</code> accounts for ~97% of allowed-tx latency; on enterprise NVMe with PLP, <code>fsync()</code> drops below <code>0.15 ms</code>. Even on consumer SSD, ~10 ms represents only ~5% of a typical ~200 ms Stripe HTTPS round-trip.</p>
 
-        <div class="audit-levels-grid" aria-label="Editorial rigor and technical audit separation">
-          <div class="audit-level-card">
-            <h3 data-i18n="sc_lvl1_t">Level 1 · Documented</h3>
-            <p data-i18n="sc_lvl1_d">Architectural specifications, protocol codes (HTTP 409/503, exit 0/1/2), and loopback port boundaries published verbatim.</p>
-          </div>
-          <div class="audit-level-card">
-            <h3 data-i18n="sc_lvl2_t">Level 2 · Tested (Golden Baseline)</h3>
-            <p data-i18n="sc_lvl2_d">Reproducible local measurements on named hardware (HP EliteDesk 800 G1 DM, go1.22.2): 113 µs P50 / 248 µs P99 RAM cut, 2,824 ent/s offline verify.</p>
-          </div>
-          <div class="audit-level-card">
-            <h3 data-i18n="sc_lvl3_t">Level 3 · Independently Validated</h3>
-            <p data-i18n="sc_lvl3_d">Third-party community verification with public traces—open now via <a href="./community.html#challenge"><code>#KintaroChallenge</code></a> (0 claims of external certification).</p>
-          </div>
-        </div>
-
-        <div class="chart-box mt-22">
+        <div class="chart-box">
           <h3 data-i18n="chart3_title">Chart 3 — Measured Latency Breakdown: RAM Cut vs Durable fsync+Ed25519 vs Stripe RTT (200 ms)</h3>
-          <svg class="chart-svg" viewBox="0 0 960 245" role="img" aria-label="Latency breakdown comparing 113 microsecond P50 RAM cut, 13.6 millisecond durable fsync with 97 percent disk physics, and 200 millisecond Stripe RTT">
+          <svg class="chart-svg" viewBox="0 0 960 245" role="img" aria-label="Latency breakdown comparing 250 microsecond RAM cut, 11.4 millisecond durable fsync with 97 percent disk physics, and 200 millisecond Stripe RTT">
             <rect x="0" y="0" width="960" height="245" fill="#F6F8FA" rx="8"/>
             <text x="24" y="38" fill="#0D1117" font-size="12" font-weight="800">RAM Breaker Cut (P50 / P99)</text>
             <rect x="260" y="23" width="12" height="22" fill="#10B981" rx="3"/>
-            <text x="282" y="39" fill="#047857" font-size="12" font-weight="800">113 µs P50 · 163 µs P95 · 248 µs P99 (Pure int64 RAM · 8,306 ops/s)</text>
+            <text x="282" y="39" fill="#047857" font-size="12" font-weight="800">113 µs P50 · 248 µs P99 (Pure int64 RAM · 8,306 ops/s · 171 B StateSeal)</text>
 
             <text x="24" y="88" fill="#0D1117" font-size="12" font-weight="800">Durable Commit (NVMe PLP)</text>
             <rect x="260" y="73" width="24" height="22" fill="#3B82F6" rx="3"/>
@@ -387,33 +383,47 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <div class="zellige-band" aria-hidden="true">
+    <img src="./assets/zellige-frieze.png" alt="" width="1440" height="28">
+  </div>
+
+  <footer class="site-footer" id="contact">
     <div class="wrap">
-      <div class="footer-frieze" aria-hidden="true">
-        <img class="zellige-frieze" src="./assets/zellige-frieze.svg" alt="" height="26">
-      </div>
       <div class="footer-top">
         <div class="footer-meta">
           <a class="brand" href="./index.html" aria-label="KINTARO home">
-            <img class="brand-logo-img" src="./assets/favicon.svg" alt="" width="30" height="30">
-            <img class="brand-wordmark-img" src="./assets/kintaro-wordmark.svg" alt="KINTARO" height="20">
+            <img class="brand-logo" src="./assets/favicon.png" alt="" width="30" height="30" aria-hidden="true">
+            <img class="brand-pixel-wordmark" src="./assets/wordmark-pixel.png" alt="KINTARO" width="108" height="22">
             <span class="version-pill">v1.1.0</span>
           </a>
           <p data-i18n="foot_lic">Compiled v1.1.0 binaries distributed under the proprietary Evaluation &amp; Binary Distribution License (evaluation, internal testing &amp; non-commercial demos; commercial licensing &amp; private security reports: <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>).</p>
+          <div class="footer-badges">
+            <span class="footer-badge">GDPR-Aligned Local Architecture</span>
+            <span class="footer-badge">0 Cookies · 0 Trackers</span>
+            <span class="footer-badge">CSP Strict (connect-src 'none')</span>
+            <span class="footer-badge">WCAG 2.2 AA</span>
+          </div>
         </div>
+
         <nav class="footer-nav" aria-label="Footer links">
-          <a href="./index.html" data-i18n="nav_product">Product</a>
-          <a href="./verify.html" data-i18n="nav_verify">Offline Verifier</a>
-          <a href="./docs.html" data-i18n="nav_docs">Docs</a>
           <a href="./community.html" data-i18n="nav_community">Community</a>
+          <a href="./index.html#pricing" data-i18n="nav_pricing">Licensing</a>
+          <a href="./legal.html#terms" data-i18n="foot_terms">Terms of Service</a>
+          <a href="./legal.html#refunds" data-i18n="foot_refunds">Refund Policy</a>
           <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Releases v1.1.0</a>
+          <a href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
           <a href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
+          <a href="https://github.com/x328741-droid/kintaro/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          <a href="./system-card.html#privacy-rgpd" data-i18n="foot_privacy">Privacy &amp; GDPR Notice</a>
           <a href="./llms.txt">llms.txt</a>
+          <a href="BMC_URL" data-placeholder="BMC_URL" target="_blank" rel="noopener noreferrer" data-i18n="bmc_short">Buy Me a Coffee</a>
+          <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>Copyright © 2026 KINTARO ATLAS · Founded &amp; Created by Abdelouahad Bakkouch.</span>
-        <span>Privacy-by-Design (GDPR Art. 25) · 0 Cookies · CSP Strict · WCAG 2.2 AA</span>
+        <span>Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
+        <span data-i18n="foot_lang_note">Website: 10 languages + AR (RTL skeleton) · KINTARO v1.1.0 CLI: 4 embedded locales (en, fr, ja, zh)</span>
       </div>
     </div>
   </footer>

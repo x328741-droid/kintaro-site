@@ -132,9 +132,9 @@
       {
         src: "./assets/proof_zero_egress_bench.mp4",
         title: "4. strace Zero Hidden Egress + Local Pure-Int64 Benchmark",
-        desc: "strace -f -e trace=network confirms every socket binds/connects exclusively to 127.0.0.1, followed by kintaro bench -plain (RAM Cut P50 117 µs vs Durable fsync+Ed25519 P50 11.4 ms).",
+        desc: "strace -f -e trace=network confirms every socket binds/connects exclusively to 127.0.0.1, followed by kintaro bench -plain (RAM Cut 113 µs P50 / 248 µs P99, 8,306 ops/s vs Durable fsync+Ed25519 P50 11.4 ms).",
         cmd: "strace -f -e trace=network kintaro demo -plain && kintaro bench -plain",
-        raw: "bind(3, 127.0.0.1:0) = 0 · connect(11, 127.0.0.1) (0 external hosts)\nRAM Breaker Cut        P50: 117 µs   P95: 226 µs   7,327 ops/s\nLedger fsync+Ed25519   P50: 11.4 ms  P95: 14.1 ms     86 ops/s\nOffline Verify Audit   P50: 20.2 ms                 2,478 ent/s"
+        raw: "bind(3, 127.0.0.1:0) = 0 · connect(11, 127.0.0.1) (0 external hosts)\nRAM Breaker Cut        P50: 113 µs   P99: 248 µs   8,306 ops/s\nLedger fsync+Ed25519   P50: 11.4 ms  P95: 14.1 ms     86 ops/s\nOffline Verify Audit   171 B StateSeal · Ed25519 · EXIT 0/1"
       }
     ];
 

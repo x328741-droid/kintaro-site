@@ -68,7 +68,7 @@
     ]
   }
   </script>
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./i18n/en.js" defer></script>
   <script src="./js/i18n.js" defer></script>
@@ -81,25 +81,24 @@
   <header class="site-header">
     <nav class="nav wrap" aria-label="Primary navigation">
       <a class="brand" href="./index.html" aria-label="KINTARO home">
-        <img class="brand-logo-img" src="./assets/favicon.svg" alt="" width="30" height="30">
-        <img class="brand-wordmark-img" src="./assets/kintaro-wordmark.svg" alt="KINTARO" height="20">
+        <img class="brand-logo" src="./assets/favicon.png" alt="" width="30" height="30" aria-hidden="true">
+        <img class="brand-pixel-wordmark" src="./assets/wordmark-pixel.png" alt="KINTARO" width="108" height="22">
         <span class="version-pill">v1.1.0</span>
       </a>
 
       <div class="nav-links" id="nav-links">
         <a href="./index.html" data-i18n="nav_product">Product</a>
         <a href="./index.html#architecture" data-i18n="nav_arch">Architecture</a>
-        <a href="./index.html#serve-studio" data-i18n="nav_serve">kintaro serve</a>
-        <a href="./index.html#video-proofs" data-i18n="nav_videos">Video Proofs</a>
-        <a href="./index.html#compliance" data-i18n="nav_compliance">Compliance &amp; GDPR</a>
+        <a href="./index.html#pricing" data-i18n="nav_pricing">Licensing</a>
+        <a href="./community.html" data-i18n="nav_community">Community</a>
         <a href="./system-card.html" data-i18n="nav_syscard">System Card</a>
         <a href="./verify.html" aria-current="page" data-i18n="nav_verify">Offline Verifier</a>
         <a href="./docs.html" data-i18n="nav_docs">Docs</a>
-        <a href="./community.html" data-i18n="nav_community">Community</a>
       </div>
 
       <div class="nav-right">
         <a class="nav-gh" href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
         <div class="lang-dropdown" id="lang-dropdown">
           <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
             <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -119,6 +118,7 @@
             <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ar"><span>العربية</span><span class="lang-item-code">AR</span></button>
           </div>
         </div>
+
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
           <span></span><span></span><span></span>
         </button>
@@ -176,32 +176,47 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <div class="zellige-band" aria-hidden="true">
+    <img src="./assets/zellige-frieze.png" alt="" width="1440" height="28">
+  </div>
+
+  <footer class="site-footer" id="contact">
     <div class="wrap">
-      <div class="footer-frieze" aria-hidden="true">
-        <img class="zellige-frieze" src="./assets/zellige-frieze.svg" alt="" height="26">
-      </div>
       <div class="footer-top">
         <div class="footer-meta">
           <a class="brand" href="./index.html" aria-label="KINTARO home">
-            <img class="brand-logo-img" src="./assets/favicon.svg" alt="" width="30" height="30">
-            <img class="brand-wordmark-img" src="./assets/kintaro-wordmark.svg" alt="KINTARO" height="20">
+            <img class="brand-logo" src="./assets/favicon.png" alt="" width="30" height="30" aria-hidden="true">
+            <img class="brand-pixel-wordmark" src="./assets/wordmark-pixel.png" alt="KINTARO" width="108" height="22">
             <span class="version-pill">v1.1.0</span>
           </a>
-          <p>100% Client-Side Verification · CSP <code>connect-src 'none'</code> · Zero Data Leaves Your Machine.</p>
+          <p data-i18n="foot_lic">Compiled v1.1.0 binaries distributed under the proprietary Evaluation &amp; Binary Distribution License (evaluation, internal testing &amp; non-commercial demos; commercial licensing &amp; private security reports: <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>).</p>
+          <div class="footer-badges">
+            <span class="footer-badge">GDPR-Aligned Local Architecture</span>
+            <span class="footer-badge">0 Cookies · 0 Trackers</span>
+            <span class="footer-badge">CSP Strict (connect-src 'none')</span>
+            <span class="footer-badge">WCAG 2.2 AA</span>
+          </div>
         </div>
+
         <nav class="footer-nav" aria-label="Footer links">
-          <a href="./index.html" data-i18n="nav_product">Product</a>
-          <a href="./system-card.html" data-i18n="nav_syscard">System Card</a>
-          <a href="./docs.html" data-i18n="nav_docs">Docs</a>
           <a href="./community.html" data-i18n="nav_community">Community</a>
-          <a href="./system-card.html#privacy-rgpd" data-i18n="foot_privacy">Privacy &amp; GDPR Notice</a>
+          <a href="./index.html#pricing" data-i18n="nav_pricing">Licensing</a>
+          <a href="./legal.html#terms" data-i18n="foot_terms">Terms of Service</a>
+          <a href="./legal.html#refunds" data-i18n="foot_refunds">Refund Policy</a>
           <a href="https://github.com/x328741-droid/kintaro" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Releases v1.1.0</a>
+          <a href="https://github.com/x328741-droid/kintaro/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
+          <a href="https://github.com/x328741-droid/kintaro/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
+          <a href="https://github.com/x328741-droid/kintaro/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          <a href="./system-card.html#privacy-rgpd" data-i18n="foot_privacy">Privacy &amp; GDPR Notice</a>
+          <a href="./llms.txt">llms.txt</a>
+          <a href="BMC_URL" data-placeholder="BMC_URL" target="_blank" rel="noopener noreferrer" data-i18n="bmc_short">Buy Me a Coffee</a>
+          <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>Copyright © 2026 KINTARO ATLAS · Founded &amp; Created by Abdelouahad Bakkouch.</span>
-        <span>kintaro.atlas@proton.me</span>
+        <span>Copyright © 2026 Kintaro ATLAS. All rights reserved.</span>
+        <span data-i18n="foot_lang_note">Website: 10 languages + AR (RTL skeleton) · KINTARO v1.1.0 CLI: 4 embedded locales (en, fr, ja, zh)</span>
       </div>
     </div>
   </footer>

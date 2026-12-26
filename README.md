@@ -1,0 +1,18 @@
+# KINTARO ATLAS — Official Static Website (`kintaro-site`)
+
+Pure static HTML/CSS/Vanilla JS website for **KINTARO (`v1.1.0-pure-go`)** with strict CSP (`connect-src 'none'`), zero cookies, zero `localStorage`, zero external CDNs, 10 full UI locales + Arabic RTL skeleton (`i18n/ar.js`), and 5 client-side interactive demos.
+
+## Pages (5 Surfaces)
+- `index.html` — Product overview, interactive architecture, `$49/tx` simulator, 4 video proofs, `kintaro serve` studio, 171 B StateSeal tamper lab, Two Implementations (Go official vs Rust parallel mirror), 4-tier licensing grid, Buy Me a Coffee, and canonical Dec 21 download checksums.
+- `community.html` — `#KintaroChallenge` (5 categories including limit-hunting), `#KintaroRust` (`0.1.0-rs-mirror`), `KINTARO 40` opt-in registry (`0/40`), `Built With Limited Resources`, and voluntary Buy Me a Coffee support.
+- `docs.html` — Exhaustive CLI & operator documentation (`kintaro serve` flags, 4-port loopback matrix, 13 CLI commands, OS hardening).
+- `system-card.html` — Empirical Go latency physics (`113 µs P50 / 248 µs P99`, `8,306 ops/s`), IEEE 754 `float64` proof, threat model, and technical controls matrix.
+- `verify.html` — 100% client-side zero-upload `ledger.jsonl` forensic verifier using Web Crypto API.
+
+## Pre-Publish Placeholders to Replace
+Before merging the preview branch into `main`, replace:
+- `PADDLE_URL`
+- `B2B_FORM_URL`
+- `BMC_URL`
+
+See `.github/RELEASE_CHECKLIST.md` for release asset sync (`replace 3 v1.1.0 assets`) and `verify 0 404s`.
