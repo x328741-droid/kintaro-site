@@ -1,6 +1,5 @@
 (() => {
-  const SUPPORTED = ["en", "fr", "es", "de", "pt", "it", "ja", "zh", "ko", "hi", "ar"];
-  const RTL_LANGS = new Set(["ar"]);
+  const SUPPORTED = ["en", "fr", "es", "de", "pt", "it", "ja", "zh", "ko", "hi"];
   window.KINTARO_I18N = window.KINTARO_I18N || {};
 
   let currentLang = "en";
@@ -56,7 +55,7 @@
     if (!dict) return;
     currentLang = lang;
     document.documentElement.lang = lang;
-    document.documentElement.dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
+    document.documentElement.dir = "ltr";
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
