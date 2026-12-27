@@ -23,7 +23,7 @@ jobs:
           rm -rf /tmp/kintaro-dist
           mkdir -p /tmp/kintaro-dist
           cp index.html community.html docs.html system-card.html verify.html legal.html \
-             robots.txt sitemap.xml llms.txt /tmp/kintaro-dist/
+             robots.txt sitemap.xml llms.txt _headers /tmp/kintaro-dist/
           cp -r assets css js i18n /tmp/kintaro-dist/
           rm -rf /tmp/kintaro-dist/.git /tmp/kintaro-dist/.github \
                  /tmp/kintaro-dist/scripts /tmp/kintaro-dist/tests /tmp/kintaro-dist/node_modules
