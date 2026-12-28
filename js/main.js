@@ -293,4 +293,81 @@
       bbPre.textContent = isRaw ? fullJson : summaryText;
     });
   }
+
+  // Animated Support Button flip + Transparency & Support Modal
+  const supportBtn = document.getElementById("nav-support-btn");
+  const supportModalBackdrop = document.getElementById("support-modal-backdrop");
+  const supportModalClose = document.getElementById("support-modal-close");
+
+  if (supportBtn) {
+    const faces = supportBtn.querySelectorAll(".nav-support-face");
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (faces.length === 2 && !reducedMotion) {
+      let activeIdx = 0;
+      window.setInterval(() => {
+        faces[activeIdx].classList.add("is-hidden");
+        activeIdx = (activeIdx + 1) % 2;
+        faces[activeIdx].classList.remove("is-hidden");
+      }, 3500);
+    }
+  }
+
+  if (supportBtn && supportModalBackdrop) {
+    const dialog = supportModalBackdrop.querySelector(".support-modal");
+    let lastFocused = null;
+
+    const getFocusable = () => {
+      if (!dialog) return [];
+      return Array.from(dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    };
+
+    const openModal = () => {
+      lastFocused = document.activeElement;
+      supportModalBackdrop.classList.remove("hidden");
+      supportModalBackdrop.setAttribute("aria-hidden", "false");
+      if (supportModalClose) supportModalClose.focus();
+    };
+
+    const closeModal = () => {
+      supportModalBackdrop.classList.add("hidden");
+      supportModalBackdrop.setAttribute("aria-hidden", "true");
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+    };
+
+    supportBtn.addEventListener("click", openModal);
+
+    if (supportModalClose) {
+      supportModalClose.addEventListener("click", closeModal);
+    }
+
+    supportModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === supportModalBackdrop) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (supportModalBackdrop.classList.contains("hidden")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusable = getFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
 })();
