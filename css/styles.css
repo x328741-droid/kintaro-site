@@ -2537,3 +2537,9 @@ body {
   color: var(--amber);
   text-decoration: underline;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-support {
+    animation: none;
+  }
+}
