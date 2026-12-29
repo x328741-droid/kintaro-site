@@ -766,5 +766,5 @@ window.KINTARO_I18N.en = {
   "support_modal_cta_kofi": "Support on Ko-fi",
   "support_modal_cta_gh": "Follow & Back V2 on GitHub"
   "support_modal_cta_paypal": "Support via PayPal",
-  "support_modal_trust": "Supports PayPal &amp; Card via Ko-fi · or <a href=\"https://paypal.me/kintaroatlas\" target=\"_blank\" rel=\"noopener noreferrer\">direct PayPal ↗</a> · 100% voluntary, zero paywall.",
+  "support_modal_trust": "Supports PayPal &amp; Card via Ko-fi · or <a href=\"https://liberapay.com/kintaroatlas\" target=\"_blank\" rel=\"noopener noreferrer\">Liberapay (0% fee) ↗</a> · 100% voluntary, zero paywall.",
 };
