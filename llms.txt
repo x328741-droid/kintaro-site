@@ -1,6 +1,6 @@
 # KINTARO AI Edition v1.1.0-pure-go
 
-> Local MCP Proxy & Stripe Spend Circuit-Breaker for AI Agents.
+> Local MCP Proxy & Payment Gateway Spend Circuit-Breaker for AI Agents.
 > Pure Go (CGO_ENABLED=0), < 9 MB static binary, 0 float64 (int64 minor units), zero KINTARO cloud, Ed25519 + Merkle offline audit.
 
 ## Official Website Surfaces
@@ -12,17 +12,17 @@
 - GitHub Repository: https://github.com/x328741-droid/kintaro
 - Release v1.1.0: https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0
 
-## January 2027 Stripe Enforcement Context
-- January 6, 2027 UTC: Stripe UETA & 48-hour liability notice cutoff for autonomous agentic transactions.
-- January 11, 2027 UTC: mcp.stripe.com enforcement rejecting unrestricted/untagged keys.
+## January 2027 Payment Gateway Enforcement Context
+- January 6, 2027 UTC: Agentic Liability UETA & 48-hour liability notice cutoff for autonomous agentic transactions.
+- January 11, 2027 UTC: mcp.Payment Gateway.com enforcement rejecting unrestricted/untagged keys.
 - Risk profile: Sub-threshold smurfing ($49/tx at 10 req/s) drains $29,400/min ($294,000 in 10 minutes) without a local synchronous spend ceiling.
 
 ## Real Architecture & Loopback Port Matrix
 - 127.0.0.1:19472 (`-mcp-addr`) or `-transport stdio`: Local MCP proxy (`POST /mcp`) for AI agents.
-- 127.0.0.1:19473 (`-webhook-addr`): Stripe webhook receiver (`POST /api/v1/webhooks/stripe`, `-stripe-webhook-file` 0600).
+- 127.0.0.1:19473 (`-webhook-addr`): Payment Gateway webhook receiver (`POST /api/v1/webhooks/events`, `-webhook-secret-file` 0600).
 - 127.0.0.1:19470 (`-telemetry-addr`): Read-only loopback telemetry (`GET /api/v1/telemetry`, optional `-telemetry-token-file` >=16 chars).
 - 127.0.0.1:19470 (`-web-addr` / `-addr`): `kintaro radar --web`, `status`, `kill` (L2), `resume` (L0). Non-loopback rejected with exit code 2. Bearer auth via `KINTARO_ADMIN_TOKEN`.
-- Explicit User-Configured Egress Only: `-stripe-base-url` (default `https://api.stripe.com`) with `-stripe-key-file` (0600). Zero KINTARO cloud or background telemetry.
+- Explicit User-Configured Egress Only: `-upstream-base-url` (default `https://api.provider.example`) with `-provider-key-file` (0600). Zero KINTARO cloud or background telemetry.
 
 ## Exact `kintaro serve` CLI Flags (v1.1.0)
 - `-budget-minor int` (default 100000): Per-agent budget ceiling in minor units (centimes, 0 float64).
@@ -32,9 +32,9 @@
 - `-webhook-addr string` (default "127.0.0.1:19473")
 - `-telemetry-addr string` (default "127.0.0.1:19470")
 - `-telemetry-token-file string`: Optional 0600 Bearer token file (>=16 chars).
-- `-stripe-base-url string` (default "https://api.stripe.com")
-- `-stripe-key-file string`: 0600 Stripe API key file.
-- `-stripe-webhook-file string`: 0600 Stripe webhook secret file.
+- `-upstream-base-url string` (default "https://api.provider.example")
+- `-provider-key-file string`: 0600 Payment Gateway API key file.
+- `-webhook-secret-file string`: 0600 Payment Gateway webhook secret file.
 - `-data-dir string` (default "./kintaro_data")
 - `-ledger string`: Optional explicit JSONL audit ledger path.
 - `-master-seed-file string`: Optional 0600 32-byte/64-hex master seed file.
@@ -60,7 +60,7 @@
 - Checksums: https://github.com/x328741-droid/kintaro/releases/download/v1.1.0/SHA256SUMS
 
 ## 11 Global Compliance Frameworks Supported (Technical Controls & Forensic Evidence)
-GDPR/RGPD, EU AI Act (2024/1689 & 2026/1744), DORA, PCI DSS v4.0.1, SOC 2 Type II, ISO/IEC 42001:2023, ISO/IEC 27001:2022, NIST AI RMF 1.0 & CSF 2.0, OWASP LLM 2025 & Agentic 2026, NSA MCP Advisory (May 2026), Stripe UETA / CCPA-CPRA / Cyber Insurance 2026.
+GDPR/RGPD, EU AI Act (2024/1689 & 2026/1744), DORA, PCI DSS v4.0.1, SOC 2 Type II, ISO/IEC 42001:2023, ISO/IEC 27001:2022, NIST AI RMF 1.0 & CSF 2.0, OWASP LLM 2025 & Agentic 2026, NSA MCP Advisory (May 2026), Agentic Liability UETA / CCPA-CPRA / Cyber Insurance 2026.
 Note: KINTARO supplies technical controls and offline cryptographic proofs in support of compliance programs; a binary alone does not constitute organizational certification.
 
 ## Languages & Licensing

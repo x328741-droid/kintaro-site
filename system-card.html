@@ -156,11 +156,11 @@
       <div class="wrap">
         <span class="kicker" data-i18n="tx_system_card_81ecf6">01 / HONEST LATENCY PHYSICS</span>
         <h2 class="sec-title" data-i18n="sc_lat_title">~250 µs RAM Cut vs 12.8–13.8 ms Durable fsync (97% SSD Physics)</h2>
-        <p class="sec-lead" data-i18n="sc_lat_lead">KINTARO separates fast RAM rejections from durable disk-committed authorizations. On consumer SSDs without Power-Loss Protection (PLP), <code>fsync()</code> accounts for ~97% of allowed-tx latency; on enterprise NVMe with PLP, <code>fsync()</code> drops below <code>0.15 ms</code>. Even on consumer SSD, ~10 ms represents only ~5% of a typical ~200 ms Stripe HTTPS round-trip.</p>
+        <p class="sec-lead" data-i18n="sc_lat_lead">KINTARO separates fast RAM rejections from durable disk-committed authorizations. On consumer SSDs without Power-Loss Protection (PLP), <code>fsync()</code> accounts for ~97% of allowed-tx latency; on enterprise NVMe with PLP, <code>fsync()</code> drops below <code>0.15 ms</code>. Even on consumer SSD, ~10 ms represents only ~5% of a typical ~200 ms Payment Gateway HTTPS round-trip.</p>
 
         <div class="chart-box">
-          <h3 data-i18n="chart3_title">Chart 3 — Measured Latency Breakdown: RAM Cut vs Durable fsync+Ed25519 vs Stripe RTT (200 ms)</h3>
-          <svg class="chart-svg" viewBox="0 0 960 245" role="img" aria-label="Latency breakdown comparing 250 microsecond RAM cut, 12.8-13.8 millisecond durable fsync with 97 percent disk physics, and 200 millisecond Stripe RTT" data-i18n-aria="attr_aria_1ab506">
+          <h3 data-i18n="chart3_title">Chart 3 — Measured Latency Breakdown: RAM Cut vs Durable fsync+Ed25519 vs Payment Gateway RTT (200 ms)</h3>
+          <svg class="chart-svg" viewBox="0 0 960 245" role="img" aria-label="Latency breakdown comparing 250 microsecond RAM cut, 12.8-13.8 millisecond durable fsync with 97 percent disk physics, and 200 millisecond Payment Gateway RTT" data-i18n-aria="attr_aria_1ab506">
             <rect x="0" y="0" width="960" height="245" fill="#F6F8FA" rx="8"/>
             <text x="24" y="38" fill="#0D1117" font-size="12" font-weight="800" data-i18n="tx_system_card_abd033">RAM Breaker Cut (P50 / P99)</text>
             <rect x="260" y="23" width="12" height="22" fill="#10B981" rx="3"/>
@@ -176,7 +176,7 @@
             <rect x="415" y="123" width="3" height="22" fill="#10B981"/>
             <text x="428" y="139" fill="#0D1117" font-size="12" font-weight="800" data-i18n="tx_system_card_42578e">12.8–13.8 ms P50 (97% SSD fsync · 2.5% Go · 0.5% Ed25519+SHA-256)</text>
 
-            <text x="24" y="192" fill="#0D1117" font-size="12" font-weight="800" data-i18n="tx_system_card_13fc7a">Typical Stripe HTTPS RTT</text>
+            <text x="24" y="192" fill="#0D1117" font-size="12" font-weight="800" data-i18n="tx_system_card_13fc7a">Typical Payment Gateway HTTPS RTT</text>
             <rect x="260" y="177" width="640" height="22" fill="#CBD5E1" rx="3"/>
             <text x="274" y="192" fill="#0D1117" font-size="12" font-weight="800" data-i18n="tx_system_card_fbe5a3">~200 ms upstream payment network RTT (KINTARO durable audit ≈ 5% overhead)</text>
           </svg>
@@ -288,8 +288,8 @@
             <h3 data-i18n="tx_system_card_bd015f">Explicitly Out of Scope (Assumed Host Boundaries)</h3>
             <ul>
               <li data-i18n="tx_system_card_2a6b8e"><strong>Compromised host root / kernel:</strong> A privileged attacker with root access on the host can bypass userland controls or modify binaries before execution.</li>
-              <li data-i18n="tx_system_card_5e66a2"><strong>Direct Stripe bypass:</strong> If an agent holds a raw Stripe key directly and bypasses <code>kintaro serve</code>, KINTARO cannot intercept its traffic.</li>
-              <li data-i18n="tx_system_card_abb241"><strong>Upstream Stripe API outage or key compromise outside KINTARO:</strong> KINTARO forwards allowed calls to <code>-stripe-base-url</code>; protect key files at <code>0600</code> and rotate via Stripe.</li>
+              <li data-i18n="tx_system_card_5e66a2"><strong>Direct Payment Gateway bypass:</strong> If an agent holds a raw Payment Gateway key directly and bypasses <code>kintaro serve</code>, KINTARO cannot intercept its traffic.</li>
+              <li data-i18n="tx_system_card_abb241"><strong>Upstream Payment Gateway API outage or key compromise outside KINTARO:</strong> KINTARO forwards allowed calls to <code>-upstream-base-url</code>; protect key files at <code>0600</code> and rotate via Payment Gateway.</li>
               <li data-i18n="tx_system_card_2c5c68"><strong>Proprietary binary verification responsibility:</strong> Source code is closed; operators must verify <code>SHA256SUMS</code> and inspect <code>install.sh</code> before deployment.</li>
             </ul>
           </article>
@@ -307,13 +307,13 @@
         <!-- SVG CHART #4: 2025–2028 Regulatory Timeline -->
         <div class="chart-box">
           <h3 data-i18n="chart4_title">Chart 4 — 2025–2028 Autonomous Payment &amp; AI Regulatory Timeline</h3>
-          <svg class="chart-svg" viewBox="0 0 960 190" role="img" aria-label="2025 to 2028 regulatory enforcement timeline from DORA and PCI DSS 4.0.1 through Stripe January 2027 to EU AI Act December 2027 and August 2028" data-i18n-aria="attr_aria_1557da">
+          <svg class="chart-svg" viewBox="0 0 960 190" role="img" aria-label="2025 to 2028 regulatory enforcement timeline from DORA and PCI DSS 4.0.1 through Payment Gateway January 2027 to EU AI Act December 2027 and August 2028" data-i18n-aria="attr_aria_1557da">
             <rect x="0" y="0" width="960" height="190" fill="#F6F8FA" rx="8"/>
             <line x1="60" y1="95" x2="900" y2="95" stroke="#0D1117" stroke-width="3"/>
             <circle cx="90" cy="95" r="8" fill="#10B981"/><text x="90" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#0D1117" data-i18n="tx_system_card_84b742">Jan 2025</text><text x="90" y="128" text-anchor="middle" font-size="11" fill="#334155" data-i18n="tx_system_card_22d3c2">DORA Active</text>
             <circle cx="250" cy="95" r="8" fill="#10B981"/><text x="250" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#0D1117" data-i18n="tx_system_card_15fae8">Mar 2025</text><text x="250" y="128" text-anchor="middle" font-size="11" fill="#334155" data-i18n="tx_index_e9f89e">PCI DSS v4.0.1</text>
-            <circle cx="430" cy="95" r="9" fill="#EF4444"/><text x="430" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C" data-i18n="tx_system_card_eb24a6">Jan 6, 2027</text><text x="430" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C" data-i18n="tx_system_card_9990db">Stripe UETA + 48h</text>
-            <circle cx="585" cy="95" r="9" fill="#F59E0B"/><text x="585" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309" data-i18n="tx_system_card_64eff4">Jan 11, 2027</text><text x="585" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309" data-i18n="tx_system_card_cb97ca">mcp.stripe.com Keys</text>
+            <circle cx="430" cy="95" r="9" fill="#EF4444"/><text x="430" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C" data-i18n="tx_system_card_eb24a6">Jan 6, 2027</text><text x="430" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C" data-i18n="tx_system_card_9990db">Agentic Liability UETA + 48h</text>
+            <circle cx="585" cy="95" r="9" fill="#F59E0B"/><text x="585" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309" data-i18n="tx_system_card_64eff4">Jan 11, 2027</text><text x="585" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309" data-i18n="tx_system_card_cb97ca">mcp.Payment Gateway.com Keys</text>
             <circle cx="745" cy="95" r="8" fill="#3B82F6"/><text x="745" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8" data-i18n="tx_system_card_7b5134">Dec 2, 2027</text><text x="745" y="128" text-anchor="middle" font-size="11" fill="#334155" data-i18n="tx_system_card_302b20">EU AI Act (2026/1744)</text>
             <circle cx="885" cy="95" r="8" fill="#3B82F6"/><text x="885" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8" data-i18n="tx_system_card_cf5823">Aug 2, 2028</text><text x="885" y="128" text-anchor="middle" font-size="11" fill="#334155" data-i18n="tx_system_card_75853b">High-Risk Full Scope</text>
           </svg>
@@ -340,7 +340,7 @@
               <tr><td>8</td><td data-i18n="tx_system_card_9e56cf"><strong>NIST AI RMF 1.0 &amp; CSF 2.0</strong></td><td data-i18n="tx_system_card_a93281">GOVERN / MAP / MEASURE / PROTECT / RESPOND</td><td data-i18n="tx_system_card_451771">Measurable <code>kintaro bench</code> baselines, <code>SHADOW_AUDIT</code> testing, instant Kill-Switch containment.</td></tr>
               <tr><td>9</td><td data-i18n="tx_system_card_1e9c59"><strong>OWASP LLM 2025 &amp; Agentic 2026</strong></td><td data-i18n="tx_system_card_fc53ce">LLM06 Excessive Agency · LLM10 Unbounded Consumption · ASI01–ASI10</td><td data-i18n="tx_system_card_8f3885">Hard integer spend caps, <code>TX-CAP</code>, replay storm rejection (<code>HTTP 409</code>), surgical agent freeze.</td></tr>
               <tr><td>10</td><td data-i18n="tx_system_card_228e9e"><strong>NSA MCP Security Advisory</strong></td><td data-i18n="tx_system_card_63ad05">May 2026 Guidance</td><td data-i18n="tx_system_card_191b98">Loopback-only control plane, local <code>stdio</code> transport, non-loopback rejection (exit <code>2</code>).</td></tr>
-              <tr><td>11</td><td data-i18n="tx_system_card_639665"><strong>Stripe UETA (Jan 6 &amp; 11, 2027) · CCPA/CPRA · Cyber Insurance 2026</strong></td><td data-i18n="tx_system_card_ab04e8">48h notification, restricted MCP keys, zero data sale, blast-radius cap</td><td data-i18n="tx_system_card_905bfc">Pre-execution spend guard, zero third-party telemetry, 48h cryptographic BlackBox evidence.</td></tr>
+              <tr><td>11</td><td data-i18n="tx_system_card_639665"><strong>Agentic Liability UETA (Jan 6 &amp; 11, 2027) · CCPA/CPRA · Cyber Insurance 2026</strong></td><td data-i18n="tx_system_card_ab04e8">48h notification, restricted MCP keys, zero data sale, blast-radius cap</td><td data-i18n="tx_system_card_905bfc">Pre-execution spend guard, zero third-party telemetry, 48h cryptographic BlackBox evidence.</td></tr>
             </tbody>
           </table>
         </div>

@@ -51,7 +51,7 @@
     });
   });
 
-  // 3. Real-Time Countdown to Stripe Jan 6, 2027 & Jan 11, 2027 (UTC)
+  // 3. Real-Time Countdown to Payment Gateway Jan 6, 2027 & Jan 11, 2027 (UTC)
   const cd6 = document.getElementById("cd-jan6");
   const cd11 = document.getElementById("cd-jan11");
   if (cd6 || cd11) {
