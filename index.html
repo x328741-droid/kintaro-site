@@ -550,8 +550,8 @@ kintaro verify ./kintaro_data/ledger.jsonl</pre>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:2rem;">
           <div class="chart-box">
             <h3>Schematic A — Execution Pipeline &amp; Trust Boundary</h3>
-            <div class="uml-card" role="region" aria-label="Execution Pipeline and Loopback Trust Boundary">
-              <svg class="uml-svg" viewBox="0 0 640 276" width="640" height="276" role="img" aria-label="UML Execution Pipeline and Loopback 127.0.0.1 Trust Boundary">
+            <div class="arch-stage" id="arch-stage-a" role="region" aria-label="Execution Pipeline and Loopback Trust Boundary">
+              <svg class="arch-svg" viewBox="0 0 1120 445" aria-hidden="false">
                 <defs>
                   <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
@@ -568,7 +568,7 @@ kintaro verify ./kintaro_data/ledger.jsonl</pre>
                 </defs>
 
                 <!-- Loopback Trust Boundary -->
-                <rect class="arch-node-loop" x="8" y="8" width="468" height="260" rx="12" fill="#06090F" fill-opacity="0.6"/>
+                <rect class="arch-node-loop" x="8" y="8" width="468" height="260" rx="12"/>
                 <text class="arch-txt-amber" x="20" y="27">TRUST BOUNDARY · LOOPBACK 127.0.0.1</text>
 
                 <!-- Wires -->
@@ -580,10 +580,10 @@ kintaro verify ./kintaro_data/ledger.jsonl</pre>
                 <path class="arch-wire arch-wire-loop" d="M 464 98 L 500 98" marker-end="url(#arrow-amber)"/>
 
                 <!-- Animated Packets -->
-                <circle class="pkt pkt-green uml-pkt-a1"/>
-                <circle class="pkt pkt-green uml-pkt-a2"/>
-                <circle class="pkt pkt-red uml-pkt-adrop"/>
-                <circle class="pkt pkt-amber uml-pkt-aegress"/>
+                <circle class="pkt pkt-green pkt-path-ok1"/>
+                <circle class="pkt pkt-green pkt-path-ok2"/>
+                <circle class="pkt pkt-red pkt-path-rogue"/>
+                <circle class="pkt pkt-amber pkt-path-radar"/>
 
                 <!-- Left: Agents -->
                 <rect class="arch-node-box" x="20" y="44" width="136" height="42" rx="10"/>
@@ -651,8 +651,8 @@ kintaro verify ./kintaro_data/ledger.jsonl</pre>
           </div>
           <div class="chart-box">
             <h3>Schematic B — Provider-Agnostic Topology</h3>
-            <div class="uml-card" role="region" aria-label="Provider-Agnostic Gateway Topology">
-              <svg class="uml-svg" viewBox="0 0 640 210" width="640" height="210" role="img" aria-label="UML Provider-Agnostic Gateway Topology">
+            <div class="arch-stage" id="arch-stage-b" role="region" aria-label="Provider-Agnostic Gateway Topology">
+              <svg class="arch-svg" viewBox="0 0 1120 445" aria-hidden="false">
                 <defs>
                   <marker id="arrow-b-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
@@ -669,8 +669,8 @@ kintaro verify ./kintaro_data/ledger.jsonl</pre>
                 <path class="arch-wire arch-wire-loop" d="M 414 101 L 474 101" marker-end="url(#arrow-b-amber)"/>
 
                 <!-- Animated Packets -->
-                <circle class="pkt pkt-green uml-pkt-b1"/>
-                <circle class="pkt pkt-amber uml-pkt-b2"/>
+                <circle class="pkt pkt-green pkt-path-ok2"/>
+                <circle class="pkt pkt-amber pkt-path-ledger"/>
 
                 <!-- Left: 3 Inputs -->
                 <rect class="arch-node-box" x="16" y="20" width="176" height="42" rx="10"/>
@@ -693,11 +693,6 @@ kintaro verify ./kintaro_data/ledger.jsonl</pre>
 
                 <text class="arch-txt-amber" x="444" y="92" text-anchor="middle">allowlist</text>
               </svg>
-              <div class="uml-legend">
-                <span>──▶ Allowed Flow</span>
-                <span>- -▶ Fail-Closed / Boundary</span>
-                <span>127.0.0.1 Loopback Isolation</span>
-              </div>
             </div>
           </div>
         </div>
