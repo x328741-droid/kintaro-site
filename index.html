@@ -550,64 +550,144 @@ kintaro verify ./kintaro_data/ledger.jsonl</pre>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:2rem;">
           <div class="chart-box">
             <h3>Schematic A — Execution Pipeline &amp; Trust Boundary</h3>
-            <div class="trust-boundary" role="region" aria-label="Execution Pipeline and Loopback Trust Boundary">
-              <div class="trust-boundary-label">TRUST BOUNDARY · LOOPBACK 127.0.0.1</div>
-              <div class="trust-pipeline-grid">
-                <div class="pipeline-node">
-                  <span class="pipeline-node-tag">Ingress</span>
-                  <strong class="pipeline-node-title">Caller / Agent</strong>
-                  <span class="pipeline-node-meta">stdio / HTTP</span>
-                </div>
-                <div class="pipeline-node">
-                  <span class="pipeline-node-tag">Proxy</span>
-                  <strong class="pipeline-node-title">Gateway :19472</strong>
-                  <span class="pipeline-node-meta">Zero TLS MITM</span>
-                </div>
-                <div class="pipeline-node">
-                  <span class="pipeline-node-tag">Hot Path</span>
-                  <strong class="pipeline-node-title">RAM int64</strong>
-                  <span class="pipeline-node-meta">113 µs P50</span>
-                </div>
-                <div class="pipeline-node pipeline-node-wan">
-                  <span class="pipeline-node-tag">Egress</span>
-                  <strong class="pipeline-node-title">UNTRUSTED WAN</strong>
-                  <span class="pipeline-node-meta">Upstream HTTPS</span>
-                </div>
+            <div class="uml-card" role="region" aria-label="Execution Pipeline and Loopback Trust Boundary">
+              <svg class="uml-svg" viewBox="0 0 640 276" width="640" height="276" role="img" aria-label="UML Execution Pipeline and Loopback 127.0.0.1 Trust Boundary">
+                <defs>
+                  <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+                  </marker>
+                  <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+                  </marker>
+                  <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+                  </marker>
+                  <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+                  </marker>
+                </defs>
+
+                <!-- Loopback Trust Boundary -->
+                <rect x="8" y="8" width="468" height="260" rx="10" fill="#06090F" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="5 4"/>
+                <text x="20" y="27" fill="#94A3B8" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.5">TRUST BOUNDARY · LOOPBACK 127.0.0.1</text>
+
+                <!-- Left: Agents -->
+                <rect x="20" y="44" width="136" height="38" rx="6" fill="#161B22" stroke="rgba(255,255,255,0.14)"/>
+                <text x="88" y="61" text-anchor="middle" fill="#F0F6FC" font-size="10.5" font-weight="600">agent-billing-ok</text>
+                <text x="88" y="75" text-anchor="middle" fill="#10B981" font-size="9" font-family="ui-monospace, monospace">ACTIVE · int64</text>
+
+                <rect x="20" y="94" width="136" height="38" rx="6" fill="#161B22" stroke="rgba(255,255,255,0.14)"/>
+                <text x="88" y="111" text-anchor="middle" fill="#F0F6FC" font-size="10.5" font-weight="600">agent-support-ok</text>
+                <text x="88" y="125" text-anchor="middle" fill="#10B981" font-size="9" font-family="ui-monospace, monospace">ACTIVE · int64</text>
+
+                <rect x="20" y="156" width="136" height="42" rx="6" fill="rgba(239,68,68,0.08)" stroke="rgba(239,68,68,0.5)"/>
+                <text x="88" y="174" text-anchor="middle" fill="#F0F6FC" font-size="10.5" font-weight="600">rogue-agent-alpha</text>
+                <text x="88" y="189" text-anchor="middle" fill="#EF4444" font-size="9" font-family="ui-monospace, monospace">FAIL-CLOSED DROP</text>
+
+                <!-- Center: KINTARO SHIELD -->
+                <rect x="202" y="62" width="140" height="72" rx="8" fill="rgba(245,158,11,0.08)" stroke="#F59E0B" stroke-width="1.2"/>
+                <text x="272" y="82" text-anchor="middle" fill="#F59E0B" font-size="9.5" font-weight="700" letter-spacing="0.5">KINTARO SHIELD</text>
+                <text x="272" y="99" text-anchor="middle" fill="#F0F6FC" font-size="10" font-family="ui-monospace, monospace">127.0.0.1:19472/mcp</text>
+                <text x="272" y="115" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="ui-monospace, monospace">RAM int64 · 113 µs P50</text>
+                <text x="272" y="127" text-anchor="middle" fill="#94A3B8" font-size="8.5">Zero TLS MITM</text>
+
+                <!-- Bottom inside boundary: Ledger -->
+                <rect x="196" y="198" width="152" height="48" rx="6" fill="#161B22" stroke="rgba(255,255,255,0.14)"/>
+                <text x="272" y="216" text-anchor="middle" fill="#F0F6FC" font-size="10" font-weight="600">ledger.jsonl</text>
+                <text x="272" y="230" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="ui-monospace, monospace">Ed25519 + fsync</text>
+                <text x="272" y="241" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-family="ui-monospace, monospace">12.8–13.8 ms SATA</text>
+
+                <!-- Right inside boundary: Configured Egress -->
+                <rect x="372" y="77" width="92" height="42" rx="6" fill="#161B22" stroke="rgba(255,255,255,0.14)"/>
+                <text x="418" y="95" text-anchor="middle" fill="#F0F6FC" font-size="9.5" font-weight="600">Configured Egress</text>
+                <text x="418" y="109" text-anchor="middle" fill="#F59E0B" font-size="9" font-family="ui-monospace, monospace">:19473</text>
+
+                <!-- Outside boundary: UNTRUSTED WAN -->
+                <rect x="502" y="72" width="128" height="52" rx="8" fill="#06090F" stroke="rgba(239,68,68,0.45)" stroke-dasharray="4 3"/>
+                <text x="566" y="94" text-anchor="middle" fill="#EF4444" font-size="10" font-weight="700">UNTRUSTED WAN</text>
+                <text x="566" y="110" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="ui-monospace, monospace">Upstream HTTPS</text>
+
+                <!-- Connectors -->
+                <path d="M 156 63 L 200 84" fill="none" stroke="#10B981" stroke-width="1.3" marker-end="url(#arrow-emerald)"/>
+                <path d="M 156 113 L 200 105" fill="none" stroke="#10B981" stroke-width="1.3" marker-end="url(#arrow-emerald)"/>
+                <path d="M 156 177 L 184 177 L 184 122 L 200 122" fill="none" stroke="#EF4444" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arrow-crimson)"/>
+                <text x="172" y="212" text-anchor="middle" fill="#EF4444" font-size="8.5" font-family="ui-monospace, monospace">HTTP 409/503</text>
+
+                <path d="M 272 134 L 272 196" fill="none" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+                <text x="314" y="168" fill="#94A3B8" font-size="8.5" font-family="ui-monospace, monospace">append + fsync</text>
+
+                <path class="uml-flow-line" d="M 342 98 L 370 98" fill="none" stroke="#F59E0B" stroke-width="1.4" marker-end="url(#arrow-amber)"/>
+                <path class="uml-flow-line" d="M 464 98 L 500 98" fill="none" stroke="#F59E0B" stroke-width="1.4" marker-end="url(#arrow-amber)"/>
+              </svg>
+
+              <div class="shield-control-bar">
+                Loopback Control Plane :19470 · Loopback Only · Zero KINTARO Cloud
               </div>
-              <div class="trust-commit-bar">
-                <span>Ed25519 + fsync</span>
-                <code>12.8–13.8 ms SATA</code>
+
+              <div class="shield-steps-grid">
+                <div class="shield-step">
+                  <span class="shield-step-num">1</span>
+                  <span class="shield-step-text">Ingress :19472</span>
+                </div>
+                <div class="shield-step">
+                  <span class="shield-step-num">2</span>
+                  <span class="shield-step-text">RAM int64 (113 µs P50)</span>
+                </div>
+                <div class="shield-step">
+                  <span class="shield-step-num">3</span>
+                  <span class="shield-step-text">Ed25519 + fsync</span>
+                </div>
+                <div class="shield-step">
+                  <span class="shield-step-num">4</span>
+                  <span class="shield-step-text">Radar :19470</span>
+                </div>
               </div>
             </div>
           </div>
           <div class="chart-box">
             <h3>Schematic B — Provider-Agnostic Topology</h3>
-            <div class="shield-arch-card" role="region" aria-label="Provider-Agnostic Gateway Topology">
-              <div class="shield-arch-grid">
-                <div class="shield-col">
-                  <div class="shield-node">
-                    <span class="shield-node-title">General HTTP / API</span>
-                  </div>
-                  <div class="shield-node">
-                    <span class="shield-node-title">Any Provider-Agnostic Gateway</span>
-                  </div>
-                  <div class="shield-node">
-                    <span class="shield-node-title">AI Agents / MCP Tools</span>
-                  </div>
-                </div>
+            <div class="uml-card" role="region" aria-label="Provider-Agnostic Gateway Topology">
+              <svg class="uml-svg" viewBox="0 0 640 210" width="640" height="210" role="img" aria-label="UML Provider-Agnostic Gateway Topology">
+                <defs>
+                  <marker id="arrow-b-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+                  </marker>
+                  <marker id="arrow-b-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+                  </marker>
+                </defs>
 
-                <div class="shield-col shield-col-center">
-                  <div class="shield-core">
-                    <strong class="shield-core-title">KINTARO :19472</strong>
-                    <span class="shield-core-meta">Radar :19470 · Events :19473</span>
-                  </div>
-                </div>
+                <!-- Left: 3 Inputs -->
+                <rect x="16" y="20" width="176" height="42" rx="6" fill="#161B22" stroke="rgba(255,255,255,0.14)"/>
+                <text x="104" y="45" text-anchor="middle" fill="#F0F6FC" font-size="10.5" font-weight="600">General HTTP / API</text>
 
-                <div class="shield-col">
-                  <div class="shield-node">
-                    <span class="shield-node-title">Explicit Egress</span>
-                  </div>
-                </div>
+                <rect x="16" y="80" width="176" height="42" rx="6" fill="#161B22" stroke="rgba(255,255,255,0.14)"/>
+                <text x="104" y="105" text-anchor="middle" fill="#F0F6FC" font-size="10.5" font-weight="600">Any Provider-Agnostic Gateway</text>
+
+                <rect x="16" y="140" width="176" height="42" rx="6" fill="#161B22" stroke="rgba(255,255,255,0.14)"/>
+                <text x="104" y="165" text-anchor="middle" fill="#F0F6FC" font-size="10.5" font-weight="600">AI Agents / MCP Tools</text>
+
+                <!-- Center: KINTARO -->
+                <rect x="242" y="64" width="172" height="74" rx="8" fill="rgba(245,158,11,0.08)" stroke="#F59E0B" stroke-width="1.2"/>
+                <text x="328" y="94" text-anchor="middle" fill="#F0F6FC" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">KINTARO :19472</text>
+                <text x="328" y="114" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="ui-monospace, monospace">Radar :19470 · Events :19473</text>
+
+                <!-- Right: Explicit Egress -->
+                <rect x="476" y="78" width="146" height="46" rx="6" fill="#161B22" stroke="rgba(255,255,255,0.14)"/>
+                <text x="549" y="105" text-anchor="middle" fill="#F0F6FC" font-size="10.5" font-weight="600">Explicit Egress</text>
+
+                <!-- Connectors -->
+                <path d="M 192 41 L 240 84" fill="none" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arrow-b-muted)"/>
+                <path d="M 192 101 L 240 101" fill="none" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arrow-b-muted)"/>
+                <path d="M 192 161 L 240 118" fill="none" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arrow-b-muted)"/>
+
+                <path class="uml-flow-line" d="M 414 101 L 474 101" fill="none" stroke="#F59E0B" stroke-width="1.4" marker-end="url(#arrow-b-amber)"/>
+                <text x="444" y="92" text-anchor="middle" fill="#F59E0B" font-size="8.5" font-family="ui-monospace, monospace">allowlist</text>
+              </svg>
+              <div class="uml-legend">
+                <span>──▶ Allowed Flow</span>
+                <span>- -▶ Fail-Closed / Boundary</span>
+                <span>127.0.0.1 Loopback Isolation</span>
               </div>
             </div>
           </div>

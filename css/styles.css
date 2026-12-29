@@ -2543,3 +2543,47 @@ body {
     animation: none;
   }
 }
+
+.uml-card {
+  background: var(--dark-deep);
+  border: 1px solid var(--dark-border);
+  border-radius: 12px;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.uml-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.uml-flow-line {
+  stroke-dasharray: 6 4;
+  animation: uml-flow 1.8s linear infinite;
+}
+
+@keyframes uml-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.uml-legend {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--dark-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-family: var(--mono);
+  color: var(--dark-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uml-flow-line {
+    animation: none;
+  }
+}
