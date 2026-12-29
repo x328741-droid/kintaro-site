@@ -167,7 +167,7 @@
         <div class="docs-content">
           <section id="quickstart">
             <h2 data-i18n="doc_s1">1. Quickstart in 60 Seconds</h2>
-            <p data-i18n="tx_docs_a112fa">Inspect the installer, install v1.1.0 with automatic SHA-256 check, run the offline simulation, and benchmark your disk:</p>
+            <p data-i18n="tx_docs_a112fa">Inspect the installer, install v1.1.0 with automatic SHA-256 check, run the offline execution, and benchmark your disk:</p>
             <div class="code-copy-box">
               <code id="doc-qs">curl -fsSL https://raw.githubusercontent.com/x328741-droid/kintaro/main/install.sh -o install.sh &amp;&amp; less install.sh &amp;&amp; sh install.sh &amp;&amp; kintaro demo -plain -out-ledger ledger.jsonl &amp;&amp; kintaro verify -mode full-audit ledger.jsonl</code>
               <button type="button" class="copy-mini" data-copy="doc-qs" data-i18n="copy">Copy</button>
@@ -239,7 +239,7 @@
               <table class="data-table">
                 <thead><tr><th data-i18n="tx_docs_ee97be">Command</th><th data-i18n="tx_docs_3adbdb">Category</th><th data-i18n="tx_docs_d987d5">Exact Purpose</th></tr></thead>
                 <tbody>
-                  <tr><td><code>kintaro demo</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_9bcf1e">Autonomous shield simulation, replay/tamper self-checks, optional <code>-out-ledger</code></td></tr>
+                  <tr><td><code>kintaro demo</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_9bcf1e">Autonomous shield execution, replay/tamper self-checks, optional <code>-out-ledger</code></td></tr>
                   <tr><td><code>kintaro serve</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_915d31">Start local MCP proxy (<code>http</code>/<code>stdio</code>), Stripe webhooks &amp; telemetry</td></tr>
                   <tr><td><code>kintaro radar [--web]</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_a2ea64">ANSI terminal cockpit or embedded loopback web UI (<code>127.0.0.1:19470</code>)</td></tr>
                   <tr><td><code>kintaro verify &lt;file&gt;</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_c935aa">Offline ledger audit (<code>fail-fast</code> | <code>full-audit</code>, <code>-require-ed25519</code>, exit <code>0/1/2</code>)</td></tr>

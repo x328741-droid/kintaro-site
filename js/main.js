@@ -81,7 +81,7 @@
   if (lensTabs.length && lensOut) {
     const LENS_CFG = {
       dev: { bodyKey: "lens_dev_body", ctaKey: "lens_dev_cta", href: "#serve-studio" },
-      cto: { bodyKey: "lens_cto_body", ctaKey: "lens_cto_cta", href: "#simulator" },
+      cto: { bodyKey: "lens_cto_body", ctaKey: "lens_cto_cta", href: "#execution-architecture" },
       dpo: { bodyKey: "lens_dpo_body", ctaKey: "lens_dpo_cta", href: "./system-card.html#compliance-matrix" },
       yt: { bodyKey: "lens_yt_body", ctaKey: "lens_yt_cta", href: "#video-proofs" }
     };
