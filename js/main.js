@@ -297,6 +297,7 @@
   // Animated Support Button flip + Transparency & Support Modal
   const supportBtn = document.getElementById("nav-support-btn");
   const supportModalBackdrop = document.getElementById("support-modal-backdrop");
+  document.getElementById("hw-support-modal-btn")?.addEventListener("click", () => supportBtn?.click());
   const supportModalClose = document.getElementById("support-modal-close");
 
   if (supportBtn) {
