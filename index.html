@@ -551,148 +551,13 @@ kintaro verify ./kintaro_data/ledger.jsonl</pre>
           <div class="chart-box">
             <h3>Schematic A — Execution Pipeline &amp; Trust Boundary</h3>
             <div class="arch-stage" id="arch-stage-a" role="region" aria-label="Execution Pipeline and Loopback Trust Boundary">
-              <svg class="arch-svg" viewBox="0 0 1120 445" aria-hidden="false">
-                <defs>
-                  <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
-                  </marker>
-                  <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
-                  </marker>
-                  <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
-                  </marker>
-                  <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
-                  </marker>
-                </defs>
-
-                <!-- Loopback Trust Boundary -->
-                <rect class="arch-node-loop" x="8" y="8" width="468" height="260" rx="12"/>
-                <text class="arch-txt-amber" x="20" y="27">TRUST BOUNDARY · LOOPBACK 127.0.0.1</text>
-
-                <!-- Wires -->
-                <path class="arch-wire arch-wire-allow" d="M 156 63 C 178 63, 180 84, 200 84" marker-end="url(#arrow-emerald)"/>
-                <path class="arch-wire arch-wire-allow" d="M 156 113 C 178 113, 180 105, 200 105" marker-end="url(#arrow-emerald)"/>
-                <path class="arch-wire arch-wire-block" d="M 156 177 L 184 177 L 184 122 L 200 122" marker-end="url(#arrow-crimson)"/>
-                <path class="arch-wire" d="M 272 134 L 272 196" marker-end="url(#arrow-muted)"/>
-                <path class="arch-wire arch-wire-loop" d="M 342 98 L 370 98" marker-end="url(#arrow-amber)"/>
-                <path class="arch-wire arch-wire-loop" d="M 464 98 L 500 98" marker-end="url(#arrow-amber)"/>
-
-                <!-- Animated Packets -->
-                <circle class="pkt pkt-green pkt-path-ok1"/>
-                <circle class="pkt pkt-green pkt-path-ok2"/>
-                <circle class="pkt pkt-red pkt-path-rogue"/>
-                <circle class="pkt pkt-amber pkt-path-radar"/>
-
-                <!-- Left: Agents -->
-                <rect class="arch-node-box" x="20" y="44" width="136" height="42" rx="10"/>
-                <text class="arch-txt-title" x="88" y="61" text-anchor="middle">agent-billing-ok</text>
-                <text class="arch-txt-green" x="88" y="77" text-anchor="middle">ACTIVE · int64</text>
-
-                <rect class="arch-node-box" x="20" y="96" width="136" height="42" rx="10"/>
-                <text class="arch-txt-title" x="88" y="113" text-anchor="middle">agent-support-ok</text>
-                <text class="arch-txt-green" x="88" y="129" text-anchor="middle">ACTIVE · int64</text>
-
-                <rect class="arch-node-block" x="20" y="156" width="136" height="46" rx="10"/>
-                <text class="arch-txt-title" x="88" y="175" text-anchor="middle">rogue-agent-alpha</text>
-                <text class="arch-txt-red" x="88" y="192" text-anchor="middle">FAIL-CLOSED DROP</text>
-
-                <!-- Center: KINTARO SHIELD -->
-                <rect class="arch-node-core" x="202" y="62" width="140" height="72" rx="10"/>
-                <text class="arch-txt-amber" x="272" y="81" text-anchor="middle">KINTARO SHIELD</text>
-                <text class="arch-txt-title" x="272" y="99" text-anchor="middle">127.0.0.1:19472/mcp</text>
-                <text class="arch-txt-sub" x="272" y="115" text-anchor="middle">RAM int64 · 113 µs P50</text>
-                <text class="arch-txt-sub" x="272" y="128" text-anchor="middle">Zero TLS MITM</text>
-
-                <!-- Bottom inside boundary: Ledger -->
-                <rect class="arch-node-box" x="196" y="198" width="152" height="50" rx="10"/>
-                <text class="arch-txt-title" x="272" y="216" text-anchor="middle">ledger.jsonl</text>
-                <text class="arch-txt-sub" x="272" y="231" text-anchor="middle">Ed25519 + fsync</text>
-                <text class="arch-txt-sub" x="272" y="243" text-anchor="middle">12.8–13.8 ms SATA</text>
-
-                <!-- Right inside boundary: Configured Egress -->
-                <rect class="arch-node-box" x="372" y="77" width="92" height="42" rx="10"/>
-                <text class="arch-txt-title" x="418" y="95" text-anchor="middle">Configured Egress</text>
-                <text class="arch-txt-amber" x="418" y="110" text-anchor="middle">:19473</text>
-
-                <!-- Outside boundary: UNTRUSTED WAN -->
-                <rect class="arch-node-block" x="502" y="72" width="128" height="52" rx="10"/>
-                <text class="arch-txt-red" x="566" y="94" text-anchor="middle">UNTRUSTED WAN</text>
-                <text class="arch-txt-sub" x="566" y="110" text-anchor="middle">Upstream HTTPS</text>
-
-                <text class="arch-txt-red" x="172" y="214" text-anchor="middle">HTTP 409/503</text>
-                <text class="arch-txt-sub" x="314" y="168">append + fsync</text>
-              </svg>
-
-              <div class="shield-control-bar">
-                Loopback Control Plane :19470 · Loopback Only · Zero KINTARO Cloud
-              </div>
-
-              <div class="shield-steps-grid">
-                <div class="shield-step">
-                  <span class="shield-step-num">1</span>
-                  <span class="shield-step-text">Ingress :19472</span>
-                </div>
-                <div class="shield-step">
-                  <span class="shield-step-num">2</span>
-                  <span class="shield-step-text">RAM int64 (113 µs P50)</span>
-                </div>
-                <div class="shield-step">
-                  <span class="shield-step-num">3</span>
-                  <span class="shield-step-text">Ed25519 + fsync</span>
-                </div>
-                <div class="shield-step">
-                  <span class="shield-step-num">4</span>
-                  <span class="shield-step-text">Radar :19470</span>
-                </div>
-              </div>
+              <svg class="arch-svg" viewBox="0 0 640 276" aria-hidden="false"></svg>
             </div>
           </div>
           <div class="chart-box">
             <h3>Schematic B — Provider-Agnostic Topology</h3>
             <div class="arch-stage" id="arch-stage-b" role="region" aria-label="Provider-Agnostic Gateway Topology">
-              <svg class="arch-svg" viewBox="0 0 1120 445" aria-hidden="false">
-                <defs>
-                  <marker id="arrow-b-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
-                  </marker>
-                  <marker id="arrow-b-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
-                  </marker>
-                </defs>
-
-                <!-- Connectors -->
-                <path class="arch-wire" d="M 192 41 L 240 84" marker-end="url(#arrow-b-muted)"/>
-                <path class="arch-wire" d="M 192 101 L 240 101" marker-end="url(#arrow-b-muted)"/>
-                <path class="arch-wire" d="M 192 161 L 240 118" marker-end="url(#arrow-b-muted)"/>
-                <path class="arch-wire arch-wire-loop" d="M 414 101 L 474 101" marker-end="url(#arrow-b-amber)"/>
-
-                <!-- Animated Packets -->
-                <circle class="pkt pkt-green pkt-path-ok2"/>
-                <circle class="pkt pkt-amber pkt-path-ledger"/>
-
-                <!-- Left: 3 Inputs -->
-                <rect class="arch-node-box" x="16" y="20" width="176" height="42" rx="10"/>
-                <text class="arch-txt-title" x="104" y="45" text-anchor="middle">General HTTP / API</text>
-
-                <rect class="arch-node-box" x="16" y="80" width="176" height="42" rx="10"/>
-                <text class="arch-txt-title" x="104" y="105" text-anchor="middle">Any Provider-Agnostic Gateway</text>
-
-                <rect class="arch-node-box" x="16" y="140" width="176" height="42" rx="10"/>
-                <text class="arch-txt-title" x="104" y="165" text-anchor="middle">AI Agents / MCP Tools</text>
-
-                <!-- Center: KINTARO -->
-                <rect class="arch-node-core" x="242" y="64" width="172" height="74" rx="10"/>
-                <text class="arch-txt-amber" x="328" y="94" text-anchor="middle">KINTARO :19472</text>
-                <text class="arch-txt-sub" x="328" y="114" text-anchor="middle">Radar :19470 · Events :19473</text>
-
-                <!-- Right: Explicit Egress -->
-                <rect class="arch-node-box" x="476" y="78" width="146" height="46" rx="10"/>
-                <text class="arch-txt-title" x="549" y="105" text-anchor="middle">Explicit Egress</text>
-
-                <text class="arch-txt-amber" x="444" y="92" text-anchor="middle">allowlist</text>
-              </svg>
+              <svg class="arch-svg" viewBox="0 0 640 210" aria-hidden="false"></svg>
             </div>
           </div>
         </div>
@@ -1359,5 +1224,66 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
       <p class="support-modal-trust"><span class="support-modal-paypal-pill"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106z" fill="#003087"/><path d="M19.501 6.534c-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.454 9.216a.56.56 0 0 0 .553.648h3.882c.458 0 .85-.334.922-.788l.038-.198.731-4.633.047-.256a.932.932 0 0 1 .922-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.173-3.39-.778-4.474a3.666 3.666 0 0 0-1.121-.478z" fill="#0079C1"/></svg></span> <span data-i18n="support_modal_trust">Supports PayPal &amp; Card via Ko-fi · or <a href="https://liberapay.com/kintaroatlas" target="_blank" rel="noopener noreferrer">Liberapay (0% fee) ↗</a> · 100% voluntary, zero paywall.</span></p>
     </div>
   </div>
+  <script src="./js/arch-stages-data.js" defer></script>
+  <script defer>
+    (function () {
+      var NS = "http://www.w3.org/2000/svg";
+      function el(tag, attrs, text) {
+        var node = document.createElementNS(NS, tag);
+        for (var k in attrs) {
+          if (Object.prototype.hasOwnProperty.call(attrs, k)) node.setAttribute(k, String(attrs[k]));
+        }
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+      function hydrateStages() {
+        if (!Array.isArray(window.KINTARO_ARCH_STAGES)) return;
+        window.KINTARO_ARCH_STAGES.forEach(function (cfg) {
+          var host = document.getElementById(cfg.id);
+          if (!host || host.dataset.hydrated === "1") return;
+          var svg = host.querySelector("svg.arch-svg");
+          if (!svg) return;
+          svg.setAttribute("viewBox", cfg.viewBox);
+          if (cfg.boundary) {
+            svg.appendChild(el("rect", { class: "arch-node-loop", x: cfg.boundary.x, y: cfg.boundary.y, width: cfg.boundary.w, height: cfg.boundary.h, rx: 12 }));
+            svg.appendChild(el("text", { class: "arch-txt-amber", x: cfg.boundary.x + 12, y: cfg.boundary.y + 19 }, cfg.boundary.label));
+          }
+          (cfg.wires || []).forEach(function (w) { svg.appendChild(el("path", { class: w.cls, d: w.d })); });
+          (cfg.packets || []).forEach(function (p) { svg.appendChild(el("circle", { class: p })); });
+          (cfg.nodes || []).forEach(function (n) {
+            svg.appendChild(el("rect", { class: n.cls, x: n.x, y: n.y, width: n.w, height: n.h, rx: n.rx || 10 }));
+            var cx = n.x + n.w / 2;
+            (n.lines || []).forEach(function (l) {
+              svg.appendChild(el("text", { class: l.cls, x: cx, y: l.y, "text-anchor": "middle" }, l.text));
+            });
+          });
+          (cfg.notes || []).forEach(function (nt) {
+            svg.appendChild(el("text", { class: nt.cls, x: nt.x, y: nt.y, "text-anchor": nt.anchor || "start" }, nt.text));
+          });
+          host.dataset.hydrated = "1";
+        });
+      }
+      window.__kintaroArchStageSync = function () {
+        var src = document.getElementById("arch-stage");
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var paused = reduced || (src ? src.classList.contains("is-paused") : false);
+        var shadow = src ? src.classList.contains("mode-shadow") : false;
+        ["arch-stage-a", "arch-stage-b"].forEach(function (id) {
+          var elStage = document.getElementById(id);
+          if (!elStage) return;
+          elStage.classList.toggle("is-paused", paused);
+          elStage.classList.toggle("mode-shadow", shadow);
+        });
+      };
+      document.addEventListener("DOMContentLoaded", function () {
+        hydrateStages();
+        window.__kintaroArchStageSync();
+        var src = document.getElementById("arch-stage");
+        if (src && window.MutationObserver) {
+          new MutationObserver(window.__kintaroArchStageSync).observe(src, { attributes: true, attributeFilter: ["class"] });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
