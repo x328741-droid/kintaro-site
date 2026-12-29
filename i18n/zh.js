@@ -390,7 +390,7 @@ window.KINTARO_I18N.zh = {
   "tx_index_0f1f73": "ENFORCE",
   "tx_index_64a983": "SHADOW_AUDIT",
   "tx_index_17e46b": "<span>速率</span><strong class=\"val-red\" id=\"sim-unprotected-rate\">$0/分钟</strong>",
-  "tx_index_4a54b3": "<span>10 分钟预估</span><strong class=\"val-red\" id=\"sim-unprotected-proj\">unbounded egress.00</strong>",
+  "tx_index_4a54b3": "<span>10 分钟预估</span><strong class=\"val-red\" id=\"sim-unprotected-proj\">unbounded egress</strong>",
   "tx_index_9779e8": "<span>HTTP 拦截</span><strong class=\"val-red\">0</strong>",
   "tx_index_d1a7a1": "就绪。点击“运行 per-call metered 拆单攻击”以模拟无上限 Provider-Agnostic Gateway 循环扣款。",
   "tx_index_b7a3e5": "熔断级别：L0 · ENFORCE",

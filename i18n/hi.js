@@ -390,7 +390,7 @@ window.KINTARO_I18N.hi = {
   "tx_index_0f1f73": "ENFORCE",
   "tx_index_64a983": "SHADOW_AUDIT",
   "tx_index_17e46b": "<span>दर</span><strong class=\"val-red\" id=\"sim-unprotected-rate\">$0/मिनट</strong>",
-  "tx_index_4a54b3": "<span>10-मिनट अनुमान</span><strong class=\"val-red\" id=\"sim-unprotected-proj\">unbounded egress.00</strong>",
+  "tx_index_4a54b3": "<span>10-मिनट अनुमान</span><strong class=\"val-red\" id=\"sim-unprotected-proj\">unbounded egress</strong>",
   "tx_index_9779e8": "<span>HTTP अवरुद्ध</span><strong class=\"val-red\">0</strong>",
   "tx_index_d1a7a1": "तैयार। असीमित Provider-Agnostic Gateway लूप का अनुकरण करने के लिए \"per-call metered स्मर्फिंग हमला चलाएँ\" दबाएँ।",
   "tx_index_b7a3e5": "KS: L0 · ENFORCE",

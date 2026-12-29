@@ -390,7 +390,7 @@ window.KINTARO_I18N.ko = {
   "tx_index_0f1f73": "ENFORCE",
   "tx_index_64a983": "SHADOW_AUDIT",
   "tx_index_17e46b": "<span>유출 속도</span><strong class=\"val-red\" id=\"sim-unprotected-rate\">$0/분</strong>",
-  "tx_index_4a54b3": "<span>10분 예상 피해</span><strong class=\"val-red\" id=\"sim-unprotected-proj\">unbounded egress.00</strong>",
+  "tx_index_4a54b3": "<span>10분 예상 피해</span><strong class=\"val-red\" id=\"sim-unprotected-proj\">unbounded egress</strong>",
   "tx_index_9779e8": "<span>HTTP 차단 건수</span><strong class=\"val-red\">0</strong>",
   "tx_index_d1a7a1": "준비 완료. \"per-call metered 스머핑 공격 실행\"을 눌러 한도 없는 Provider-Agnostic Gateway 루프를 시뮬레이션하세요.",
   "tx_index_b7a3e5": "KS: L0 · ENFORCE",
