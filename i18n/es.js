@@ -418,7 +418,7 @@ window.KINTARO_I18N.es = {
   "tx_index_9f18ac": "<span>-mcp-addr</span><span>Loopback por defecto</span>",
   "tx_index_f2691d": "<span>-upstream-base-url</span><span>Salida HTTPS explícita</span>",
   "tx_index_58f14a": "<span>-data-dir</span><span>Directorio ledger JSONL 0600</span>",
-  "tx_index_e167e3": "Incluir <code>-webhook-addr 127.0.0.1:19473</code> y <code>-webhook-secret-file ./stripe_whsec.key</code>",
+  "tx_index_e167e3": "Incluir <code>-webhook-addr 127.0.0.1:19473</code> y <code>-webhook-secret-file ./webhook_signing.key</code>",
   "tx_index_130d67": "Incluir <code>-telemetry-token-file ./telemetry.token</code> (&gt;=16 car., 0600)",
   "tx_index_b459cd": "1. Iniciar Proxy y Protector",
   "tx_index_a79189": "2. Panel Radar + Auditoría + BlackBox",

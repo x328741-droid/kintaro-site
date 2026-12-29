@@ -422,7 +422,7 @@ window.KINTARO_I18N.fr = {
   "tx_index_9f18ac": "<span>-mcp-addr</span><span>Loopback par défaut</span>",
   "tx_index_f2691d": "<span>-upstream-base-url</span><span>Sortie HTTPS explicite</span>",
   "tx_index_58f14a": "<span>-data-dir</span><span>Répertoire ledger JSONL 0600</span>",
-  "tx_index_e167e3": "Inclure <code>-webhook-addr 127.0.0.1:19473</code> &amp; <code>-webhook-secret-file ./stripe_whsec.key</code>",
+  "tx_index_e167e3": "Inclure <code>-webhook-addr 127.0.0.1:19473</code> &amp; <code>-webhook-secret-file ./webhook_signing.key</code>",
   "tx_index_130d67": "Inclure <code>-telemetry-token-file ./telemetry.token</code> (&gt;=16 car., 0600)",
   "tx_index_b459cd": "1. Démarrer le proxy &amp; garde-fou",
   "tx_index_a79189": "2. Cockpit Radar + Audit + BlackBox",

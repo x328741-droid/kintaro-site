@@ -213,7 +213,7 @@
             <div class="shock-rows">
               <div class="shock-row shock-row-danger">
                 <span data-i18n="snap_drain">Unprotected $49/tx × 10 req/s (10 min)</span>
-                <span class="shock-val val-red">$294,000.00</span>
+                <span class="shock-val val-red">int64_cap_exceeded</span>
               </div>
               <div class="shock-row shock-row-ok">
                 <span data-i18n="snap_ram">RAM Breaker Cut (P50 / P99 · 8,306 ops/s)</span>
@@ -708,7 +708,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
             </div>
             <label class="field-check">
               <input type="checkbox" id="st-webhooks" checked>
-              <span data-i18n="tx_index_e167e3">Include <code>-webhook-addr 127.0.0.1:19473</code> &amp; <code>-webhook-secret-file ./stripe_whsec.key</code></span>
+              <span data-i18n="tx_index_e167e3">Include <code>-webhook-addr 127.0.0.1:19473</code> &amp; <code>-webhook-secret-file ./webhook_signing.key</code></span>
             </label>
             <label class="field-check">
               <input type="checkbox" id="st-token" checked>
