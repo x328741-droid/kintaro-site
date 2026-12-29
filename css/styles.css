@@ -2444,3 +2444,18 @@ body {
   color: var(--ink-muted);
   line-height: 1.45;
 }
+
+.support-modal-paypal-pill {
+  background: #FFFFFF;
+  border-radius: 4px;
+  padding: 2px 4px;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.support-modal-trust a {
+  color: var(--amber);
+  text-decoration: underline;
+}

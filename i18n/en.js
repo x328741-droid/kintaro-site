@@ -761,10 +761,10 @@ window.KINTARO_I18N.en = {
   "support_modal_kicker": "$0 MARKETING · INDEPENDENT BUILD",
   "support_modal_title": "Built on $0 Marketing. Funded by Builders, Not Vendors.",
   "support_modal_p1": "Autonomous AI agents can enter infinite retry loops and drain your budget in seconds. Standard billing alerts only warn you after the damage is done — and API providers profit when your agents loop out of control.",
-  "support_modal_p2": "KINTARO v1.1.0-pure-go was built on a refurbished HP EliteDesk 800 G1 DM (Intel(R) Core(TM) i3-4130 CPU @ 3.40GHz (2C/4T), 15.5 GiB RAM, Linux Mint) with $0 spent on ads, shipping as a static ~9.0 MB binary with zero external dependencies, pure int64 accounting, and an offline Ed25519 tamper-evident ledger.",
-  "support_modal_p3": "No VC interference. No hidden cloud lock-in. Your support keeps our incentives aligned with the people paying the bill and directly funds hardened circuit-breaking, reproducible SHA-256 releases, independent testing, and V2.",
+  "support_modal_p2": "KINTARO v1.1.0-pure-go was engineered locally on a refurbished HP EliteDesk 800 G1 DM (Intel Core i3-4130, 2C/4T, 15.5 GiB RAM, SATA SSD, Linux Mint 22.2) using only VS Code, GitHub Free, and two entry-level AI coding assistants (Google Gemini / Antigravity and OpenAI) — with $0 spent on marketing.",
+  "support_modal_p3": "No VC interference. No cloud lock-in. You don't have to trust the author or the AI tools: every build ships as a ~9.0 MiB static Go binary with zero external dependencies, pure int64 accounting, and an offline Ed25519 ledger. Your support keeps incentives aligned with builders and funds hardened circuit-breaking, reproducible SHA-256 releases, and V2.",
   "support_modal_cta_kofi": "Support on Ko-fi",
   "support_modal_cta_gh": "Follow & Back V2 on GitHub"
   "support_modal_cta_paypal": "Support via PayPal",
-  "support_modal_trust": "Voluntary direct support via Ko-fi or PayPal — no paywall, no special access, no vendor lock-in.",
+  "support_modal_trust": "Supports PayPal &amp; Card via Ko-fi · or <a href=\"https://paypal.me/kintaroatlas\" target=\"_blank\" rel=\"noopener noreferrer\">direct PayPal ↗</a> · 100% voluntary, zero paywall.",
 };

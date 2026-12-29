@@ -761,10 +761,10 @@ window.KINTARO_I18N.fr = {
   "support_modal_kicker": "$0 MARKETING · PROJET INDÉPENDANT",
   "support_modal_title": "$0 de marketing. Financé par des bâtisseurs, pas par des vendeurs.",
   "support_modal_p1": "Un agent IA autonome peut entrer en boucle de retry infinie et vider votre budget en quelques secondes. Les alertes de facturation classiques ne préviennent qu'après les dégâts — et les fournisseurs d'API gagnent quand vos agents dérapent.",
-  "support_modal_p2": "KINTARO v1.1.0-pure-go a été conçu sur un HP EliteDesk 800 G1 DM reconditionné (Intel(R) Core(TM) i3-4130 CPU @ 3.40GHz (2C/4T), 15,5 Go RAM, Linux Mint) avec $0 de publicité : un binaire statique (~9,0 Mo), zéro dépendance externe, comptabilité int64 pure et registre forensique Ed25519 hors ligne.",
-  "support_modal_p3": "Aucune ingérence VC. Aucun verrouillage cloud caché. Votre soutien garde nos intérêts alignés avec ceux qui paient la facture et finance directement le durcissement du coupe-circuit, les builds reproductibles SHA-256, les tests indépendants et la V2.",
+  "support_modal_p2": "KINTARO v1.1.0-pure-go a été conçu en local sur un HP EliteDesk 800 G1 DM reconditionné (Intel Core i3-4130, 2C/4T, 15,5 Gio RAM, SSD SATA, Linux Mint 22.2) avec uniquement VS Code, GitHub Free et deux assistants IA de base (Google Gemini / Antigravity et OpenAI) — et 0 $ de marketing.",
+  "support_modal_p3": "Aucune ingérence VC. Aucun verrouillage cloud. Vous n'avez pas à croire l'auteur ni les outils IA : chaque build est un binaire Go statique d'environ 9,0 Mio, sans dépendance externe, avec comptabilité int64 pure et registre Ed25519 hors ligne. Votre soutien garde les intérêts alignés avec les bâtisseurs et finance le durcissement du coupe-circuit, les builds SHA-256 reproductibles et la V2.",
   "support_modal_cta_kofi": "Soutenir sur Ko-fi",
   "support_modal_cta_gh": "Suivre & Soutenir la V2 sur GitHub"
   "support_modal_cta_paypal": "Soutenir via PayPal",
-  "support_modal_trust": "Soutien direct volontaire via Ko-fi ou PayPal — sans paywall, sans privilège, sans verrouillage fournisseur.",
+  "support_modal_trust": "PayPal et carte acceptés via Ko-fi · ou <a href=\"https://paypal.me/kintaroatlas\" target=\"_blank\" rel=\"noopener noreferrer\">PayPal direct ↗</a> · 100 % volontaire, sans paywall.",
 };
