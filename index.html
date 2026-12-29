@@ -1255,6 +1255,9 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
           if (!svg) return;
           while (svg.firstChild) svg.removeChild(svg.firstChild);
           svg.setAttribute("viewBox", cfg.viewBox);
+          svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+          svg.style.minWidth = "0";
+          svg.style.width = "100%";
           if (cfg.boundary) {
             svg.appendChild(el("rect", { class: "arch-node-loop", x: cfg.boundary.x, y: cfg.boundary.y, width: cfg.boundary.w, height: cfg.boundary.h, rx: 12 }));
             svg.appendChild(el("text", { class: "arch-txt-amber", x: cfg.boundary.x + 12, y: cfg.boundary.y + 19 }, cfg.boundary.label));
