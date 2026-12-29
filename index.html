@@ -582,19 +582,34 @@ kintaro verify ./kintaro_data/ledger.jsonl</pre>
           </div>
           <div class="chart-box">
             <h3>Schematic B — Provider-Agnostic Topology</h3>
-            <svg class="chart-svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="Provider-Agnostic Gateway Topology" style="width:100%;height:auto;">
-              <rect x="20" y="20" width="180" height="44" rx="4" fill="none" stroke="currentColor"/>
-              <text x="110" y="46" text-anchor="middle" font-size="11" fill="currentColor">General HTTP / API</text>
-              <rect x="20" y="78" width="180" height="44" rx="4" fill="none" stroke="currentColor"/>
-              <text x="110" y="104" text-anchor="middle" font-size="11" fill="currentColor">Any Provider-Agnostic Gateway</text>
-              <rect x="20" y="136" width="180" height="44" rx="4" fill="none" stroke="currentColor"/>
-              <text x="110" y="162" text-anchor="middle" font-size="11" fill="currentColor">AI Agents / MCP Tools</text>
-              <rect x="250" y="65" width="170" height="70" rx="4" fill="none" stroke="currentColor"/>
-              <text x="335" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">KINTARO :19472</text>
-              <text x="335" y="114" text-anchor="middle" font-size="10" fill="currentColor">Radar :19470 · Events :19473</text>
-              <rect x="460" y="78" width="160" height="44" rx="4" fill="none" stroke="currentColor"/>
-              <text x="540" y="104" text-anchor="middle" font-size="11" fill="currentColor">Explicit Egress</text>
-            </svg>
+            <div class="shield-arch-card" role="region" aria-label="Provider-Agnostic Gateway Topology">
+              <div class="shield-arch-grid">
+                <div class="shield-col">
+                  <div class="shield-node">
+                    <span class="shield-node-title">General HTTP / API</span>
+                  </div>
+                  <div class="shield-node">
+                    <span class="shield-node-title">Any Provider-Agnostic Gateway</span>
+                  </div>
+                  <div class="shield-node">
+                    <span class="shield-node-title">AI Agents / MCP Tools</span>
+                  </div>
+                </div>
+
+                <div class="shield-col shield-col-center">
+                  <div class="shield-core">
+                    <strong class="shield-core-title">KINTARO :19472</strong>
+                    <span class="shield-core-meta">Radar :19470 · Events :19473</span>
+                  </div>
+                </div>
+
+                <div class="shield-col">
+                  <div class="shield-node">
+                    <span class="shield-node-title">Explicit Egress</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
