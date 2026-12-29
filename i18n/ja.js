@@ -418,7 +418,7 @@ window.KINTARO_I18N.ja = {
   "tx_index_9f18ac": "<span>-mcp-addr</span><span>ループバック既定</span>",
   "tx_index_f2691d": "<span>-upstream-base-url</span><span>明示的 HTTPS 外部通信</span>",
   "tx_index_58f14a": "<span>-data-dir</span><span>0600 JSONL 台帳ディレクトリ</span>",
-  "tx_index_e167e3": "<code>-webhook-addr 127.0.0.1:19473</code> と <code>-webhook-secret-file ./Provider-Agnostic Gateway_whsec.key</code> を含める",
+  "tx_index_e167e3": "<code>-webhook-addr 127.0.0.1:19473</code> と <code>-webhook-secret-file ./webhook_signing.key</code> を含める",
   "tx_index_130d67": "<code>-telemetry-token-file ./telemetry.token</code>（&gt;=16文字、0600）を含める",
   "tx_index_b459cd": "1. プロキシ＆ガードを起動",
   "tx_index_a79189": "2. Radar コックピット＋監査＋BlackBox",

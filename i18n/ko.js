@@ -418,7 +418,7 @@ window.KINTARO_I18N.ko = {
   "tx_index_9f18ac": "<span>-mcp-addr</span><span>루프백 기본값</span>",
   "tx_index_f2691d": "<span>-upstream-base-url</span><span>명시적 HTTPS 외부 통신</span>",
   "tx_index_58f14a": "<span>-data-dir</span><span>0600 JSONL 원장 디렉터리</span>",
-  "tx_index_e167e3": "<code>-webhook-addr 127.0.0.1:19473</code> 및 <code>-webhook-secret-file ./Provider-Agnostic Gateway_whsec.key</code> 포함",
+  "tx_index_e167e3": "<code>-webhook-addr 127.0.0.1:19473</code> 및 <code>-webhook-secret-file ./webhook_signing.key</code> 포함",
   "tx_index_130d67": "<code>-telemetry-token-file ./telemetry.token</code> (&gt;=16자, 0600) 포함",
   "tx_index_b459cd": "1. 프록시 및 가드 시작",
   "tx_index_a79189": "2. Radar 콕핏 + 감사 + BlackBox",
