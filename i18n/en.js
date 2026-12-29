@@ -764,7 +764,7 @@ window.KINTARO_I18N.en = {
   "support_modal_p2": "KINTARO v1.1.0-pure-go was engineered locally on a refurbished HP EliteDesk 800 G1 DM (Intel Core i3-4130, 2C/4T, 15.5 GiB RAM, SATA SSD, Linux Mint 22.2) using only VS Code, GitHub Free, and two entry-level AI coding assistants (Google Gemini / Antigravity and OpenAI) — with $0 spent on marketing.",
   "support_modal_p3": "No VC interference. No cloud lock-in. You don't have to trust the author or the AI tools: every build ships as a ~9.0 MiB static Go binary with zero external dependencies, pure int64 accounting, and an offline Ed25519 ledger. Your support keeps incentives aligned with builders and funds hardened circuit-breaking, reproducible SHA-256 releases, and V2.",
   "support_modal_cta_kofi": "Support on Ko-fi",
-  "support_modal_cta_gh": "Follow & Back V2 on GitHub"
+  "support_modal_cta_gh": "Follow & Back V2 on GitHub",
   "support_modal_cta_paypal": "Support via PayPal",
   "support_modal_trust": "Supports PayPal &amp; Card via Ko-fi · or <a href=\"https://liberapay.com/kintaroatlas\" target=\"_blank\" rel=\"noopener noreferrer\">Liberapay (0% fee) ↗</a> · 100% voluntary, zero paywall.",
 };
