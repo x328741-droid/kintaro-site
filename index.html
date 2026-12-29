@@ -522,21 +522,23 @@
          ACTE IV — LIVE UNBOUNDED LOOP execute + RADAR COCKPIT + SVG CHART #2
          ================================================================== -->
     <section class="band-dark sec" id="execution-architecture">
-      <div class="container">
-        <div class="sec-head">
-          <span class="kicker">EXECUTION ARCHITECTURE &amp; DETERMINISTIC PROOF</span>
-          <h2>Closed-Loop Binary Execution &amp; Trust Boundary</h2>
-          <p class="sec-lead">Every outbound call traverses a deterministic <code>int64</code> hot path in RAM (<code>113 µs P50 / 248 µs P99</code>) before any upstream egress, with fail-closed cutoff (<code>HTTP 409/503</code>) and Ed25519 + <code>fsync</code> audit logging.</p>
+      <div class="wrap">
+        <div class="sec-header">
+          <div>
+            <span class="kicker">EXECUTION ARCHITECTURE &amp; DETERMINISTIC PROOF</span>
+            <h2 class="sec-title">Closed-Loop Binary Execution &amp; Trust Boundary</h2>
+            <p class="sec-lead">Every outbound call traverses a deterministic <code>int64</code> hot path in RAM (<code>113 µs P50 / 248 µs P99</code>) before any upstream egress, with fail-closed cutoff (<code>HTTP 409/503</code>) and Ed25519 + <code>fsync</code> audit logging.</p>
+          </div>
         </div>
 
-        <div class="sim-grid" style="margin-bottom: 2rem;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:2rem;">
           <div class="chart-box">
             <h3>1. 30-Second Local Real Traffic Harness</h3>
             <p>Verify the compiled binary, start a local mock upstream on <code>127.0.0.1:19999</code>, and run a deterministic closed-loop cutoff:</p>
-            <pre><code>sha256sum -c SHA256SUMS
+            <pre class="studio-pre">sha256sum -c SHA256SUMS
 python3 -m http.server 19999 --bind 127.0.0.1 &amp;
 kintaro demo -plain
-kintaro verify ./kintaro_data/ledger.jsonl</code></pre>
+kintaro verify ./kintaro_data/ledger.jsonl</pre>
           </div>
           <div class="chart-box">
             <h3>2. Verifiable Offline Ledger Sample</h3>
@@ -545,26 +547,38 @@ kintaro verify ./kintaro_data/ledger.jsonl</code></pre>
           </div>
         </div>
 
-        <div class="sim-grid" style="margin-bottom: 2rem;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:2rem;">
           <div class="chart-box">
             <h3>Schematic A — Execution Pipeline &amp; Trust Boundary</h3>
-            <svg class="chart-svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="Execution Pipeline and Loopback Trust Boundary" style="width:100%;height:auto;">
-              <rect x="8" y="8" width="420" height="184" rx="6" fill="none" stroke="currentColor" stroke-dasharray="4 4"/>
-              <text x="18" y="26" font-size="11" font-weight="700" fill="currentColor">TRUST BOUNDARY · LOOPBACK 127.0.0.1</text>
-              <rect x="20" y="55" width="110" height="50" rx="4" fill="none" stroke="currentColor"/>
-              <text x="75" y="84" text-anchor="middle" font-size="11" fill="currentColor">Caller / Agent</text>
-              <rect x="160" y="55" width="120" height="50" rx="4" fill="none" stroke="currentColor"/>
-              <text x="220" y="78" text-anchor="middle" font-size="11" fill="currentColor">Gateway :19472</text>
-              <text x="220" y="94" text-anchor="middle" font-size="10" fill="currentColor">Zero TLS MITM</text>
-              <rect x="305" y="55" width="110" height="50" rx="4" fill="none" stroke="currentColor"/>
-              <text x="360" y="78" text-anchor="middle" font-size="11" fill="currentColor">RAM int64</text>
-              <text x="360" y="94" text-anchor="middle" font-size="10" fill="currentColor">113 µs P50</text>
-              <rect x="460" y="55" width="160" height="50" rx="4" fill="none" stroke="currentColor"/>
-              <text x="540" y="78" text-anchor="middle" font-size="11" fill="currentColor">UNTRUSTED WAN</text>
-              <text x="540" y="94" text-anchor="middle" font-size="10" fill="currentColor">Upstream HTTPS</text>
-              <rect x="160" y="130" width="255" height="44" rx="4" fill="none" stroke="currentColor"/>
-              <text x="287" y="156" text-anchor="middle" font-size="11" fill="currentColor">Ed25519 + fsync (12.8–13.8 ms SATA)</text>
-            </svg>
+            <div class="trust-boundary" role="region" aria-label="Execution Pipeline and Loopback Trust Boundary">
+              <div class="trust-boundary-label">TRUST BOUNDARY · LOOPBACK 127.0.0.1</div>
+              <div class="trust-pipeline-grid">
+                <div class="pipeline-node">
+                  <span class="pipeline-node-tag">Ingress</span>
+                  <strong class="pipeline-node-title">Caller / Agent</strong>
+                  <span class="pipeline-node-meta">stdio / HTTP</span>
+                </div>
+                <div class="pipeline-node">
+                  <span class="pipeline-node-tag">Proxy</span>
+                  <strong class="pipeline-node-title">Gateway :19472</strong>
+                  <span class="pipeline-node-meta">Zero TLS MITM</span>
+                </div>
+                <div class="pipeline-node">
+                  <span class="pipeline-node-tag">Hot Path</span>
+                  <strong class="pipeline-node-title">RAM int64</strong>
+                  <span class="pipeline-node-meta">113 µs P50</span>
+                </div>
+                <div class="pipeline-node pipeline-node-wan">
+                  <span class="pipeline-node-tag">Egress</span>
+                  <strong class="pipeline-node-title">UNTRUSTED WAN</strong>
+                  <span class="pipeline-node-meta">Upstream HTTPS</span>
+                </div>
+              </div>
+              <div class="trust-commit-bar">
+                <span>Ed25519 + fsync</span>
+                <code>12.8–13.8 ms SATA</code>
+              </div>
+            </div>
           </div>
           <div class="chart-box">
             <h3>Schematic B — Provider-Agnostic Topology</h3>
@@ -585,7 +599,7 @@ kintaro verify ./kintaro_data/ledger.jsonl</code></pre>
         </div>
 
         <div class="table-wrap">
-          <table style="font-variant-numeric: tabular-nums;">
+          <table class="data-table" style="font-variant-numeric: tabular-nums;">
             <thead>
               <tr><th>Stage</th><th>Subsystem</th><th>Loopback Port / Mechanism</th><th>Measured Latency</th><th>Failure Mode</th></tr>
             </thead>
