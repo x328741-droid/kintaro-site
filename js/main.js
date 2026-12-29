@@ -51,7 +51,7 @@
     });
   });
 
-  // 3. Real-Time Countdown to Stripe Jan 6, 2027 & Jan 11, 2027 (UTC)
+  // 3. Real-Time Countdown to Payment Gateway Jan 6, 2027 & Jan 11, 2027 (UTC)
   const cd6 = document.getElementById("cd-jan6");
   const cd11 = document.getElementById("cd-jan11");
   if (cd6 || cd11) {
@@ -81,7 +81,7 @@
   if (lensTabs.length && lensOut) {
     const LENS_CFG = {
       dev: { bodyKey: "lens_dev_body", ctaKey: "lens_dev_cta", href: "#serve-studio" },
-      cto: { bodyKey: "lens_cto_body", ctaKey: "lens_cto_cta", href: "#simulator" },
+      cto: { bodyKey: "lens_cto_body", ctaKey: "lens_cto_cta", href: "#execution-architecture" },
       dpo: { bodyKey: "lens_dpo_body", ctaKey: "lens_dpo_cta", href: "./system-card.html#compliance-matrix" },
       yt: { bodyKey: "lens_yt_body", ctaKey: "lens_yt_cta", href: "#video-proofs" }
     };

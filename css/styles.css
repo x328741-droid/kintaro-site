@@ -293,7 +293,7 @@ code, pre, .mono { font-family: var(--mono); }
 }
 
 /* ==========================================================================
-   COUNTDOWN BANNER (STRIPE JAN 6 & JAN 11, 2027)
+   COUNTDOWN BANNER (Payment Gateway JAN 6 & JAN 11, 2027)
    ========================================================================== */
 .deadline-banner {
   background: var(--dark-deep);
@@ -745,7 +745,7 @@ code, pre, .mono { font-family: var(--mono); }
 .arch-node-allow { fill: rgba(16, 185, 129, 0.12); stroke: #10B981; stroke-width: 1.5; }
 .arch-node-block { fill: rgba(239, 68, 68, 0.14); stroke: #EF4444; stroke-width: 1.5; }
 .arch-node-loop { fill: rgba(245, 158, 11, 0.1); stroke: #F59E0B; stroke-width: 1.4; }
-.arch-node-stripe { fill: rgba(59, 130, 246, 0.14); stroke: #3B82F6; stroke-width: 1.5; }
+.arch-node-Payment Gateway { fill: rgba(59, 130, 246, 0.14); stroke: #3B82F6; stroke-width: 1.5; }
 
 .arch-txt-title { fill: #F8FAFC; font-size: 13px; font-weight: 800; font-family: var(--sans); }
 .arch-txt-sub { fill: #94A3B8; font-size: 10.5px; font-family: var(--mono); }
@@ -764,7 +764,7 @@ code, pre, .mono { font-family: var(--mono); }
 .pkt-path-ok1 { offset-path: path("M 215 95 C 320 95, 360 175, 455 185"); animation: movePkt 2.4s linear infinite; }
 .pkt-path-ok2 { offset-path: path("M 215 195 C 310 195, 360 195, 455 195"); animation: movePkt 2.8s linear 0.7s infinite; }
 .pkt-path-rogue { offset-path: path("M 215 295 C 320 295, 370 230, 455 218"); animation: movePkt 1.5s linear infinite; }
-.pkt-path-stripe { offset-path: path("M 665 165 C 745 155, 780 95, 860 95"); animation: movePkt 2.6s linear 0.4s infinite; }
+.pkt-path-Payment Gateway { offset-path: path("M 665 165 C 745 155, 780 95, 860 95"); animation: movePkt 2.6s linear 0.4s infinite; }
 .pkt-path-ledger { offset-path: path("M 665 205 C 745 205, 780 205, 860 205"); animation: movePkt 2.6s linear 0.9s infinite; }
 .pkt-path-bounce { offset-path: path("M 455 228 C 375 265, 330 330, 215 330"); animation: movePkt 1.5s ease-out 0.6s infinite; }
 .pkt-path-radar { offset-path: path("M 560 278 L 560 368"); animation: movePkt 2.2s linear infinite; }

@@ -68,10 +68,10 @@
   }
   </script>
   <link rel="icon" href="./assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="./css/styles.css">
-  <script src="./i18n/en.js" defer></script>
-  <script src="./js/i18n.js" defer></script>
-  <script src="./js/main.js" defer></script>
+  <link rel="stylesheet" href=\"./css/styles.css?v=1.1.0-gw\">
+  <script src=\"./i18n/en.js?v=1.1.0-gw\" defer></script>
+  <script src=\"./js/i18n.js?v=1.1.0-gw\" defer></script>
+  <script src=\"./js/main.js?v=1.1.0-gw\" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -167,7 +167,7 @@
         <div class="docs-content">
           <section id="quickstart">
             <h2 data-i18n="doc_s1">1. Quickstart in 60 Seconds</h2>
-            <p data-i18n="tx_docs_a112fa">Inspect the installer, install v1.1.0 with automatic SHA-256 check, run the offline simulation, and benchmark your disk:</p>
+            <p data-i18n="tx_docs_a112fa">Inspect the installer, install v1.1.0 with automatic SHA-256 check, run the offline execution, and benchmark your disk:</p>
             <div class="code-copy-box">
               <code id="doc-qs">curl -fsSL https://raw.githubusercontent.com/x328741-droid/kintaro/main/install.sh -o install.sh &amp;&amp; less install.sh &amp;&amp; sh install.sh &amp;&amp; kintaro demo -plain -out-ledger ledger.jsonl &amp;&amp; kintaro verify -mode full-audit ledger.jsonl</code>
               <button type="button" class="copy-mini" data-copy="doc-qs" data-i18n="copy">Copy</button>
@@ -186,12 +186,12 @@
                   <tr><td><code>-mode</code></td><td data-i18n="tx_docs_b45cff">string</td><td><code>ENFORCE</code></td><td data-i18n="tx_docs_356cfe">Execution mode: <code>ENFORCE</code> | <code>SHADOW_AUDIT</code></td></tr>
                   <tr><td><code>-transport</code></td><td data-i18n="tx_docs_b45cff">string</td><td><code>http</code></td><td data-i18n="tx_docs_e8a822">MCP transport: <code>http</code> | <code>stdio</code></td></tr>
                   <tr><td><code>-mcp-addr</code></td><td data-i18n="tx_docs_b45cff">string</td><td><code>127.0.0.1:19472</code></td><td data-i18n="tx_docs_557877">HTTP listen address for <code>POST /mcp</code> (http transport)</td></tr>
-                  <tr><td><code>-webhook-addr</code></td><td data-i18n="tx_docs_b45cff">string</td><td><code>127.0.0.1:19473</code></td><td data-i18n="tx_docs_18e516">HTTP listen address for <code>POST /api/v1/webhooks/stripe</code></td></tr>
+                  <tr><td><code>-webhook-addr</code></td><td data-i18n="tx_docs_b45cff">string</td><td><code>127.0.0.1:19473</code></td><td data-i18n="tx_docs_18e516">HTTP listen address for <code>POST /api/v1/webhooks/events</code></td></tr>
                   <tr><td><code>-telemetry-addr</code></td><td data-i18n="tx_docs_b45cff">string</td><td><code>127.0.0.1:19470</code></td><td data-i18n="tx_docs_60e29b">HTTP listen address for <code>GET /api/v1/telemetry</code></td></tr>
                   <tr><td><code>-telemetry-token-file</code></td><td data-i18n="tx_docs_b45cff">string</td><td data-i18n="tx_docs_290113"><em>optional</em></td><td data-i18n="tx_docs_26d92d">0600 file containing telemetry Bearer token (&gt;=16 chars)</td></tr>
-                  <tr><td><code>-stripe-base-url</code></td><td data-i18n="tx_docs_b45cff">string</td><td><code>https://api.stripe.com</code></td><td data-i18n="tx_docs_0d6a1e">Stripe API HTTPS base URL (explicit user-configured egress)</td></tr>
-                  <tr><td><code>-stripe-key-file</code></td><td data-i18n="tx_docs_b45cff">string</td><td data-i18n="tx_docs_290113"><em>optional</em></td><td data-i18n="tx_docs_bcf0d9">Path to <code>0600</code> file containing Stripe API key</td></tr>
-                  <tr><td><code>-stripe-webhook-file</code></td><td data-i18n="tx_docs_b45cff">string</td><td data-i18n="tx_docs_290113"><em>optional</em></td><td data-i18n="tx_docs_2bd55b">Path to <code>0600</code> file containing Stripe webhook secret</td></tr>
+                  <tr><td><code>-upstream-base-url</code></td><td data-i18n="tx_docs_b45cff">string</td><td><code>https://api.provider.example</code></td><td data-i18n="tx_docs_0d6a1e">Payment Gateway API HTTPS base URL (explicit user-configured egress)</td></tr>
+                  <tr><td><code>-provider-key-file</code></td><td data-i18n="tx_docs_b45cff">string</td><td data-i18n="tx_docs_290113"><em>optional</em></td><td data-i18n="tx_docs_bcf0d9">Path to <code>0600</code> file containing Payment Gateway API key</td></tr>
+                  <tr><td><code>-webhook-secret-file</code></td><td data-i18n="tx_docs_b45cff">string</td><td data-i18n="tx_docs_290113"><em>optional</em></td><td data-i18n="tx_docs_2bd55b">Path to <code>0600</code> file containing Payment Gateway webhook secret</td></tr>
                   <tr><td><code>-data-dir</code></td><td data-i18n="tx_docs_b45cff">string</td><td><code>./kintaro_data</code></td><td data-i18n="tx_docs_6dcb34">Directory for append-only ledger files</td></tr>
                   <tr><td><code>-ledger</code></td><td data-i18n="tx_docs_b45cff">string</td><td data-i18n="tx_docs_290113"><em>optional</em></td><td data-i18n="tx_docs_65906c">Explicit path for audit ledger JSONL</td></tr>
                   <tr><td><code>-master-seed-file</code></td><td data-i18n="tx_docs_b45cff">string</td><td data-i18n="tx_docs_290113"><em>optional</em></td><td data-i18n="tx_docs_140237">0600 file containing 32-byte / 64-hex master seed</td></tr>
@@ -206,7 +206,7 @@
             <ul>
               <li data-i18n="tx_docs_04a1d1"><code>127.0.0.1:19470</code> — Radar Web (<code>/</code>), Telemetry (<code>GET /api/v1/telemetry</code>), Kill-Switch (<code>/api/v1/kill-switch</code> &amp; <code>/api/v1/resume</code>; strict loopback, non-loopback rejected with exit code <code>2</code>).</li>
               <li data-i18n="tx_docs_4f7e7b"><code>127.0.0.1:19472</code> — <code>POST /mcp</code> (MCP HTTP ingress) or local <code>-transport stdio</code>.</li>
-              <li data-i18n="tx_docs_7b6131"><code>127.0.0.1:19473</code> — <code>POST /api/v1/webhooks/stripe</code> (Stripe webhook verification).</li>
+              <li data-i18n="tx_docs_7b6131"><code>127.0.0.1:19473</code> — <code>POST /api/v1/webhooks/events</code> (Payment Gateway webhook verification).</li>
             </ul>
             <h3 data-i18n="tx_docs_473537">HTTP, Kill-Switch &amp; CI Exit Codes</h3>
             <ul>
@@ -239,8 +239,8 @@
               <table class="data-table">
                 <thead><tr><th data-i18n="tx_docs_ee97be">Command</th><th data-i18n="tx_docs_3adbdb">Category</th><th data-i18n="tx_docs_d987d5">Exact Purpose</th></tr></thead>
                 <tbody>
-                  <tr><td><code>kintaro demo</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_9bcf1e">Autonomous shield simulation, replay/tamper self-checks, optional <code>-out-ledger</code></td></tr>
-                  <tr><td><code>kintaro serve</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_915d31">Start local MCP proxy (<code>http</code>/<code>stdio</code>), Stripe webhooks &amp; telemetry</td></tr>
+                  <tr><td><code>kintaro demo</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_9bcf1e">Autonomous shield execution, replay/tamper self-checks, optional <code>-out-ledger</code></td></tr>
+                  <tr><td><code>kintaro serve</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_915d31">Start local MCP proxy (<code>http</code>/<code>stdio</code>), Provider-Agnostic Billing, Payment & Event Webhook Listener &amp; telemetry</td></tr>
                   <tr><td><code>kintaro radar [--web]</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_a2ea64">ANSI terminal cockpit or embedded loopback web UI (<code>127.0.0.1:19470</code>)</td></tr>
                   <tr><td><code>kintaro verify &lt;file&gt;</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_c935aa">Offline ledger audit (<code>fail-fast</code> | <code>full-audit</code>, <code>-require-ed25519</code>, exit <code>0/1/2</code>)</td></tr>
                   <tr><td><code>kintaro incident-pack &lt;file&gt;</code></td><td data-i18n="tx_docs_83168e">Core</td><td data-i18n="tx_docs_97d432">Build standalone HTML &amp; JSON BlackBox with Merkle proof (<code>-target-seq</code>)</td></tr>
@@ -260,7 +260,7 @@
           <section id="hardening">
             <h2 data-i18n="doc_s7">7. OS Hardening, Sandbox Audit &amp; macOS Gatekeeper</h2>
             <ul>
-              <li data-i18n="tx_docs_ec2c8f"><strong>Linux hardening:</strong> Keep <code>PR_SET_DUMPABLE=0</code> active (do not pass <code>-skip-dumpable</code> in production) and enforce <code>chmod 0600</code> on Stripe keys, webhook secrets, telemetry tokens, and <code>ledger.jsonl</code>.</li>
+              <li data-i18n="tx_docs_ec2c8f"><strong>Linux hardening:</strong> Keep <code>PR_SET_DUMPABLE=0</code> active (do not pass <code>-skip-dumpable</code> in production) and enforce <code>chmod 0600</code> on Payment Gateway keys, webhook secrets, telemetry tokens, and <code>ledger.jsonl</code>.</li>
               <li data-i18n="tx_docs_d3ca2f"><strong>PCI DSS v4.0.1 / DORA / GDPR retention:</strong> Ship signed <code>ledger.jsonl</code> and <code>incident-pack</code> bundles to immutable WORM storage for 12-month retention.</li>
               <li data-i18n="tx_docs_a4cd9d"><strong>Hermetic zero-egress verification:</strong> Run inside <code>docker run --network=none</code> or under <code>strace -f -e trace=network kintaro demo -plain</code>.</li>
               <li data-i18n="tx_docs_1b12dc"><strong>macOS arm64 Gatekeeper:</strong> After <code>shasum -a 256 -c SHA256SUMS --ignore-missing</code>, run <code>xattr -d com.apple.quarantine ./kintaro-darwin-arm64</code>.</li>

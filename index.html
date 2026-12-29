@@ -19,19 +19,19 @@
   <link rel="alternate" hreflang="ko" href="https://kintaro-site.pages.dev/?lang=ko">
   <link rel="alternate" hreflang="hi" href="https://kintaro-site.pages.dev/?lang=hi">
   <link rel="alternate" hreflang="x-default" href="https://kintaro-site.pages.dev/">
-  <meta name="description" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker for AI Agents. Pure Go (CGO_ENABLED=0), 0 float64, ~250 µs RAM cutoff, ~10 ms durable fsync + Ed25519 JSONL audit.">
+  <meta name="description" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Payment Gateway Spend Circuit-Breaker for AI Agents. Pure Go (CGO_ENABLED=0), 0 float64, ~250 µs RAM cutoff, ~10 ms durable fsync + Ed25519 JSONL audit.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kintaro-site.pages.dev/">
-  <meta property="og:title" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker">
-  <meta property="og:description" content="One runaway AI agent can drain $29,400/min on Stripe. kintaro serve stops it in ~250 µs in RAM with Ed25519 offline audit and zero KINTARO cloud.">
+  <meta property="og:title" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Payment Gateway Spend Circuit-Breaker">
+  <meta property="og:description" content="One runaway AI agent can drain $29,400/min on Payment Gateway. kintaro serve stops it in ~250 µs in RAM with Ed25519 offline audit and zero KINTARO cloud.">
   <meta property="og:image" content="https://kintaro-site.pages.dev/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker">
-  <meta name="twitter:description" content="Pure Go MCP proxy &amp; Stripe guard for AI agents. 0 float64, SHADOW_AUDIT/ENFORCE, HTTP 409/503, Ed25519 offline audit.">
+  <meta name="twitter:title" content="KINTARO v1.1.0 — Local MCP Proxy &amp; Payment Gateway Spend Circuit-Breaker">
+  <meta name="twitter:description" content="Pure Go MCP proxy &amp; Payment Gateway guard for AI agents. 0 float64, SHADOW_AUDIT/ENFORCE, HTTP 409/503, Ed25519 offline audit.">
   <meta name="twitter:image" content="https://kintaro-site.pages.dev/assets/og-card.png">
-  <title>KINTARO v1.1.0 — Local MCP Proxy &amp; Stripe Spend Circuit-Breaker</title>
+  <title>KINTARO v1.1.0 — Local MCP Proxy &amp; Payment Gateway Spend Circuit-Breaker</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,7 +47,7 @@
         "downloadUrl": "https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0",
         "codeRepository": "https://github.com/x328741-droid/kintaro",
         "license": "https://github.com/x328741-droid/kintaro/blob/main/LICENSE",
-        "description": "Local Pure Go (CGO_ENABLED=0) MCP proxy and Stripe spend circuit-breaker for AI agents with 0 float64 integer budgets, 113 us P50 / 248 us P99 RAM surgical cutoffs (8,306 ops/s) (HTTP 409/503), and durable fsync + Ed25519 JSONL offline audit.",
+        "description": "Local Pure Go (CGO_ENABLED=0) MCP proxy and Payment Gateway spend circuit-breaker for AI agents with 0 float64 integer budgets, 113 us P50 / 248 us P99 RAM surgical cutoffs (8,306 ops/s) (HTTP 409/503), and durable fsync + Ed25519 JSONL offline audit.",
         "author": {
           "@type": "Organization",
           "name": "Kintaro ATLAS",
@@ -69,7 +69,7 @@
             "name": "How does KINTARO intercept AI agent payments?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "KINTARO runs locally via kintaro serve as an MCP proxy on 127.0.0.1:19472/mcp (HTTP) or local stdio, alongside Stripe webhook verification on 127.0.0.1:19473. Each agent has an int64 minor-unit budget (-budget-minor, 0 float64) enforced synchronously before allowed requests forward to -stripe-base-url."
+              "text": "KINTARO runs locally via kintaro serve as an MCP proxy on 127.0.0.1:19472/mcp (HTTP) or local stdio, alongside Payment Gateway webhook verification on 127.0.0.1:19473. Each agent has an int64 minor-unit budget (-budget-minor, 0 float64) enforced synchronously before allowed requests forward to -upstream-base-url."
             }
           },
           {
@@ -85,7 +85,7 @@
             "name": "Does KINTARO send telemetry or cloud data?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. KINTARO has zero KINTARO cloud and zero telemetry. Telemetry (127.0.0.1:19470) and Radar/Kill/Resume (127.0.0.1:19470) bind strictly to loopback, rejecting non-loopback targets with exit code 2. Only your explicitly configured Stripe API endpoint (-stripe-base-url) receives outbound HTTPS calls."
+              "text": "No. KINTARO has zero KINTARO cloud and zero telemetry. Telemetry (127.0.0.1:19470) and Radar/Kill/Resume (127.0.0.1:19470) bind strictly to loopback, rejecting non-loopback targets with exit code 2. Only your explicitly configured Payment Gateway API endpoint (-upstream-base-url) receives outbound HTTPS calls."
             }
           },
           {
@@ -113,13 +113,11 @@
   }
   </script>
   <link rel="icon" href="./assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="./css/styles.css">
-  <script src="./i18n/en.js" defer></script>
-  <script src="./js/i18n.js" defer></script>
-  <script src="./js/main.js" defer></script>
-  <script src="./js/arch-anim.js" defer></script>
-  <script src="./js/simulator.js" defer></script>
-  <script src="./js/serve-studio.js" defer></script>
+  <link rel="stylesheet" href=\"./css/styles.css?v=1.1.0-gw\">
+  <script src=\"./i18n/en.js?v=1.1.0-gw\" defer></script>
+  <script src=\"./js/i18n.js?v=1.1.0-gw\" defer></script>
+  <script src=\"./js/main.js?v=1.1.0-gw\" defer></script>
+  <script src=\"./js/serve-studio.js?v=1.1.0-gw\" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -196,12 +194,12 @@
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <span class="kicker" data-i18n="hero_kicker">PURE GO (CGO_ENABLED=0) · 0 FLOAT64 · LOCAL MCP &amp; STRIPE GUARD</span>
-            <h1 class="hero-h1" data-i18n="hero_h1">One runaway AI agent can drain <span class="danger">$29,400/min</span> on Stripe. <code class="accent">kintaro serve</code> stops it in <span class="accent nowrap">250&nbsp;µs</span>.</h1>
-            <p class="hero-sub" data-i18n="hero_sub">Drop a single static Go binary (&lt; 9 MB) between your AI agents (<code>POST 127.0.0.1:19472/mcp</code> or <code>stdio</code>) and Stripe (<code>-stripe-base-url</code>, webhooks <code>:19473</code>). Integer centime budgets, surgical per-agent RAM cutoffs (<code>HTTP 409/503</code>), durable <code>fsync</code> + Ed25519 JSONL audit, zero KINTARO cloud.</p>
+            <span class="kicker" data-i18n="hero_kicker">PURE GO (CGO_ENABLED=0) · 0 FLOAT64 · LOCAL MCP &amp; Payment Gateway GUARD</span>
+            <h1 class="hero-h1" data-i18n="hero_h1">One runaway AI agent can drain <span class="danger">$29,400/min</span> on Payment Gateway. <code class="accent">kintaro serve</code> stops it in <span class="accent nowrap">250&nbsp;µs</span>.</h1>
+            <p class="hero-sub" data-i18n="hero_sub">Drop a single static Go binary (&lt; 9 MB) between your AI agents (<code>POST 127.0.0.1:19472/mcp</code> or <code>stdio</code>) and Payment Gateway (<code>-upstream-base-url</code>, webhooks <code>:19473</code>). Integer centime budgets, surgical per-agent RAM cutoffs (<code>HTTP 409/503</code>), durable <code>fsync</code> + Ed25519 JSONL audit, zero KINTARO cloud.</p>
 
             <div class="hero-ctas">
-              <a class="btn btn-crimson" href="#simulator" id="cta-trigger-attack" data-i18n="cta_attack">▶ Trigger Live $49/tx Attack</a>
+              <a class="btn btn-crimson" href="#execution-architecture" id="cta-trigger-attack" data-i18n="cta_attack">▶ Trigger Live $49/tx Attack</a>
               <a class="btn btn-amber" href="#serve-studio" data-i18n="cta_studio">Configure kintaro serve</a>
               <a class="btn btn-dark-ghost" href="./system-card.html" data-i18n="cta_syscard">Compliance &amp; System Card →</a>
             </div>
@@ -273,7 +271,7 @@
           <div>
             <span class="kicker" data-i18n="arch_kicker">ACT II · LIVE ARCHITECTURE &amp; NETWORK PLACEMENT</span>
             <h2 class="sec-title" data-i18n="arch_title">Where KINTARO Sits &amp; How Every Packet Flows</h2>
-            <p class="sec-lead" data-i18n="arch_lead">Zero KINTARO cloud, zero silent telemetry. Healthy agents pass to Stripe and append to a <code>0600</code> Ed25519 ledger; runaway agents bounce in RAM (~250 µs) without touching Stripe or healthy workloads.</p>
+            <p class="sec-lead" data-i18n="arch_lead">Zero KINTARO cloud, zero silent telemetry. Healthy agents pass to Payment Gateway and append to a <code>0600</code> Ed25519 ledger; runaway agents bounce in RAM (~250 µs) without touching Payment Gateway or healthy workloads.</p>
           </div>
           <div class="arch-toolbar">
             <div class="toggle-group" role="group" aria-label="Transport toggle" data-i18n-aria="attr_aria_1c16bb">
@@ -304,7 +302,7 @@
             <circle class="pkt pkt-green pkt-path-ok2"/>
             <circle class="pkt pkt-red pkt-path-rogue"/>
             <circle class="pkt pkt-red pkt-path-bounce"/>
-            <circle class="pkt pkt-blue pkt-path-stripe"/>
+            <circle class="pkt pkt-blue pkt-path-Payment Gateway"/>
             <circle class="pkt pkt-green pkt-path-ledger"/>
             <circle class="pkt pkt-amber pkt-path-radar"/>
 
@@ -323,7 +321,7 @@
             <text class="arch-txt-red" id="arch-rogue-tag" x="32" y="284" data-i18n="tx_index_9bd16c">⛔ BLOCKED IN RAM (~250 µs)</text>
             <text class="arch-txt-title" x="32" y="304">rogue-agent-alpha</text>
             <text class="arch-txt-sub" id="arch-rogue-sub" x="32" y="322" data-i18n="tx_index_438df6">$49/tx loop → HTTP 503 / 409</text>
-            <text class="arch-txt-sub" x="32" y="338" data-i18n="tx_index_c804cd">Never reaches Stripe API</text>
+            <text class="arch-txt-sub" x="32" y="338" data-i18n="tx_index_c804cd">Never reaches Payment Gateway API</text>
 
             <!-- CENTER: OFFICIAL KINTARO SHIELD NODE -->
             <rect class="arch-node-core" x="455" y="112" width="210" height="166" rx="14"/>
@@ -334,11 +332,11 @@
             <text class="arch-txt-sub" x="560" y="240" text-anchor="middle" data-i18n="tx_index_bce284">0 float64 · PR_SET_DUMPABLE=0</text>
             <text class="arch-txt-sub" x="560" y="258" text-anchor="middle" data-i18n="tx_index_5f1f0c">Pure Go · 0 Kintaro Cloud</text>
 
-            <!-- RIGHT TOP: STRIPE API + WEBHOOKS -->
-            <rect class="arch-node-stripe" x="860" y="54" width="242" height="92" rx="10"/>
+            <!-- RIGHT TOP: Payment Gateway API + WEBHOOKS -->
+            <rect class="arch-node-Payment Gateway" x="860" y="54" width="242" height="92" rx="10"/>
             <text class="arch-txt-blue" x="876" y="76" data-i18n="tx_index_bdf3f8">CONFIGURED EGRESS ONLY</text>
-            <text class="arch-txt-title" x="876" y="96" data-i18n="tx_index_f5e390">Stripe API (-stripe-base-url)</text>
-            <text class="arch-txt-sub" x="876" y="114" data-i18n="tx_index_aab604">https://api.stripe.com (allowed tx)</text>
+            <text class="arch-txt-title" x="876" y="96" data-i18n="tx_index_f5e390">Payment Gateway API (-upstream-base-url)</text>
+            <text class="arch-txt-sub" x="876" y="114" data-i18n="tx_index_aab604">https://api.provider.example (allowed tx)</text>
             <text class="arch-txt-sub" x="876" y="132" data-i18n="tx_index_dc095c">Webhooks ← 127.0.0.1:19473</text>
 
             <!-- RIGHT MIDDLE: DURABLE LEDGER -->
@@ -359,7 +357,7 @@
         <div class="arch-status-bar">
           <div class="arch-step">
             <strong data-i18n="as1_t">1. Local Intercept (:19472 / stdio)</strong>
-            <p data-i18n="as1_d">Every MCP payment call enters KINTARO before touching Stripe keys.</p>
+            <p data-i18n="as1_d">Every MCP payment call enters KINTARO before touching Payment Gateway keys.</p>
           </div>
           <div class="arch-step">
             <strong data-i18n="as2_t">2. Day-1 SHADOW_AUDIT</strong>
@@ -506,7 +504,7 @@
                 <td data-i18n="tx_index_909abb"><strong>48h Weekend API Burn</strong></td>
                 <td><code>$82,314 / 48h</code></td>
                 <td data-i18n="inc4_r">Delayed billing alerts arriving after financial damage</td>
-                <td data-i18n="inc4_c">Inline synchronous pre-execution gate before Stripe call</td>
+                <td data-i18n="inc4_c">Inline synchronous pre-execution gate before Payment Gateway call</td>
               </tr>
               <tr>
                 <td data-i18n="tx_index_83d447"><strong>LiteLLM PyPI (<code>1.82.7/1.82.8</code>) · <code>CVE-2026-59822</code> (CISA KEV) · <code>CVE-2026-33032</code> (MCPwn)</strong></td>
@@ -521,88 +519,83 @@
     </section>
 
     <!-- ==================================================================
-         ACTE IV — LIVE $49/TX SIMULATOR + RADAR COCKPIT + SVG CHART #2
+         ACTE IV — LIVE $49/TX execute + RADAR COCKPIT + SVG CHART #2
          ================================================================== -->
-    <section class="band-dark sec" id="simulator">
-      <div class="wrap">
-        <div class="sec-header">
-          <div>
-            <span class="kicker" data-i18n="sim_kicker">ACT IV · INTERACTIVE $49/TX SMURFING SIMULATOR &amp; RADAR (:19470)</span>
-            <h2 class="sec-title" data-i18n="sim_title">Watch $294,000 Drain in 10 Minutes — Or Stop at $1,000.00</h2>
-            <p class="sec-lead" data-i18n="sim_lead">Playable client-side simulation modeled directly on <code>kintaro demo -plain</code> mechanics (<code>-budget-minor 100000</code> = $1,000.00, <code>HTTP 409</code> replay rejection, <code>HTTP 503</code> budget/kill cutoff).</p>
+    <section class="band-dark sec" id="execution-architecture">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">EXECUTION ARCHITECTURE &amp; DETERMINISTIC PROOF</span>
+          <h2>Closed-Loop Binary Execution &amp; Trust Boundary</h2>
+          <p class="sec-lead">Every outbound call traverses a deterministic <code>int64</code> hot path in RAM (<code>113 µs P50 / 248 µs P99</code>) before any upstream egress, with fail-closed cutoff (<code>HTTP 409/503</code>) and Ed25519 + <code>fsync</code> audit logging.</p>
+        </div>
+
+        <div class="grid-2" style="gap: 1.5rem; margin-bottom: 2rem;">
+          <div class="card">
+            <h3>1. 30-Second Local Real Traffic Harness</h3>
+            <p>Verify the compiled binary, start a local mock upstream on <code>127.0.0.1:19999</code>, and run a deterministic closed-loop cutoff:</p>
+            <pre><code>sha256sum -c SHA256SUMS
+python3 -m http.server 19999 --bind 127.0.0.1 &amp;
+kintaro demo -plain
+kintaro verify ./kintaro_data/ledger.jsonl</code></pre>
           </div>
-          <div class="toggle-group" role="group" aria-label="Simulator execution mode" data-i18n-aria="attr_aria_f25e32">
-            <button type="button" class="toggle-pill active" id="sim-mode-enforce" data-i18n="tx_index_0f1f73">ENFORCE</button>
-            <button type="button" class="toggle-pill" id="sim-mode-shadow" data-i18n="tx_index_64a983">SHADOW_AUDIT</button>
+          <div class="card">
+            <h3>2. Verifiable Offline Ledger Sample</h3>
+            <p>Every allowed or blocked transition is chained with SHA-256 and signed with Ed25519. Verify any exported <code>ledger.jsonl</code> offline in <a href="./verify.html"><code>/verify</code></a> (<code>VERIFIED · EXIT 0</code> / <code>TAMPER DETECTED · EXIT 1</code>).</p>
+            <a class="btn btn-primary" href="./verify.html">Open Offline Verifier (/verify)</a>
           </div>
         </div>
 
-        <div class="sim-controls">
-          <button type="button" class="btn btn-crimson" id="sim-btn-smurf" data-i18n="sim_b1">▶ Run $49/tx Smurfing Attack (10 req/s)</button>
-          <button type="button" class="btn btn-amber" id="sim-btn-replay" data-i18n="sim_b2">⚡ Fire Replay Storm (50 × $250 → HTTP 409)</button>
-          <button type="button" class="btn btn-dark-ghost" id="sim-btn-kill" data-i18n="sim_b3">⛔ Escalate Kill-Switch (L0→L1→L2)</button>
-          <button type="button" class="btn btn-emerald" id="sim-btn-reset" data-i18n="sim_b4">↻ Resume / Reset</button>
+        <div class="grid-2" style="gap: 1.5rem; margin-bottom: 2rem;">
+          <div class="card">
+            <h3>Schematic A — Execution Pipeline &amp; Trust Boundary</h3>
+            <svg viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="Execution Pipeline and Loopback Trust Boundary" style="width:100%;height:auto;">
+              <rect x="8" y="8" width="420" height="184" rx="6" fill="none" stroke="currentColor" stroke-dasharray="4 4"/>
+              <text x="18" y="26" font-size="11" font-weight="700" fill="currentColor">TRUST BOUNDARY · LOOPBACK 127.0.0.1</text>
+              <rect x="20" y="55" width="110" height="50" rx="4" fill="none" stroke="currentColor"/>
+              <text x="75" y="84" text-anchor="middle" font-size="11" fill="currentColor">Caller / Agent</text>
+              <rect x="160" y="55" width="120" height="50" rx="4" fill="none" stroke="currentColor"/>
+              <text x="220" y="78" text-anchor="middle" font-size="11" fill="currentColor">Gateway :19472</text>
+              <text x="220" y="94" text-anchor="middle" font-size="10" fill="currentColor">Zero TLS MITM</text>
+              <rect x="305" y="55" width="110" height="50" rx="4" fill="none" stroke="currentColor"/>
+              <text x="360" y="78" text-anchor="middle" font-size="11" fill="currentColor">RAM int64</text>
+              <text x="360" y="94" text-anchor="middle" font-size="10" fill="currentColor">113 µs P50</text>
+              <rect x="460" y="55" width="160" height="50" rx="4" fill="none" stroke="currentColor"/>
+              <text x="540" y="78" text-anchor="middle" font-size="11" fill="currentColor">UNTRUSTED WAN</text>
+              <text x="540" y="94" text-anchor="middle" font-size="10" fill="currentColor">Upstream HTTPS</text>
+              <rect x="160" y="130" width="255" height="44" rx="4" fill="none" stroke="currentColor"/>
+              <text x="287" y="156" text-anchor="middle" font-size="11" fill="currentColor">Ed25519 + fsync (12.8–13.8 ms SATA)</text>
+            </svg>
+          </div>
+          <div class="card">
+            <h3>Schematic B — Provider-Agnostic Topology</h3>
+            <svg viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="Provider-Agnostic Gateway Topology" style="width:100%;height:auto;">
+              <rect x="20" y="20" width="180" height="44" rx="4" fill="none" stroke="currentColor"/>
+              <text x="110" y="46" text-anchor="middle" font-size="11" fill="currentColor">General HTTP / API</text>
+              <rect x="20" y="78" width="180" height="44" rx="4" fill="none" stroke="currentColor"/>
+              <text x="110" y="104" text-anchor="middle" font-size="11" fill="currentColor">Any Payment Gateway</text>
+              <rect x="20" y="136" width="180" height="44" rx="4" fill="none" stroke="currentColor"/>
+              <text x="110" y="162" text-anchor="middle" font-size="11" fill="currentColor">AI Agents / MCP Tools</text>
+              <rect x="250" y="65" width="170" height="70" rx="4" fill="none" stroke="currentColor"/>
+              <text x="335" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">KINTARO :19472</text>
+              <text x="335" y="114" text-anchor="middle" font-size="10" fill="currentColor">Radar :19470 · Events :19473</text>
+              <rect x="460" y="78" width="160" height="44" rx="4" fill="none" stroke="currentColor"/>
+              <text x="540" y="104" text-anchor="middle" font-size="11" fill="currentColor">Explicit Egress</text>
+            </svg>
+          </div>
         </div>
 
-        <div class="sim-duel" aria-live="polite">
-          <article class="sim-panel sim-panel-bad">
-            <div class="sim-panel-head">
-              <h3 data-i18n="sim_without">Without KINTARO (Direct Stripe Key)</h3>
-              <span class="val-red mono" data-i18n="sim_blocked_init">$0 BLOCKED</span>
-            </div>
-            <div class="sim-big-num val-red tabular" id="sim-unprotected-spend">$0.00</div>
-            <div class="sim-metrics">
-              <div class="sim-metric" data-i18n="tx_index_17e46b"><span>RATE</span><strong class="val-red" id="sim-unprotected-rate">$0/min</strong></div>
-              <div class="sim-metric" data-i18n="tx_index_4a54b3"><span>10-MIN PROJ.</span><strong class="val-red" id="sim-unprotected-proj">$294,000.00</strong></div>
-              <div class="sim-metric" data-i18n="tx_index_9779e8"><span>HTTP BLOCKED</span><strong class="val-red">0</strong></div>
-            </div>
-            <div class="sim-log" id="sim-log-bad" data-i18n="tx_index_d1a7a1">Ready. Press "Run $49/tx Smurfing Attack" to simulate an unbounded Stripe loop.</div>
-          </article>
-
-          <article class="sim-panel sim-panel-good">
-            <div class="sim-panel-head">
-              <h3 data-i18n="sim_with">With kintaro serve + Radar (:19470)</h3>
-              <span class="val-amber mono" id="sim-ks-badge" data-i18n="tx_index_b7a3e5">KS: L0 · ENFORCE</span>
-            </div>
-            <div class="sim-big-num val-green tabular" id="sim-saved-capital" data-i18n="sim_saved_init">$0.00 saved</div>
-            <div class="sim-metrics">
-              <div class="sim-metric" data-i18n="tx_index_421c27"><span>CAP (INT64)</span><strong class="val-amber">100000 ¢ ($1,000)</strong></div>
-              <div class="sim-metric" data-i18n="tx_index_519e1f"><span>HTTP 409 / 503</span><strong class="val-green" id="sim-blocked-count">0 / 0</strong></div>
-              <div class="sim-metric" data-i18n="tx_index_584afd"><span>HEALTHY CUT</span><strong class="val-green" id="sim-healthy-cut">0</strong></div>
-            </div>
-            <div class="radar-agents">
-              <div class="radar-row" id="radar-ok1" data-i18n="tx_index_e1e21f"><span>agent-billing-ok</span><span class="val-green">● ALLOWED · 10.9 ms</span></div>
-              <div class="radar-row" id="radar-ok2" data-i18n="tx_index_055328"><span>agent-support-ok</span><span class="val-green">● ALLOWED · 10.5 ms</span></div>
-              <div class="radar-row" id="radar-rogue" data-i18n="tx_index_599665"><span>rogue-agent-alpha</span><span class="val-amber" id="radar-rogue-state">● ARMED · 0/100000 ¢</span></div>
-            </div>
-            <div class="sim-log" id="sim-log-good" data-i18n="tx_index_e8c14b">Loopback cockpit bound on 127.0.0.1:19470. Waiting for traffic...</div>
-          </article>
-        </div>
-
-        <!-- SVG CHART #2: Smurfing Hemorrhage Curve vs Flat KINTARO Ceiling -->
-        <div class="chart-box">
-          <h3 data-i18n="chart2_title">Chart 2 — 10-Minute Smurfing Hemorrhage ($49/tx × 10 req/s) vs KINTARO Hard Cap ($1,000.00)</h3>
-          <svg class="chart-svg" viewBox="0 0 960 220" role="img" aria-label="10-minute cumulative spend curve without KINTARO reaching 294000 dollars versus flat KINTARO ceiling at 1000 dollars" data-i18n-aria="attr_aria_563d2b">
-            <rect x="0" y="0" width="960" height="220" fill="#06090F" rx="8"/>
-            <line x1="72" y1="24" x2="72" y2="184" stroke="#334155"/>
-            <line x1="72" y1="184" x2="920" y2="184" stroke="#334155"/>
-            <line x1="72" y1="42" x2="920" y2="42" stroke="#1E293B" stroke-dasharray="4 4"/>
-            <line x1="72" y1="113" x2="920" y2="113" stroke="#1E293B" stroke-dasharray="4 4"/>
-            <text x="14" y="46" fill="#94A3B8" font-size="11">$294k</text>
-            <text x="14" y="117" fill="#94A3B8" font-size="11">$147k</text>
-            <text x="34" y="187" fill="#94A3B8" font-size="11">$0</text>
-            <text x="72" y="205" fill="#94A3B8" font-size="11">0m</text>
-            <text x="488" y="205" fill="#94A3B8" font-size="11">5m ($147,000)</text>
-            <text x="860" y="205" fill="#94A3B8" font-size="11">10m ($294,000)</text>
-            <!-- Red hemorrhage line -->
-            <polyline fill="none" stroke="#EF4444" stroke-width="3.5" points="72,184 920,42"/>
-            <circle cx="920" cy="42" r="5" fill="#EF4444"/>
-            <text x="700" y="34" fill="#F87171" font-size="12" font-weight="800" data-i18n="tx_index_7d6674">Unprotected: $294,000 drained</text>
-            <!-- Emerald flat ceiling -->
-            <polyline fill="none" stroke="#10B981" stroke-width="3.5" points="72,184 82,181 920,181"/>
-            <circle cx="82" cy="181" r="4.5" fill="#F59E0B"/>
-            <text x="108" y="172" fill="#34D399" font-size="12" font-weight="800" data-i18n="tx_index_8ace8a">KINTARO Cap: $1,000.00 ceiling hit at t=2.04s → HTTP 503 ($293,000 saved)</text>
-          </svg>
+        <div class="table-wrap">
+          <table style="font-variant-numeric: tabular-nums;">
+            <thead>
+              <tr><th>Stage</th><th>Subsystem</th><th>Loopback Port / Mechanism</th><th>Measured Latency</th><th>Failure Mode</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Ingress</td><td>MCP / HTTP Gateway</td><td><code>127.0.0.1:19472</code></td><td><code>11 µs P50 / 27 µs P99</code></td><td>Fail-closed <code>HTTP 503</code></td></tr>
+              <tr><td>2. Policy</td><td>RAM Circuit-Breaker</td><td><code>int64</code> L0→L1→L2</td><td><code>113 µs P50 / 248 µs P99</code></td><td>Replay <code>HTTP 409</code> / Cap <code>HTTP 503</code></td></tr>
+              <tr><td>3. Commit</td><td>Forensic Ledger</td><td>Ed25519 + <code>fsync()</code></td><td><code>12.8–13.8 ms</code> (SATA P50)</td><td><code>TAMPER DETECTED · EXIT 1</code></td></tr>
+              <tr><td>4. Control</td><td>Local Radar &amp; Events</td><td><code>127.0.0.1:19470</code> / <code>:19473</code></td><td>Loopback-only</td><td>Manual Kill-Switch <code>L2</code></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -706,8 +699,8 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
               <input id="st-mcp-addr" type="text" value="127.0.0.1:19472">
             </div>
             <div class="field">
-              <label for="st-stripe-url" data-i18n="tx_index_f2691d"><span>-stripe-base-url</span><span>Explicit HTTPS egress</span></label>
-              <input id="st-stripe-url" type="text" value="https://api.stripe.com">
+              <label for="st-Payment Gateway-url" data-i18n="tx_index_f2691d"><span>-upstream-base-url</span><span>Explicit HTTPS egress</span></label>
+              <input id="st-Payment Gateway-url" type="text" value="https://api.provider.example">
             </div>
             <div class="field">
               <label for="st-datadir" data-i18n="tx_index_58f14a"><span>-data-dir</span><span>0600 JSONL ledger dir</span></label>
@@ -715,7 +708,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
             </div>
             <label class="field-check">
               <input type="checkbox" id="st-webhooks" checked>
-              <span data-i18n="tx_index_e167e3">Include <code>-webhook-addr 127.0.0.1:19473</code> &amp; <code>-stripe-webhook-file ./stripe_whsec.key</code></span>
+              <span data-i18n="tx_index_e167e3">Include <code>-webhook-addr 127.0.0.1:19473</code> &amp; <code>-webhook-secret-file ./stripe_whsec.key</code></span>
             </label>
             <label class="field-check">
               <input type="checkbox" id="st-token" checked>
@@ -738,7 +731,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
 
             <div class="port-pills">
               <div class="port-pill" data-i18n="tx_index_3fc7e0"><strong id="p-mcp">127.0.0.1:19472</strong><span>MCP Proxy (POST /mcp)</span></div>
-              <div class="port-pill" data-i18n="tx_index_73d6eb"><strong id="p-webhook">127.0.0.1:19473</strong><span>Stripe Webhooks</span></div>
+              <div class="port-pill" data-i18n="tx_index_73d6eb"><strong id="p-webhook">127.0.0.1:19473</strong><span>Provider-Agnostic Billing, Payment & Event Webhook Listener</span></div>
               <div class="port-pill" data-i18n="tx_index_3e5e09"><strong>127.0.0.1:19470</strong><span>Radar UI · Telemetry · Kill-Switch</span></div>
             </div>
           </div>
@@ -801,7 +794,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
           <article class="std-card"><strong data-i18n="tx_index_1ae9ca">NIST AI RMF &amp; CSF 2.0</strong><span data-i18n="tx_index_5df1f3">GOVERN / PROTECT</span><p data-i18n="s_nist">Deterministic guardrails, SHADOW_AUDIT dry-run &amp; measurable containment.</p></article>
           <article class="std-card"><strong data-i18n="tx_index_f45a19">OWASP LLM 2025 / Agentic 2026</strong><span data-i18n="tx_index_1815b8">ASI01–ASI10</span><p data-i18n="s_owasp">Mitigates excessive agency, unbounded consumption &amp; tool replay loops.</p></article>
           <article class="std-card"><strong data-i18n="tx_index_8c2ecd">NSA MCP Advisory</strong><span data-i18n="tx_index_f2174b">May 2026</span><p data-i18n="s_nsa">Loopback-only MCP control plane, stdio support &amp; non-loopback rejection (exit 2).</p></article>
-          <article class="std-card"><strong data-i18n="tx_index_79d7ae">Stripe UETA &amp; MCP</strong><span data-i18n="tx_index_2393ea">Jan 6 &amp; Jan 11, 2027</span><p data-i18n="s_stripe">Pre-execution spend caps &amp; 48h evidentiary BlackBox under agentic liability rules.</p></article>
+          <article class="std-card"><strong data-i18n="tx_index_79d7ae">Agentic Liability UETA &amp; MCP</strong><span data-i18n="tx_index_2393ea">Jan 6 &amp; Jan 11, 2027</span><p data-i18n="s_Payment Gateway">Pre-execution spend caps &amp; 48h evidentiary BlackBox under agentic liability rules.</p></article>
           <article class="std-card"><strong data-i18n="tx_index_7fe0c1">CCPA / CPRA</strong><span data-i18n="tx_index_d4fb06">Zero Data Sale</span><p data-i18n="s_ccpa">No external telemetry, no visitor tracking, local-first execution.</p></article>
           <article class="std-card"><strong data-i18n="tx_index_71c7d2">Cyber Insurance 2026</strong><span data-i18n="tx_index_14c2bf">Underwriting Readiness</span><p data-i18n="s_ins">Hard financial blast-radius cap + cryptographic proof of containment.</p></article>
         </div>
@@ -848,13 +841,13 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
                 <td>No</td>
               </tr>
               <tr>
-                <td data-i18n="tx_index_fc8dd1">Stripe Dashboard / Radar Rules</td>
+                <td data-i18n="tx_index_fc8dd1">Upstream Provider Dashboard / Rules</td>
                 <td data-i18n="tx_index_ea8148">Async / post-tx</td>
-                <td data-i18n="tx_index_76705e">Stripe-side</td>
+                <td data-i18n="tx_index_76705e">Provider-side</td>
                 <td>No</td>
                 <td>No</td>
                 <td>No</td>
-                <td data-i18n="tx_index_d09e7b">Stripe fees</td>
+                <td data-i18n="tx_index_d09e7b">Provider fees</td>
                 <td>N/A</td>
                 <td>No</td>
               </tr>
@@ -955,7 +948,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
         <div class="serenity-grid">
           <article class="serenity-card"><h3 data-i18n="ser1_t">Pure Go (CGO_ENABLED=0)</h3><p data-i18n="ser1_d">9,416,856 B Linux amd64 &amp; &lt; 10 MB macOS arm64 static binary. Zero PyPI, zero npm, zero hidden runtime or interpreter.</p></article>
           <article class="serenity-card"><h3 data-i18n="ser2_t">PR_SET_DUMPABLE=0 &amp; 0600</h3><p data-i18n="ser2_d">Linux anti-memory-dump hardening enabled by default; keys and JSONL ledgers strictly enforced at 0600.</p></article>
-          <article class="serenity-card"><h3 data-i18n="ser3_t">0 Cloud · Transparent Egress</h3><p data-i18n="ser3_d">No KINTARO servers or background beacons. Only your explicitly configured Stripe API URL leaves the host.</p></article>
+          <article class="serenity-card"><h3 data-i18n="ser3_t">0 Cloud · Transparent Egress</h3><p data-i18n="ser3_d">No KINTARO servers or background beacons. Only your explicitly configured Payment Gateway API URL leaves the host.</p></article>
           <article class="serenity-card"><h3 data-i18n="ser4_t">Offline Browser Verifier</h3><p data-i18n="ser4_d">Inspect any <code>ledger.jsonl</code> locally in <a href="./verify.html"><code>/verify.html</code></a> with CSP <code>connect-src 'none'</code>.</p></article>
         </div>
 

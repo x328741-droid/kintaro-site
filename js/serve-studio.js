@@ -7,7 +7,7 @@
   const elBudgetHuman = document.getElementById("st-budget-human");
   const elTransport = document.getElementById("st-transport");
   const elMcpAddr = document.getElementById("st-mcp-addr");
-  const elStripeUrl = document.getElementById("st-stripe-url");
+  const elStripeUrl = document.getElementById("st-Payment Gateway-url");
   const elDataDir = document.getElementById("st-datadir");
   const elWebhooks = document.getElementById("st-webhooks");
   const elToken = document.getElementById("st-token");
@@ -22,7 +22,7 @@
     const budget = Math.max(100, parseInt(elBudget.value || "100000", 10));
     const transport = elTransport.value;
     const mcpAddr = elMcpAddr.value.trim() || "127.0.0.1:19472";
-    const stripeUrl = elStripeUrl.value.trim() || "https://api.stripe.com";
+    const stripeUrl = elStripeUrl.value.trim() || "https://api.provider.example";
     const dataDir = elDataDir.value.trim() || "./kintaro_data";
 
     elBudgetHuman.textContent = "$" + (budget / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -43,12 +43,12 @@
     }
 
     parts.push(`-data-dir ${dataDir}`);
-    parts.push(`-stripe-base-url ${stripeUrl}`);
-    parts.push("-stripe-key-file ./stripe.key");
+    parts.push(`-upstream-base-url ${stripeUrl}`);
+    parts.push("-provider-key-file ./Payment Gateway.key");
 
     if (elWebhooks.checked) {
       parts.push("-webhook-addr 127.0.0.1:19473");
-      parts.push("-stripe-webhook-file ./stripe_whsec.key");
+      parts.push("-webhook-secret-file ./stripe_whsec.key");
       if (pWebhook) pWebhook.textContent = "127.0.0.1:19473 (active)";
     } else if (pWebhook) {
       pWebhook.textContent = "127.0.0.1:19473 (default)";
