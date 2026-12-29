@@ -1282,7 +1282,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var paused = reduced || (src ? src.classList.contains("is-paused") : false);
         var shadow = src ? src.classList.contains("mode-shadow") : false;
-        ["arch-stage-a", "arch-stage-b"].forEach(function (id) {
+        ["arch-stage", "arch-stage-a", "arch-stage-b"].forEach(function (id) {
           var elStage = document.getElementById(id);
           if (!elStage) return;
           elStage.classList.toggle("is-paused", paused);
