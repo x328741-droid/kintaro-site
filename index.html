@@ -550,65 +550,33 @@ kintaro verify ./kintaro_data/ledger.jsonl</pre>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:2rem;">
           <div class="chart-box">
             <h3>Schematic A — Execution Pipeline &amp; Trust Boundary</h3>
-            <div class="shield-arch-card" role="region" aria-label="Execution Pipeline and Loopback Trust Boundary">
-              <div class="shield-arch-kicker">TRUST BOUNDARY · LOOPBACK 127.0.0.1</div>
-              <div class="shield-arch-grid">
-                <div class="shield-col">
-                  <div class="shield-node">
-                    <span class="shield-node-title">agent-billing-ok</span>
-                    <span class="shield-node-meta">ACTIVE · int64 budget</span>
-                  </div>
-                  <div class="shield-node">
-                    <span class="shield-node-title">agent-support-ok</span>
-                    <span class="shield-node-meta">ACTIVE · int64 budget</span>
-                  </div>
-                  <div class="shield-node shield-node-danger">
-                    <span class="shield-node-title">rogue-agent-alpha</span>
-                    <span class="shield-node-meta">BLOCKED · 113 µs P50</span>
-                  </div>
+            <div class="trust-boundary" role="region" aria-label="Execution Pipeline and Loopback Trust Boundary">
+              <div class="trust-boundary-label">TRUST BOUNDARY · LOOPBACK 127.0.0.1</div>
+              <div class="trust-pipeline-grid">
+                <div class="pipeline-node">
+                  <span class="pipeline-node-tag">Ingress</span>
+                  <strong class="pipeline-node-title">Caller / Agent</strong>
+                  <span class="pipeline-node-meta">stdio / HTTP</span>
                 </div>
-
-                <div class="shield-col shield-col-center">
-                  <div class="shield-core">
-                    <span class="shield-core-badge">KINTARO SHIELD</span>
-                    <strong class="shield-core-title">127.0.0.1:19472/mcp</strong>
-                    <span class="shield-core-meta">Zero TLS MITM · RAM int64</span>
-                  </div>
+                <div class="pipeline-node">
+                  <span class="pipeline-node-tag">Proxy</span>
+                  <strong class="pipeline-node-title">Gateway :19472</strong>
+                  <span class="pipeline-node-meta">Zero TLS MITM</span>
                 </div>
-
-                <div class="shield-col">
-                  <div class="shield-node">
-                    <span class="shield-node-title">Egress configuré :19473</span>
-                    <span class="shield-node-meta">Explicit Upstream HTTPS</span>
-                  </div>
-                  <div class="shield-node">
-                    <span class="shield-node-title">Durable Audit ledger.jsonl</span>
-                    <span class="shield-node-meta">Ed25519 + fsync · 12.8–13.8 ms SATA</span>
-                  </div>
+                <div class="pipeline-node">
+                  <span class="pipeline-node-tag">Hot Path</span>
+                  <strong class="pipeline-node-title">RAM int64</strong>
+                  <span class="pipeline-node-meta">113 µs P50</span>
+                </div>
+                <div class="pipeline-node pipeline-node-wan">
+                  <span class="pipeline-node-tag">Egress</span>
+                  <strong class="pipeline-node-title">UNTRUSTED WAN</strong>
+                  <span class="pipeline-node-meta">Upstream HTTPS</span>
                 </div>
               </div>
-
-              <div class="shield-control-bar">
-                Loopback Control Plane :19470 / Zero KINTARO Cloud
-              </div>
-
-              <div class="shield-steps-grid">
-                <div class="shield-step">
-                  <span class="shield-step-num">1</span>
-                  <span class="shield-step-text">Ingress :19472</span>
-                </div>
-                <div class="shield-step">
-                  <span class="shield-step-num">2</span>
-                  <span class="shield-step-text">RAM int64</span>
-                </div>
-                <div class="shield-step">
-                  <span class="shield-step-num">3</span>
-                  <span class="shield-step-text">Ed25519 + fsync</span>
-                </div>
-                <div class="shield-step">
-                  <span class="shield-step-num">4</span>
-                  <span class="shield-step-text">Radar :19470</span>
-                </div>
+              <div class="trust-commit-bar">
+                <span>Ed25519 + fsync</span>
+                <code>12.8–13.8 ms SATA</code>
               </div>
             </div>
           </div>
