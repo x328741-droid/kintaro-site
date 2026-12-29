@@ -551,13 +551,23 @@ kintaro verify ./kintaro_data/ledger.jsonl</pre>
           <div class="chart-box">
             <h3>Schematic A — Execution Pipeline &amp; Trust Boundary</h3>
             <div class="arch-stage" id="arch-stage-a" role="region" aria-label="Execution Pipeline and Loopback Trust Boundary">
-              <svg class="arch-svg" viewBox="0 0 640 276" aria-hidden="false"></svg>
+              <svg class="arch-svg" viewBox="0 0 640 276" aria-hidden="false">
+                <rect class="arch-node-core" x="202" y="62" width="140" height="72" rx="10"/>
+                <text class="arch-txt-amber" x="272" y="81" text-anchor="middle">KINTARO SHIELD</text>
+                <text class="arch-txt-title" x="272" y="99" text-anchor="middle">127.0.0.1:19472/mcp</text>
+                <text class="arch-txt-sub" x="272" y="115" text-anchor="middle">RAM int64 · 113 µs P50</text>
+                <text class="arch-txt-sub" x="272" y="128" text-anchor="middle">Ed25519 + fsync · 12.8–13.8 ms SATA</text>
+              </svg>
             </div>
           </div>
           <div class="chart-box">
             <h3>Schematic B — Provider-Agnostic Topology</h3>
             <div class="arch-stage" id="arch-stage-b" role="region" aria-label="Provider-Agnostic Gateway Topology">
-              <svg class="arch-svg" viewBox="0 0 640 210" aria-hidden="false"></svg>
+              <svg class="arch-svg" viewBox="0 0 640 210" aria-hidden="false">
+                <rect class="arch-node-core" x="242" y="64" width="172" height="74" rx="10"/>
+                <text class="arch-txt-amber" x="328" y="94" text-anchor="middle">KINTARO :19472</text>
+                <text class="arch-txt-sub" x="328" y="114" text-anchor="middle">Radar :19470 · Events :19473</text>
+              </svg>
             </div>
           </div>
         </div>
@@ -1243,6 +1253,7 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
           if (!host || host.dataset.hydrated === "1") return;
           var svg = host.querySelector("svg.arch-svg");
           if (!svg) return;
+          while (svg.firstChild) svg.removeChild(svg.firstChild);
           svg.setAttribute("viewBox", cfg.viewBox);
           if (cfg.boundary) {
             svg.appendChild(el("rect", { class: "arch-node-loop", x: cfg.boundary.x, y: cfg.boundary.y, width: cfg.boundary.w, height: cfg.boundary.h, rx: 12 }));
