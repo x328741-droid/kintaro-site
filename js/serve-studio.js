@@ -44,11 +44,11 @@
 
     parts.push(`-data-dir ${dataDir}`);
     parts.push(`-upstream-base-url ${stripeUrl}`);
-    parts.push("-provider-key-file ./Payment Gateway.key");
+    parts.push("-provider-key-file ./provider.key");
 
     if (elWebhooks.checked) {
       parts.push("-webhook-addr 127.0.0.1:19473");
-      parts.push("-webhook-secret-file ./stripe_whsec.key");
+      parts.push("-webhook-secret-file ./webhook_secret.key");
       if (pWebhook) pWebhook.textContent = "127.0.0.1:19473 (active)";
     } else if (pWebhook) {
       pWebhook.textContent = "127.0.0.1:19473 (default)";

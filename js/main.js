@@ -372,3 +372,29 @@
     });
   }
 })();
+
+// 1-click Copy button on <pre><code> blocks
+(function () {
+  if (typeof document === "undefined") return;
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("pre > code").forEach(function (codeEl) {
+      var pre = codeEl.parentElement;
+      if (!pre || pre.querySelector(".code-copy-btn")) return;
+      pre.classList.add("has-copy-btn");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "code-copy-btn";
+      btn.textContent = "Copy";
+      btn.addEventListener("click", function () {
+        var text = codeEl.textContent || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = "Copied ✓";
+            setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+          });
+        }
+      });
+      pre.appendChild(btn);
+    });
+  });
+})();
