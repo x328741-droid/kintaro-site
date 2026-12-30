@@ -281,18 +281,6 @@
     });
   }
 
-  const bbBtn = document.getElementById("bb-toggle-btn");
-  const bbPre = document.getElementById("bb-json");
-  if (bbBtn && bbPre) {
-    const fullJson = bbPre.textContent;
-    const summaryText = "INCIDENT ID : INC-001 | SCHEMA : kintaro.incident-pack.v1\nLEDGER VERIFIED : true (18 entries, seq 1..18)\nRULE VIOLATED : TX_CAP_EXCEEDED\nTARGET : Seq #18 [PAYMENT_COMMITTED] agent-treasury-03 (1500 eur)\nMERKLE ROOT : a46a19da22e242b81e7465cf1c87315b4f3a155e7e26b449af97a41917bd733b (depth=2, verified=true)";
-    let isRaw = true;
-    bbBtn.addEventListener("click", () => {
-      isRaw = !isRaw;
-      bbBtn.setAttribute("aria-expanded", String(isRaw));
-      bbPre.textContent = isRaw ? fullJson : summaryText;
-    });
-  }
 
   // Animated Support Button flip + Transparency & Support Modal
   const supportBtn = document.getElementById("nav-support-btn");

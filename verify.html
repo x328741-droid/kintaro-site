@@ -160,7 +160,7 @@
         <label class="sr-only" for="ver-textarea" data-i18n="tx_verify_295961">Ledger JSONL content</label>
         <textarea class="verify-textarea" id="ver-textarea" spellcheck="false" placeholder="Paste ledger.jsonl lines here or click 'Load Valid Demo Ledger'..." data-i18n-placeholder="attr_ph_ee24ed"></textarea>
 
-        <div class="tamper-banner is-ok" id="ver-result" aria-live="polite" data-i18n="tx_verify_602a3f">
+        <div class="tamper-banner is-ok" id="ver-result" aria-live="polite">
           <span id="ver-result-title">READY · Load a ledger to run offline SHA-256 verification.</span>
           <span class="tabular" id="ver-result-meta">EXIT —</span>
         </div>
@@ -168,7 +168,7 @@
         <pre class="studio-pre" id="ver-report">Waiting for ledger input...</pre>
 
         <div class="challenge-box">
-          <h3 data-i18n="ver_ci_title">Production CI Verification (Binary CLI — Full Ed25519 + StateSeal 171 B)</h3>
+          <h3 data-i18n="ver_ci_title">Production CI Verification (Binary CLI — Full Ed25519 Audit)</h3>
           <p data-i18n="ver_ci_desc">For strict cryptographic signature enforcement in CI pipelines, run the compiled binary directly (returns exit <code>0</code> valid, <code>1</code> tamper, <code>2</code> config/I/O error):</p>
           <div class="code-copy-box">
             <code id="ver-ci-cmd">kintaro verify -mode full-audit -require-ed25519 -pubkey-hex &lt;64-char-ed25519-pubkey&gt; ledger.jsonl</code>

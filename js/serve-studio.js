@@ -7,7 +7,7 @@
   const elBudgetHuman = document.getElementById("st-budget-human");
   const elTransport = document.getElementById("st-transport");
   const elMcpAddr = document.getElementById("st-mcp-addr");
-  const elStripeUrl = document.getElementById("st-Payment Gateway-url");
+  const elUpstreamUrl = document.getElementById("st-upstream-url");
   const elDataDir = document.getElementById("st-datadir");
   const elWebhooks = document.getElementById("st-webhooks");
   const elToken = document.getElementById("st-token");
@@ -22,7 +22,7 @@
     const budget = Math.max(100, parseInt(elBudget.value || "100000", 10));
     const transport = elTransport.value;
     const mcpAddr = elMcpAddr.value.trim() || "127.0.0.1:19472";
-    const stripeUrl = elStripeUrl.value.trim() || "https://api.provider.example";
+    const upstreamUrl = (elUpstreamUrl && elUpstreamUrl.value.trim()) || "https://api.provider.example";
     const dataDir = elDataDir.value.trim() || "./kintaro_data";
 
     elBudgetHuman.textContent = "$" + (budget / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -43,7 +43,7 @@
     }
 
     parts.push(`-data-dir ${dataDir}`);
-    parts.push(`-upstream-base-url ${stripeUrl}`);
+    parts.push(`-upstream-base-url ${upstreamUrl}`);
     parts.push("-provider-key-file ./provider.key");
 
     if (elWebhooks.checked) {

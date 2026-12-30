@@ -1,0 +1,300 @@
+/* ==========================================================================
+   KINTARO Founder Editorial Modal ("CEO Magazine" Layout · .knt-fm-*)
+   Uses site :root tokens (--dark, --dark-deep, --amber, --sans, --mono)
+   ========================================================================== */
+body.knt-fm-open {
+  overflow: hidden;
+}
+
+.knt-fm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  background: rgba(0, 0, 0, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.knt-fm-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.knt-fm-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--dark, #0D1117);
+  color: var(--dark-text, #F0F6FC);
+  border: 1px solid var(--dark-border, rgba(255, 255, 255, 0.1));
+  border-radius: 16px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+  padding: clamp(1.5rem, 3.8vw, 3rem);
+  font-family: var(--sans, system-ui, sans-serif);
+}
+
+.knt-fm-dialog::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--amber, #F59E0B), var(--amber-hover, #D97706), transparent);
+}
+
+.knt-fm-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--dark-border-strong, rgba(255, 255, 255, 0.18));
+  background: var(--dark-deep, #06090F);
+  color: var(--dark-text, #F0F6FC);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.knt-fm-close:hover,
+.knt-fm-close:focus-visible {
+  border-color: var(--amber, #F59E0B);
+  color: var(--amber, #F59E0B);
+  background: var(--amber-glow, rgba(245, 158, 11, 0.14));
+  outline: 2px solid var(--amber, #F59E0B);
+  outline-offset: 2px;
+}
+
+/* Stage 1: Masthead */
+.knt-fm-masthead {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.2vw, 2.5rem);
+  align-items: center;
+}
+
+.knt-fm-portrait-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.knt-fm-photo-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--dark-deep, #06090F);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.knt-fm-photo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, transparent 60%, rgba(6, 9, 15, 0.7) 100%);
+}
+
+.knt-fm-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.knt-fm-cartouche {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.knt-fm-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--dark-text, #F0F6FC);
+  letter-spacing: -0.01em;
+}
+
+.knt-fm-role {
+  font-size: 0.84rem;
+  color: var(--dark-muted, #94A3B8);
+}
+
+.knt-fm-motto {
+  margin-top: 0.25rem;
+  font-family: var(--mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber, #F59E0B);
+}
+
+.knt-fm-headline-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.knt-fm-kicker {
+  font-family: var(--mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber, #F59E0B);
+}
+
+.knt-fm-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--dark-text, #F0F6FC);
+}
+
+.knt-fm-quote {
+  margin: 0.25rem 0 0;
+  padding: 0.35rem 0 0.35rem 1.15rem;
+  border-left: 2px solid var(--amber, #F59E0B);
+  font-size: clamp(1.04rem, 1.65vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #E2E8F0;
+}
+
+/* Editorial Rule */
+.knt-fm-rule {
+  height: 1px;
+  width: 100%;
+  background: var(--dark-border, rgba(255, 255, 255, 0.1));
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0;
+}
+
+/* Stage 2: Two-column magazine body */
+.knt-fm-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 3.5vw, 2.25rem);
+  align-items: start;
+}
+
+.knt-fm-col h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber, #F59E0B);
+}
+
+.knt-fm-col p {
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: #CBD5E1;
+}
+
+.knt-fm-col p:last-child {
+  margin-bottom: 0;
+}
+
+/* Stage 3: Typographic benchmarks strip */
+.knt-fm-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--dark-border, rgba(255, 255, 255, 0.1));
+  border-bottom: 1px solid var(--dark-border, rgba(255, 255, 255, 0.1));
+}
+
+.knt-fm-stat {
+  padding: 0 1rem;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--dark-text, #F0F6FC);
+  border-right: 1px solid var(--dark-border, rgba(255, 255, 255, 0.1));
+}
+
+.knt-fm-stat:last-child {
+  border-right: none;
+}
+
+/* Stage 4: Handwritten Signature */
+.knt-fm-sig-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 1.5rem;
+  text-align: right;
+}
+
+.knt-fm-sig-svg {
+  width: 170px;
+  height: 54px;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.knt-fm-sig-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--dark-text, #F0F6FC);
+}
+
+.knt-fm-sig-role {
+  font-size: 0.78rem;
+  color: var(--dark-muted, #94A3B8);
+}
+
+@media (max-width: 768px) {
+  .knt-fm-masthead {
+    grid-template-columns: 1fr;
+  }
+  .knt-fm-photo-wrap {
+    max-width: 200px;
+  }
+  .knt-fm-body {
+    grid-template-columns: 1fr;
+  }
+  .knt-fm-stats {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .knt-fm-stat {
+    border-right: none;
+    padding: 0.25rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knt-fm-backdrop,
+  .knt-fm-close {
+    transition: none;
+  }
+}

@@ -118,6 +118,7 @@
   <script src="./js/i18n.js?v=boost3" defer></script>
   <script src="./js/main.js?v=boost3" defer></script>
   <script src="./js/serve-studio.js?v=boost5" defer></script>
+  <link rel="stylesheet" href="css/founder-modal.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -130,6 +131,7 @@
       </a>
 
       <div class="nav-links" id="nav-links">
+        <a href="#about-founder" data-founder-open="true" data-i18n="nav_about">About</a>
         <a href="./index.html" aria-current="page" data-i18n="nav_product">Product</a>
         <a href="./index.html#architecture" data-i18n="nav_arch">Architecture</a>
         <a href="./index.html#pricing" data-i18n="nav_pricing">Licensing</a>
@@ -196,7 +198,7 @@
           <div>
             <span class="kicker" data-i18n="hero_kicker">PURE GO (CGO_ENABLED=0) · 0 FLOAT64 · LOCAL MCP &amp; Provider-Agnostic Gateway GUARD</span>
             <h1 class="hero-h1" data-i18n="hero_h1">General-purpose local traffic protection &amp; routing gateway. <code class="accent">kintaro serve</code> enforces <span class="accent nowrap">int64</span> cutoffs in <span class="accent nowrap">113&nbsp;µs</span> P50.</h1>
-            <p class="hero-sub" data-i18n="hero_sub">Drop a single static Go binary (&lt; 9 MB) between your AI agents (<code>POST 127.0.0.1:19472/mcp</code> or <code>stdio</code>) and Provider-Agnostic Gateway (<code>-upstream-base-url</code>, webhooks <code>:19473</code>). Integer centime budgets, surgical per-agent RAM cutoffs (<code>HTTP 409/503</code>), durable <code>fsync</code> + Ed25519 JSONL audit, zero KINTARO cloud.</p>
+            <p class="hero-sub" data-i18n="hero_sub">Drop a single static Go binary (&lt; 9 MB) between your AI agents (<code>POST 127.0.0.1:19472/mcp</code> or <code>stdio</code>) and any upstream API or payment gateway (<code>-upstream-base-url</code>, webhooks <code>:19473</code>). Integer centime budgets, surgical per-agent RAM cutoffs (<code>HTTP 409/503</code>), durable <code>fsync</code> + Ed25519 JSONL audit, zero KINTARO cloud.</p>
 
             <div class="hero-ctas">
               <a class="btn btn-crimson" href="#execution-architecture" id="cta-trigger-attack" data-i18n="cta_attack">Inspect Live Gateway Proof</a>
@@ -527,7 +529,7 @@
           <div>
             <span class="kicker">EXECUTION ARCHITECTURE &amp; DETERMINISTIC PROOF</span>
             <h2 class="sec-title">Closed-Loop Binary Execution &amp; Trust Boundary</h2>
-            <p class="sec-lead">Every outbound call traverses a deterministic <code>int64</code> hot path in RAM (<code>113 µs P50 / 248 µs P99</code>) before any upstream egress, with fail-closed cutoff (<code>HTTP 409/503</code>) and Ed25519 + <code>fsync</code> audit logging.</p>
+            <p class="sec-lead" data-i18n="exec_arch_lead">Every outbound call traverses a deterministic <code>int64</code> hot path in RAM (<code>113 µs P50 / 248 µs P99</code>) before any upstream egress, with fail-closed cutoff (<code>HTTP 409/503</code>) and Ed25519 + <code>fsync</code> audit logging. Zero JavaScript traffic simulation: every proof below is a raw capture from the compiled binary, reproducible locally.</p>
           </div>
         </div>
 
@@ -746,8 +748,8 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
               <input id="st-mcp-addr" type="text" value="127.0.0.1:19472">
             </div>
             <div class="field">
-              <label for="st-Provider-Agnostic Gateway-url" data-i18n="tx_index_f2691d"><span>-upstream-base-url</span><span>Explicit HTTPS egress</span></label>
-              <input id="st-Provider-Agnostic Gateway-url" type="text" value="https://api.provider.example">
+              <label for="st-upstream-url" data-i18n="tx_index_f2691d"><span>-upstream-base-url</span><span>Explicit HTTPS egress</span></label>
+              <input id="st-upstream-url" type="text" value="https://api.provider.example">
             </div>
             <div class="field">
               <label for="st-datadir" data-i18n="tx_index_58f14a"><span>-data-dir</span><span>0600 JSONL ledger dir</span></label>
@@ -1251,6 +1253,16 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
             <a class="social-link" href="https://www.youtube.com/@kintaroatlas" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube (@kintaroatlas)"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
             <a class="social-link" href="https://www.reddit.com/user/KINTARO_ATLAS/" target="_blank" rel="noopener noreferrer" aria-label="Reddit" title="Reddit (u/KINTARO_ATLAS)"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg></a>
             <a class="social-link" href="https://news.ycombinator.com/user?id=kintaroatlas" target="_blank" rel="noopener noreferrer" aria-label="Hacker News" title="Hacker News (kintaroatlas)"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 24V0h24v24H0zM6.951 5.896l4.112 7.708v5.064h1.583v-4.972l4.148-7.799h-1.749l-2.457 4.875c-.372.745-.688 1.434-.688 1.434s-.297-.708-.651-1.434L8.831 5.896h-1.88z"/></svg></a>
+            <a class="social-link" href="https://huggingface.co/kintaroatlas" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face" title="Hugging Face (@kintaroatlas)"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="9" cy="10" r="1.4"></circle><circle cx="15" cy="10" r="1.4"></circle><path d="M8.5 14.5a4 4 0 0 0 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></a>
+            <a class="social-link" href="https://gitlab.com/kintaro-atlas" target="_blank" rel="noopener noreferrer" aria-label="GitLab" title="GitLab (kintaro-atlas)"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z"></path></svg></a>
+            <a class="social-link" href="https://hub.docker.com/u/kintaroatlas" target="_blank" rel="noopener noreferrer" aria-label="Docker Hub" title="Docker Hub (kintaroatlas)"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="10.2" width="2.4" height="2"></rect><rect x="6.4" y="10.2" width="2.4" height="2"></rect><rect x="9.3" y="10.2" width="2.4" height="2"></rect><rect x="12.2" y="10.2" width="2.4" height="2"></rect><rect x="6.4" y="7.7" width="2.4" height="2"></rect><rect x="9.3" y="7.7" width="2.4" height="2"></rect><rect x="12.2" y="7.7" width="2.4" height="2"></rect><rect x="9.3" y="5.2" width="2.4" height="2"></rect><path d="M1.8 13h15.5c.7 0 1.4-.2 1.9-.6-.3-.5-.4-1.2-.2-1.9.1-.4.4-.8.7-1.1l.4-.3.3.4c.4.6.5 1.3.4 2 .7-.1 1.5 0 2 .3l.3.2-.2.4c-.5 1-1.5 1.5-2.6 1.5C19 17.6 15.2 19.6 10 19.6c-4.7 0-7.7-2-8.2-6.6z"></path></svg></a>
+            <a class="social-link" href="https://hashnode.com/@kintaroatlas" target="_blank" rel="noopener noreferrer" aria-label="Hashnode" title="Hashnode (@kintaroatlas)"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M22.351 8.019l-6.37-6.37a5.63 5.63 0 0 0-7.962 0l-6.37 6.37a5.63 5.63 0 0 0 0 7.962l6.37 6.37a5.63 5.63 0 0 0 7.962 0l6.37-6.37a5.63 5.63 0 0 0 0-7.962zM12 15.953a3.953 3.953 0 1 1 0-7.906 3.953 3.953 0 0 1 0 7.906z"></path></svg></a>
+            <a class="social-link" href="https://medium.com/@kintaroatlas" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium (@kintaroatlas)"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"></path></svg></a>
+            <a class="social-link" href="https://substack.com/@kintaroatlas" target="_blank" rel="noopener noreferrer" aria-label="Substack" title="Substack (@kintaroatlas)"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path></svg></a>
+            <a class="social-link" href="https://www.facebook.com/share/1NEMNRXozq/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg></a>
+            <a class="social-link" href="https://www.instagram.com/kintaro.atlas/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram (@kintaro.atlas)"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg></a>
+            <a class="social-link" href="https://github.com/sponsors/x328741-droid" target="_blank" rel="noopener noreferrer" aria-label="GitHub Sponsors" title="GitHub Sponsors"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg></a>
+            <a class="social-link" href="https://dev.to/abdelouahad_bakkouch" target="_blank" rel="noopener noreferrer" aria-label="DEV Community" title="DEV Community"><svg class="nav-support-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"></path></svg></a>
           </div>
         </div>
 
@@ -1268,6 +1280,17 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
           <a href="./llms.txt">llms.txt</a>
           <a href="https://ko-fi.com/kintaroatlas" target="_blank" rel="noopener noreferrer" data-i18n="bmc_short">Ko-fi</a>
           <a href="https://liberapay.com/kintaroatlas" target="_blank" rel="noopener noreferrer">Liberapay</a>
+          <a href="https://huggingface.co/kintaroatlas" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://gitlab.com/kintaro-atlas" target="_blank" rel="noopener noreferrer">GitLab</a>
+          <a href="https://hub.docker.com/u/kintaroatlas" target="_blank" rel="noopener noreferrer">Docker Hub</a>
+          <a href="https://hashnode.com/@kintaroatlas" target="_blank" rel="noopener noreferrer">Hashnode</a>
+          <a href="https://medium.com/@kintaroatlas" target="_blank" rel="noopener noreferrer">Medium</a>
+          <a href="https://substack.com/@kintaroatlas" target="_blank" rel="noopener noreferrer">Substack</a>
+          <a href="https://www.facebook.com/share/1NEMNRXozq/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.instagram.com/kintaro.atlas/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://github.com/sponsors/x328741-droid" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
+          <a href="https://dev.to/abdelouahad_bakkouch" target="_blank" rel="noopener noreferrer">DEV Community</a>
+          <a href="https://forms.gle/Lso5FoEBmQksfhp48" target="_blank" rel="noopener noreferrer">Pilot / OEM</a>
           <a href="mailto:kintaro.atlas@proton.me">kintaro.atlas@proton.me</a>
         </nav>
       </div>
@@ -1360,5 +1383,6 @@ Telemetry: req=58 • replay_409=31 • kill_503=18 • ks_level=L1
       });
     })();
   </script>
+  <script defer src="js/founder-modal.js?v=4"></script>
 </body>
 </html>

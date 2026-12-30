@@ -2623,3 +2623,44 @@ html, body {
     gap: 0.5rem;
   }
 }
+
+/* PDF Technical Paper CTA (docs & system-card) */
+div.hero-ctas.hero-ctas-pdf {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 0.85rem !important;
+  margin-top: 1.25rem !important;
+}
+a.btn.btn-pdf-amber {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.65rem 1.2rem !important;
+  border-radius: 8px !important;
+  background-color: #f59e0b !important;
+  color: #0b0f19 !important;
+  border: 1px solid #f59e0b !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  line-height: 1.2 !important;
+}
+a.btn.btn-pdf-amber:hover {
+  background-color: #fbbf24 !important;
+  border-color: #fbbf24 !important;
+  color: #0b0f19 !important;
+}
+a.sha-pdf-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: 0.84rem !important;
+  color: #fbbf24 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  opacity: 0.95 !important;
+  line-height: 1.2 !important;
+}
+a.sha-pdf-link:hover {
+  opacity: 1 !important;
+}
