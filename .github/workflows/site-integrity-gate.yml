@@ -13,4 +13,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node scripts/site-integrity-gate.mjs
+      - name: Verify required files exist
+        run: |
+          for f in index.html community.html docs.html system-card.html verify.html legal.html \
+                   robots.txt sitemap.xml llms.txt _headers \
+                   assets/kintaro-v1.1.0-technical-paper.pdf \
+                   assets/kintaro-v1.1.0-technical-paper.pdf.sha256 \
+                   js/verifier.js; do
+            test -s "$f" || { echo "MISSING: $f"; exit 1; }
+          done
+      - name: Verify PDF SHA-256 checksum
+        run: (cd assets && sha256sum -c kintaro-v1.1.0-technical-paper.pdf.sha256)
+      - name: Verify JS syntax
+        run: |
+          for f in js/*.js i18n/*.js; do
+            node --check "$f"
+          done
+      - name: Check for leaked local paths or secrets
+        run: |
+          if grep -IrnE "(/home/adam|Bakkouch1980|x328741@gmail|BEGIN PRIVATE KEY)" \
+             --exclude-dir=.git --exclude-dir=.github --exclude-dir=scripts .; then
+            echo "LEAK DETECTED"; exit 1;
+          fi
