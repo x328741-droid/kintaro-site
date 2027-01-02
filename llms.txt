@@ -10,6 +10,7 @@
 - Engineering Docs & Full CLI Reference: https://kintaro-site.pages.dev/docs.html
 - Community Hub (#KintaroChallenge, #KintaroRust, KINTARO 40): https://kintaro-site.pages.dev/community.html
 - GitHub Repository: https://github.com/x328741-droid/kintaro
+- Open-Core Source (Verifier & Reference Engine — Apache-2.0): https://github.com/x328741-droid/kintaro-open
 - Release v1.1.0: https://github.com/x328741-droid/kintaro/releases/tag/v1.1.0
 
 ## Provider-Agnostic Traffic & Webhook Enforcement Context
